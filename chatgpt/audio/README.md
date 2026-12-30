@@ -49,6 +49,6 @@ python audio/analizza.py
 python audio/analizza.py "percorso/song.mp3"
 ```
 
-Senza argomento, il programma cerca `HappyBirthday^3^.zip` nella cartella superiore al progetto. Controlla l'hash del file musicale, estrae di nuovo i 64 valori, li confronta con quelli del sintetizzatore e riscrive `misure.csv` solo se coincidono. Il test eseguito ha confermato 64 valori su 64. La sola funzione JavaScript occupa 360 byte, di cui 64 per la tabella e 296 per la sintesi e l'avvio. Con DEFLATE raw zlib a livello 9, isolata dal resto del gioco, occupa 281 byte. La compressione congiunta produce una misura diversa.
+Senza argomento, il programma cerca `HappyBirthday^3^.zip` in `../originale/`. Controlla l'hash del file musicale, estrae di nuovo i 64 valori, li confronta con quelli del sintetizzatore e riscrive `misure.csv` solo se coincidono. Il test eseguito ha confermato 64 valori su 64. La sola funzione JavaScript occupa 360 byte, di cui 64 per la tabella e 296 per la sintesi e l'avvio. Con DEFLATE raw zlib a livello 9, isolata dal resto del gioco, occupa 281 byte. La compressione congiunta produce una misura diversa.
 
 Ho confrontato all'ascolto la sorgente e il segnale calcolato. Una prova numerica della funzione in Node con un buffer Float32 e un sostituto dell'interfaccia Web Audio ha misurato un picco di 0,24759 e un valore RMS di 0,06801. Due richiami hanno creato un solo contesto simulato. Questa misura riguarda il buffer prima della riproduzione, senza prova su altoparlanti del telefono.

@@ -10,3 +10,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Copie di lavoro dei modelli (git worktree)
+/lavoro/

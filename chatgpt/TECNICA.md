@@ -48,7 +48,7 @@ python stampa.py
 python collaudo.py msedge
 ```
 
-Per ripetere anche Firefox con la versione Playwright installata usare `python collaudo.py msedge firefox`. In questa postazione impostare prima `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD/../.work/pw"`. In un ambiente nuovo si può installare il browser di test con `python -m playwright install firefox`. Per il controllo Java opzionale usare JDK 17 e ZXing Core 3.5.3, comandi in Leggi.java. Solo per i confronti con il backup, lasciare lo ZIP originale nella cartella superiore ed eseguire `python confronta.py`, `python parita.py` e `python audio/analizza.py`.
+Per ripetere anche Firefox con la versione Playwright installata usare `python collaudo.py msedge firefox`. In questa postazione impostare prima `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD/../.work/pw"`. In un ambiente nuovo si può installare il browser di test con `python -m playwright install firefox`. Per il controllo Java opzionale usare JDK 17 e ZXing Core 3.5.3, comandi in Leggi.java. Solo per i confronti con il backup, lasciare lo ZIP originale in `../originale/` ed eseguire `python confronta.py`, `python parita.py` e `python audio/analizza.py`.
 
 **Recupero**. Con il solo PNG e qr.py, Pillow e zxing-cpp, eseguire `python qr.py decode`. Si ottengono decoded.txt e gioca.html, il documento esatto dopo decodifica percentuale. Il codice è nei file gioco.js, scenario.js, sprites.js e audio/musica.js. sviluppo.html è l'assemblato leggibile. gioco.min.js è il codice effettivo dopo espansione, gioco.zlib il suo flusso compresso. payload.txt è il testo esatto senza ritorno a capo. [Misure di costruzione](build-report.json).
 
