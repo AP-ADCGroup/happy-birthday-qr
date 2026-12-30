@@ -1,0 +1,9 @@
+# Nessuna conversione dei fine riga: il testo del QR deve restare identico byte per byte
+* -text
+
+*.png  binary
+*.pdf  binary
+*.avif binary
+*.obu  binary
+*.zip  binary
+*.zlib binary

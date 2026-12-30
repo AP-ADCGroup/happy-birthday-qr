@@ -1,0 +1,1 @@
+A=()=>{A=()=>{};let a=new AudioContext,b=a.createBuffer(1,128e3,8400),s=a.createBufferSource(),d=b.getChannelData(0),i=64,m=Math.sin,j,p;while(i--)for(j=4e3;j--;)p=j*.004581*2**('MMO:0M*:R:Q575*5MMO57M*5T5R:2:5:MMY:0V*:R:Q35O*3WWV:*R55T5R:*:*:'.charCodeAt(i)/12),d[(i*2e3+j)%128e3]+=.2*m(p+m(p))*.9993**j;s.buffer=b;s.loop=1;s.connect(a.destination);s.start()}

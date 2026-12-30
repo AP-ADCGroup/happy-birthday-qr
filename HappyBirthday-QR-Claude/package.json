@@ -1,0 +1,9 @@
+{
+  "name": "happy-birthday-qr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Il videogioco 'Happy Birthday<3' (2022) contenuto per intero in un QR Code statico",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "terser": "5.36.0" }
+}

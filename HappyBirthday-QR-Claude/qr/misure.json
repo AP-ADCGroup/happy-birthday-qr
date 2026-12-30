@@ -1,0 +1,14 @@
+{
+ "caratteri_payload": 6569,
+ "codice_minimizzato_byte": 2422,
+ "codice_deflate_byte": 1513,
+ "testo_compresso_byte": 1470.1,
+ "sprite_compressi_byte": 317,
+ "immagine_av1_byte": 772,
+ "coda_grezza_byte": 797,
+ "avvio_byte": 346,
+ "bit_usati": 23570,
+ "bit_massimi_v40L": 23648,
+ "uso": "99.67%",
+ "byte_liberi": 9
+}

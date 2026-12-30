@@ -1,0 +1,231 @@
+{
+  "inventario": {
+    "zip": {
+      "byte": 23513216,
+      "sha256": "06242b9d51ae2fddc7bb7353c37989fa8af3c435eb5d0420d26da63eac1f98da"
+    },
+    "zip_decompresso": {
+      "file": 1726,
+      "byte": 43340640,
+      "sha256_inventario": "becd6f9de5c3e81c3e6c434f08ca3c02b705675998e6969ec64734c4a9a5a4d4",
+      "byte_gioco": 9592719,
+      "risorse_e_sorgenti": {
+        "img/cake.png": {
+          "byte": 18930,
+          "sha256": "4bf5f8f88c745b64ab190ae2f30e1bd907df568c8834a54e3b4f303887cf0fe9"
+        },
+        "img/moto2.png": {
+          "byte": 36893,
+          "sha256": "fbe61c0a55bfc7574506991f9d65ab4a50f44a6a51e83b7ecf9373cb3d1c59a6"
+        },
+        "img/obstacle.png": {
+          "byte": 3625,
+          "sha256": "c5b687b76693406e98ac1f4cc8b96893f5e2157e791495df670bfd60fae86ed8"
+        },
+        "img/sfondo.png": {
+          "byte": 7646394,
+          "sha256": "b7100694f154596f8de02dbb9d7af95de0bf158b1a1146ad95a1804d10764367"
+        },
+        "img/street.png": {
+          "byte": 114160,
+          "sha256": "23ca1c8837bc3f6e30aa14b2828a1e478dd3843d22ef9360fdd0485d1b30b844"
+        },
+        "main.py": {
+          "byte": 3914,
+          "sha256": "26b9050c260c2ee70b871c66397ea62363f1db916ebcbeef27e0ca55d17a74a9"
+        },
+        "song.mp3": {
+          "byte": 1768803,
+          "sha256": "3fdc4d63fe05feced9fc27aa817e56279291767b06c94bde5eab46879eb19bea"
+        }
+      }
+    },
+    "zip_esterno": {
+      "byte": 23513216,
+      "sha256": "06242b9d51ae2fddc7bb7353c37989fa8af3c435eb5d0420d26da63eac1f98da"
+    },
+    "cartella_esterna": {
+      "file": 1727,
+      "byte": 43343752,
+      "sha256_inventario": "3fbe9627687e13161666772308637a609ffaef5afaa496156b6dc63937b2b5bc",
+      "byte_gioco": 9592719,
+      "risorse_e_sorgenti": {
+        "img/cake.png": {
+          "byte": 18930,
+          "sha256": "4bf5f8f88c745b64ab190ae2f30e1bd907df568c8834a54e3b4f303887cf0fe9"
+        },
+        "img/moto2.png": {
+          "byte": 36893,
+          "sha256": "fbe61c0a55bfc7574506991f9d65ab4a50f44a6a51e83b7ecf9373cb3d1c59a6"
+        },
+        "img/obstacle.png": {
+          "byte": 3625,
+          "sha256": "c5b687b76693406e98ac1f4cc8b96893f5e2157e791495df670bfd60fae86ed8"
+        },
+        "img/sfondo.png": {
+          "byte": 7646394,
+          "sha256": "b7100694f154596f8de02dbb9d7af95de0bf158b1a1146ad95a1804d10764367"
+        },
+        "img/street.png": {
+          "byte": 114160,
+          "sha256": "23ca1c8837bc3f6e30aa14b2828a1e478dd3843d22ef9360fdd0485d1b30b844"
+        },
+        "main.py": {
+          "byte": 3914,
+          "sha256": "26b9050c260c2ee70b871c66397ea62363f1db916ebcbeef27e0ca55d17a74a9"
+        },
+        "scratch.py": {
+          "byte": 748,
+          "sha256": "f1dddb27d93f1df846e7438a1f8a15fe7e66519d08b0fdc20da658d7727f0a8c"
+        },
+        "song.mp3": {
+          "byte": 1768803,
+          "sha256": "3fdc4d63fe05feced9fc27aa817e56279291767b06c94bde5eab46879eb19bea"
+        }
+      }
+    },
+    "zip_identici": true,
+    "gioco_identico": true,
+    "differenze": {
+      ".idea/workspace.xml": {
+        "zip": {
+          "byte": 4259,
+          "sha256": "7f35f58b6fbbd765f4c72738c0fae04cbbc45349eb2bf4ce98c9c22c2e1ee906"
+        },
+        "disco": {
+          "byte": 6623,
+          "sha256": "b37213fe340432d9113b2e4099bfed39bcc8c41c79aa61017afb15ee2229b716"
+        }
+      },
+      "scratch.py": {
+        "zip": null,
+        "disco": {
+          "byte": 748,
+          "sha256": "f1dddb27d93f1df846e7438a1f8a15fe7e66519d08b0fdc20da658d7727f0a8c"
+        }
+      }
+    }
+  },
+  "dimensioni_px": {
+    "img/sfondo.png": {
+      "png": [
+        3840,
+        2160
+      ],
+      "blit": [
+        1000,
+        350
+      ]
+    },
+    "img/street.png": {
+      "png": [
+        900,
+        137
+      ],
+      "blit": [
+        900,
+        137
+      ]
+    },
+    "img/moto2.png": {
+      "png": [
+        1024,
+        583
+      ],
+      "blit": [
+        100,
+        52
+      ]
+    },
+    "img/obstacle.png": {
+      "png": [
+        512,
+        512
+      ],
+      "blit": [
+        80,
+        80
+      ]
+    },
+    "img/cake.png": {
+      "png": [
+        512,
+        512
+      ],
+      "blit": [
+        50,
+        50
+      ]
+    }
+  },
+  "ambiente": {
+    "python": "3.13.1",
+    "pygame": "2.5.9",
+    "browser": "msedge",
+    "versione": "159.0.4402.78",
+    "html": "sviluppo.html",
+    "file": {
+      "byte": 8317,
+      "sha256": "139af27af8228bd755077c26b601882c02484cd52ab974bfe16f561960f1416f"
+    }
+  },
+  "stato_x_y_h_ostacoli_dopo_scroll": [
+    1,
+    250,
+    -3,
+    [
+      [
+        400,
+        160
+      ]
+    ]
+  ],
+  "metodo": "RGB 0..255 sui pixel del Canvas. Fondali isolati senza sprite. IoU = intersezione / unione delle maschere alfa >= 128 prima delle occlusioni. Tinta calcolata sui soli pixel comuni alle due maschere.",
+  "scena_780x400": {
+    "mae_rgb": 27.4288,
+    "rmse_rgb": 43.5367
+  },
+  "sfondo_780x300": {
+    "mae_rgb": 33.0165,
+    "rmse_rgb": 49.9619
+  },
+  "strada_780x100": {
+    "mae_rgb": 13.5625,
+    "rmse_rgb": 17.0427
+  },
+  "sprite": {
+    "moto": {
+      "pixel_originale": 3294,
+      "pixel_replica": 3238,
+      "pixel_solo_in_una_maschera": 150,
+      "iou_percento": 95.5103,
+      "tinta_su_pixel_comuni": {
+        "mae_rgb": 0.0,
+        "rmse_rgb": 0.0
+      },
+      "mae_alfa_intero_sprite": 8.6621
+    },
+    "missile": {
+      "pixel_originale": 1302,
+      "pixel_replica": 1305,
+      "pixel_solo_in_una_maschera": 19,
+      "iou_percento": 98.5529,
+      "tinta_su_pixel_comuni": {
+        "mae_rgb": 0.0,
+        "rmse_rgb": 0.0
+      },
+      "mae_alfa_intero_sprite": 1.1439
+    },
+    "torta": {
+      "pixel_originale": 1626,
+      "pixel_replica": 1644,
+      "pixel_solo_in_una_maschera": 22,
+      "iou_percento": 98.6634,
+      "tinta_su_pixel_comuni": {
+        "mae_rgb": 5.6921,
+        "rmse_rgb": 31.4881
+      },
+      "mae_alfa_intero_sprite": 2.2604
+    }
+  }
+}

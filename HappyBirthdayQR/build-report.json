@@ -1,0 +1,63 @@
+{
+  "source_bytes": 8253,
+  "optimized_bytes": 4821,
+  "modules_before_compression": {
+    "scenario.js": 2306,
+    "sprites.js": 967,
+    "audio/musica.js": 361,
+    "gioco.js": 1187
+  },
+  "deflate_zlib_9": 2635,
+  "zopfli_version": "0.4.3",
+  "zopfli_iterations": 35,
+  "deflate_with_zlib_header": 2588,
+  "base41_chars": 3882,
+  "loader_and_url_bytes": 281,
+  "payload_bytes": 4163,
+  "used_bits": 23588,
+  "segments": [
+    {
+      "mode": "byte",
+      "start": 0,
+      "length": 83,
+      "bits": 684
+    },
+    {
+      "mode": "alphanumeric",
+      "start": 83,
+      "length": 3882,
+      "bits": 21368
+    },
+    {
+      "mode": "byte",
+      "start": 3965,
+      "length": 54,
+      "bits": 452
+    },
+    {
+      "mode": "numeric",
+      "start": 4019,
+      "length": 10,
+      "bits": 52
+    },
+    {
+      "mode": "alphanumeric",
+      "start": 4029,
+      "length": 31,
+      "bits": 188
+    },
+    {
+      "mode": "byte",
+      "start": 4060,
+      "length": 103,
+      "bits": 844
+    }
+  ],
+  "js_sha256": "ec3c58591e1b524b6cd19db90d5242dc772dcb88b7de7d489a2ed36e9e74b59f",
+  "payload_sha256": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+  "alternatives": {
+    "html_base64_bytes": 6482,
+    "html_base64_bits": 51816,
+    "deflate_base64_without_loader": 3452
+  }
+}

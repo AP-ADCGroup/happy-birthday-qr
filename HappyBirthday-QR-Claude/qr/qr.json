@@ -1,0 +1,12 @@
+{
+ "versione": 40,
+ "correzione": "L",
+ "maschera": 2,
+ "moduli": 177,
+ "modi": [
+  "byte",
+  "numeric",
+  "byte"
+ ],
+ "caratteri": 6569
+}

@@ -1,0 +1,12 @@
+# Dipendenze (si ricreano con npm install e pip install)
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# File di lavoro e di sistema
+.work/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

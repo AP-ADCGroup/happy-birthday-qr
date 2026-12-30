@@ -1,0 +1,18 @@
+{
+ "w": 512,
+ "h": 256,
+ "av1c": [
+  129,
+  32,
+  0,
+  0
+ ],
+ "byte": 772,
+ "psnr": 18.98,
+ "parametri": [
+  512,
+  256,
+  63,
+  "tune=ssim:enable-cdef=0:sb-size=64:enable-restoration=0"
+ ]
+}

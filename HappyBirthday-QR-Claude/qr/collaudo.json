@@ -1,0 +1,92 @@
+[
+ {
+  "prova": "avvio offline",
+  "esito": true,
+  "nota": "0.81 s"
+ },
+ {
+  "prova": "titolo originale",
+  "esito": true,
+  "nota": "Happy Birthday<3"
+ },
+ {
+  "prova": "partenza moto (1,250)",
+  "esito": true,
+  "nota": ""
+ },
+ {
+  "prova": "audio in attesa del primo tocco",
+  "esito": true,
+  "nota": ""
+ },
+ {
+  "prova": "trascina a destra = freccia destra",
+  "esito": true,
+  "nota": "108 px/s (originale misurato 107)"
+ },
+ {
+  "prova": "audio parte col tocco",
+  "esito": true,
+  "nota": ""
+ },
+ {
+  "prova": "schermo intero al primo tocco",
+  "esito": true,
+  "nota": ""
+ },
+ {
+  "prova": "dito alzato = moto ferma",
+  "esito": true,
+  "nota": ""
+ },
+ {
+  "prova": "missile attraversa la moto senza effetto",
+  "esito": true,
+  "nota": "coppie 2, nuova a x=724"
+ },
+ {
+  "prova": "velocita missili",
+  "esito": true,
+  "nota": "323 px/s (originale 3 px x 107 = 322)"
+ },
+ {
+  "prova": "posizioni casuali 800-950 / 150-200",
+  "esito": true,
+  "nota": "[800, 950, 150, 200]"
+ },
+ {
+  "prova": "strada: ciclo 0..-120 a passi di 3",
+  "esito": true,
+  "nota": "[-120, 0, 41]"
+ },
+ {
+  "prova": "caduta sotto la strada = fermo immagine",
+  "esito": true,
+  "nota": "y=301"
+ },
+ {
+  "prova": "un tocco fa ripartire da capo",
+  "esito": true,
+  "nota": ""
+ },
+ {
+  "prova": "nessuna richiesta di rete",
+  "esito": true,
+  "nota": "[]"
+ },
+ {
+  "prova": "nessun errore",
+  "esito": true,
+  "nota": "['screen.orientation.lock() is not available on this device.', 'screen.orientation.lock() is not available on this device.']"
+ },
+ {
+  "prova": "tastiera: diagonale destra+su",
+  "esito": true,
+  "nota": "{'x': 55, 'y': 196, 'z': -111}"
+ },
+ {
+  "prova": "tastiera: SPAZIO riparte dopo la caduta",
+  "esito": true,
+  "nota": "(301, 250)"
+ }
+]

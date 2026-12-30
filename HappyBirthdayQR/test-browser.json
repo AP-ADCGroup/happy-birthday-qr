@@ -1,0 +1,169 @@
+{
+  "input": "HappyBirthday.png",
+  "size": 4163,
+  "sha256": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+  "injection": "page.goto(data URL)",
+  "device": "desktop headless",
+  "browsers": {
+    "msedge": {
+      "version": "159.0.4402.78",
+      "mobile_emulation": true,
+      "fresh": {
+        "clock": "requestAnimationFrame",
+        "offline_context": true,
+        "navigator_offline": true,
+        "first_load": "ok",
+        "layouts": [
+          {
+            "viewport": [
+              850,
+              350
+            ],
+            "css": [
+              981,
+              404
+            ],
+            "canvas": [
+              97.078125,
+              0,
+              785.84375,
+              402.984375
+            ]
+          },
+          {
+            "viewport": [
+              390,
+              820
+            ],
+            "css": [
+              980,
+              2061
+            ],
+            "canvas": [
+              0,
+              778.71875,
+              980,
+              502.5625
+            ]
+          }
+        ],
+        "keyboard": "ok",
+        "bottom_stop": "ok",
+        "touch_restart": "ok"
+      },
+      "controlled": {
+        "clock": "5 ms / tick",
+        "drag": "CDP touch",
+        "drag_16_steps": [
+          17,
+          234,
+          -48
+        ],
+        "road_period": 41,
+        "random_bounds": "ok",
+        "spawn_threshold": "ok",
+        "crossing": "ok",
+        "free_top_left": "ok",
+        "bottom_boundary": [
+          300,
+          301
+        ],
+        "same_pixels_after_pause": true,
+        "space_restart": "ok",
+        "audio": {
+          "starts": 1,
+          "loop": true,
+          "rate": 8400,
+          "samples": 128000,
+          "channels": 1,
+          "duration": 15.238095238095237,
+          "peak": 0.24759092926979065,
+          "rms": 0.06801173470784892,
+          "state": "running"
+        }
+      },
+      "request_schemes": [],
+      "errors": []
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "mobile_emulation": false,
+      "fresh": {
+        "clock": "requestAnimationFrame",
+        "offline_context": true,
+        "navigator_offline": true,
+        "first_load": "ok",
+        "layouts": [
+          {
+            "viewport": [
+              850,
+              350
+            ],
+            "css": [
+              850,
+              350
+            ],
+            "canvas": [
+              83.75,
+              0,
+              682.5,
+              350
+            ]
+          },
+          {
+            "viewport": [
+              390,
+              820
+            ],
+            "css": [
+              390,
+              820
+            ],
+            "canvas": [
+              0,
+              310,
+              390,
+              200
+            ]
+          }
+        ],
+        "keyboard": "ok",
+        "bottom_stop": "ok",
+        "touch_restart": "ok"
+      },
+      "controlled": {
+        "clock": "5 ms / tick",
+        "drag": "mouse",
+        "drag_16_steps": [
+          17,
+          234,
+          -48
+        ],
+        "road_period": 41,
+        "random_bounds": "ok",
+        "spawn_threshold": "ok",
+        "crossing": "ok",
+        "free_top_left": "ok",
+        "bottom_boundary": [
+          300,
+          301
+        ],
+        "same_pixels_after_pause": true,
+        "space_restart": "ok",
+        "audio": {
+          "starts": 1,
+          "loop": true,
+          "rate": 8400,
+          "samples": 128000,
+          "channels": 1,
+          "duration": 15.238095238095237,
+          "peak": 0.24759092926979065,
+          "rms": 0.06801173470784892,
+          "state": "running"
+        }
+      },
+      "request_schemes": [],
+      "errors": []
+    }
+  }
+}

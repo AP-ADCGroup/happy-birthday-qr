@@ -1,0 +1,238 @@
+{
+  "version": 40,
+  "correction": "L",
+  "segments": [
+    {
+      "mode": "byte",
+      "start": 0,
+      "length": 83,
+      "bits": 684
+    },
+    {
+      "mode": "alphanumeric",
+      "start": 83,
+      "length": 3882,
+      "bits": 21368
+    },
+    {
+      "mode": "byte",
+      "start": 3965,
+      "length": 54,
+      "bits": 452
+    },
+    {
+      "mode": "numeric",
+      "start": 4019,
+      "length": 10,
+      "bits": 52
+    },
+    {
+      "mode": "alphanumeric",
+      "start": 4029,
+      "length": 31,
+      "bits": 188
+    },
+    {
+      "mode": "byte",
+      "start": 4060,
+      "length": 103,
+      "bits": 844
+    }
+  ],
+  "used_bits": 23588,
+  "capacity_bits": 23648,
+  "available_bits": 60,
+  "utilization_percent": 99.7463,
+  "max_byte_only": 2953,
+  "max_alphanumeric_only": 4296,
+  "max_numeric_only": 7089,
+  "mask": 3,
+  "payload_bytes": 4163,
+  "exact_text": true,
+  "sha256": {
+    "payload.txt": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+    "decoded.txt": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+    "HappyBirthday.png": "3280f9b3c5a1f6b09eb86e7ed6362f33dc0d16ae8e76f1ec7b50c33444373f7d",
+    "HappyBirthday.svg": "96df533eefca89e8bcd9f253b5a0d35933e3eb29511715bd20643d9d777e6c3a"
+  },
+  "modules": 177,
+  "border_modules": 6,
+  "total_modules": 189,
+  "png_pixels": 3780,
+  "dpi": 600,
+  "module_mm": 0.846667,
+  "print_mm": 160.02,
+  "packages": {
+    "segno": "1.6.6",
+    "zxing-cpp": "3.2.3",
+    "pillow": "13.0.0",
+    "resvg-py": "0.6.0",
+    "numpy": "2.6.0",
+    "opencv-python-headless": "5.1.0.95"
+  },
+  "simulated": true,
+  "physical_test": false,
+  "checks": [
+    {
+      "test": "PNG",
+      "pixels_per_module": 20,
+      "width": 3780,
+      "height": 3780,
+      "result": "exact"
+    },
+    {
+      "test": "SVG",
+      "pixels_per_module": 20,
+      "width": 3780,
+      "height": 3780,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 8,
+      "width": 1512,
+      "height": 1512,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 5,
+      "width": 945,
+      "height": 945,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 4,
+      "width": 756,
+      "height": 756,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 3,
+      "width": 567,
+      "height": 567,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 2,
+      "width": 378,
+      "height": 378,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 1.5,
+      "width": 284,
+      "height": 284,
+      "result": "exact"
+    },
+    {
+      "test": "resize",
+      "pixels_per_module": 1,
+      "width": 189,
+      "height": 189,
+      "result": "exact"
+    },
+    {
+      "test": "print300",
+      "pixels_per_module": 10,
+      "width": 1890,
+      "height": 1890,
+      "result": "exact"
+    },
+    {
+      "test": "mild",
+      "pixels_per_module": 8,
+      "width": 1663,
+      "height": 1663,
+      "result": "exact"
+    },
+    {
+      "test": "mild",
+      "pixels_per_module": 6,
+      "width": 1247,
+      "height": 1247,
+      "result": "exact"
+    },
+    {
+      "test": "mild",
+      "pixels_per_module": 5,
+      "width": 1040,
+      "height": 1040,
+      "result": "exact"
+    },
+    {
+      "test": "mild",
+      "pixels_per_module": 4,
+      "width": 832,
+      "height": 832,
+      "result": "exact"
+    },
+    {
+      "test": "mild",
+      "pixels_per_module": 3,
+      "width": 624,
+      "height": 624,
+      "result": "exact"
+    },
+    {
+      "test": "mild",
+      "pixels_per_module": 2,
+      "width": 416,
+      "height": 416,
+      "result": "unread"
+    },
+    {
+      "test": "oblique",
+      "pixels_per_module": 8,
+      "width": 1663,
+      "height": 1663,
+      "result": "exact"
+    },
+    {
+      "test": "oblique",
+      "pixels_per_module": 6,
+      "width": 1247,
+      "height": 1247,
+      "result": "exact"
+    },
+    {
+      "test": "oblique",
+      "pixels_per_module": 5,
+      "width": 1040,
+      "height": 1040,
+      "result": "exact"
+    },
+    {
+      "test": "oblique",
+      "pixels_per_module": 4,
+      "width": 832,
+      "height": 832,
+      "result": "exact"
+    },
+    {
+      "test": "oblique",
+      "pixels_per_module": 3,
+      "width": 624,
+      "height": 624,
+      "result": "exact"
+    },
+    {
+      "test": "oblique",
+      "pixels_per_module": 2,
+      "width": 416,
+      "height": 416,
+      "result": "unread"
+    }
+  ],
+  "opencv": {
+    "pixels_per_module": 5,
+    "QRCodeDetector": "undetected",
+    "QRCodeDetectorAruco": "exact"
+  },
+  "exact_count": 20,
+  "total_count": 22
+}

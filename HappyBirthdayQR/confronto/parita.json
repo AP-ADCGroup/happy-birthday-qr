@@ -1,0 +1,57 @@
+{
+  "esito": "Tutti gli stati confrontati coincidono",
+  "sha256_main_py": "26b9050c260c2ee70b871c66397ea62363f1db916ebcbeef27e0ca55d17a74a9",
+  "sha256_png": "3280f9b3c5a1f6b09eb86e7ed6362f33dc0d16ae8e76f1ec7b50c33444373f7d",
+  "sha256_payload_letto": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+  "canale": "msedge",
+  "versione": "159.0.4402.78",
+  "fps_nominali_originale": 200,
+  "passo_simulato_ms": 5,
+  "seme": 20221001,
+  "campi": [
+    "x",
+    "y",
+    "streetx",
+    "coppie con x > -230",
+    "coordinate disegnate dei missili con -80 < x < 780",
+    "numero di estrazioni casuali"
+  ],
+  "limiti": "Tasti campionati e tempi simulati, stesse frazioni per le estrazioni. Non misura velocità reale, eventi fisici, pixel, suono o riavvio.",
+  "passi_confrontati": 6000,
+  "stati_incluso_iniziale": 6001,
+  "intervallo_x": [
+    -139,
+    911
+  ],
+  "intervallo_y": [
+    -70,
+    300
+  ],
+  "passi_a_y_300": 1302,
+  "passi_con_moto_interamente_fuori_schermo": 1125,
+  "passi_con_rettangoli_moto_missile_sovrapposti": 1471,
+  "posizioni_strada_distinte": 41,
+  "ritorni_strada_a_zero": 146,
+  "coppie_generate": 25,
+  "prime_posizioni_generate": [
+    [
+      800,
+      150
+    ],
+    [
+      950,
+      200
+    ],
+    [
+      800,
+      200
+    ],
+    [
+      950,
+      150
+    ]
+  ],
+  "massimo_coppie_confrontate_per_passo": 2,
+  "disegni_missili_in_campo_confrontati": 13888,
+  "sha256_traccia_comune": "ed4b762f3916b396a82b5be133e7aef3302945af769f246401df792fb390fdb8"
+}
