@@ -1,0 +1,148 @@
+<p align="center">
+  <img src=".github/immagini/testata.webp" width="100%" alt="Happy Birthday&lt;3. Una moto corre di notte davanti a una città al neon, con due missili in arrivo e una torta sulla strada.">
+</p>
+
+<h1 align="center">Un videogioco intero dentro un QR Code</h1>
+
+<p align="center">
+  Nel 2022 occupava 9,6 MB. Qui grafica, musica e regole stanno in meno di 3 KB e funzionano senza internet.
+</p>
+
+<p align="center">
+  <img src=".github/immagini/etichetta-qr.svg" height="24" alt="QR Code: versione 40-L">
+  <img src=".github/immagini/etichetta-peso.svg" height="24" alt="Gioco intero: meno di 3 KB">
+  <img src=".github/immagini/etichetta-rete.svg" height="24" alt="Rete: 0 richieste">
+  <img src=".github/immagini/etichetta-codice.svg" height="24" alt="Fatto con HTML e JavaScript">
+</p>
+
+<p align="center">
+  <a href="#le-versioni">Le versioni</a> ·
+  <a href="#come-si-gioca">Come si gioca</a> ·
+  <a href="#dentro-il-qr">Dentro il QR</a> ·
+  <a href="#due-strade-diverse">Due strade diverse</a> ·
+  <a href="#per-chi-ci-lavora">Per chi ci lavora</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/immagini/anteprima-ferma.webp">
+    <img src=".github/immagini/anteprima.webp" width="780" alt="Un QR Code si colora, si rompe in coriandoli e diventa il gioco: la moto schiva i missili davanti alla città. Poi succede lo stesso con il QR della seconda versione.">
+  </picture>
+  <br>
+  <sub>È il gioco vero, registrato partendo solo dal testo letto nei due QR.</sub>
+</p>
+
+## Le versioni
+
+Stesso gioco, stesso limite: un solo QR Code, il più capiente che esista. Ogni versione è opera di un modello di IA diverso.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="claude/confronto/originale.png" width="100%" alt="Il gioco originale: una città cyberpunk dettagliata, la moto, due missili e la torta"></td>
+    <td width="50%">
+      <b>L'originale del 2022</b><br>
+      Scritto in Python con Pygame. Lo sfondo pesa 7,6 MB, la canzone 1,8 MB.<br><br>
+      In tutto <b>9,6 MB</b>: più di 3.000 volte lo spazio di un QR.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="claude/confronto/replica.png" width="100%" alt="La versione di Claude: la stessa città, sfocata, con tante piccole finestre accese"><br>
+      <b>Claude</b><br>
+      Parte dallo sfondo originale, ridotto a 772 byte. Le finestre accese cambiano a ogni avvio.
+    </td>
+    <td valign="top">
+      <img src="chatgpt/confronto/replica.png" width="100%" alt="La versione di ChatGPT: la città ridisegnata a forme nette, con le insegne al neon"><br>
+      <b>ChatGPT</b><br>
+      Parte da zero: la città è ridisegnata dal codice, con forme nette e insegne al neon.
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="claude/qr/HappyBirthday-QR.png"><img src="claude/qr/HappyBirthday-QR.png" width="370" alt="QR Code della versione di Claude"></a><br>
+      <a href="claude/qr/HappyBirthday-QR-A4.pdf"><b>PDF da stampare</b></a> · <a href="claude/LEGGIMI.md">Guida</a> · <a href="claude/DOCUMENTAZIONE.md">Come è fatta</a>
+    </td>
+    <td align="center">
+      <a href="chatgpt/HappyBirthday.png"><img src="chatgpt/HappyBirthday.png" width="378" alt="QR Code della versione di ChatGPT"></a><br>
+      <a href="chatgpt/output/pdf/HappyBirthday.pdf"><b>PDF da stampare</b></a> · <a href="chatgpt/README.md">Guida</a> · <a href="chatgpt/TECNICA.md">Come è fatta</a>
+    </td>
+  </tr>
+</table>
+
+## Come si gioca
+
+1. **Stampa** il PDF di una versione al 100%, senza "adatta alla pagina". Oppure apri il suo QR a tutto schermo sul computer.
+2. **Inquadra** tutto il codice con la fotocamera, tenendo il telefono parallelo al foglio.
+3. **Apri il gioco**: se compare Condividi, scegli Chrome. Altrimenti tocca Copia e incolla tutto il testo nella barra degli indirizzi del browser.
+4. **Gira il telefono** in orizzontale e tocca lo schermo: parte la musica.
+
+| | Telefono | Computer |
+|---|---|---|
+| Guidare la moto | trascina il dito e tienilo giù | frecce |
+| Ripartire dopo una caduta | un tocco | <kbd>SPAZIO</kbd> |
+
+Si perde solo finendo sotto la strada. I missili ti attraversano senza farti niente: succedeva già nel 2022 e le due versioni lo hanno conservato.
+
+> [!NOTE]
+> Finora tutte le prove sono state fatte al computer. Restano da provare la scansione di un foglio stampato e un telefono vero.
+
+**Vuoi vederlo subito dal computer?** Scarica il progetto e apri con un doppio clic [`claude/sviluppo/gioco-sviluppo.html`](claude/sviluppo/gioco-sviluppo.html) oppure [`chatgpt/gioca.html`](chatgpt/gioca.html).
+
+## Dentro il QR
+
+Questi sono gli stessi due QR, con un colore per ogni pezzo del gioco. Sono moduli veri: anche così colorati si leggono ancora.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src=".github/immagini/mappa-claude.png" width="370" alt="QR della versione di Claude con i moduli colorati in base al contenuto"><br><b>Claude</b></td>
+    <td width="50%" align="center"><img src=".github/immagini/mappa-chatgpt.png" width="370" alt="QR della versione di ChatGPT con i moduli colorati in base al contenuto"><br><b>ChatGPT</b></td>
+  </tr>
+</table>
+
+| | Contenuto, in byte | Claude | ChatGPT |
+|:-:|---|--:|--:|
+| 🟪 | Città e strada | 1.202 | 1.177 |
+| 🟧 | Moto, missili e torta | 458 | 476 |
+| 🟦 | Musica | 405 | 248 |
+| 🟨 | Regole e comandi | 528 | 703 |
+| 🟥 | Avvio e decompressione | 353 | 344 |
+| | **Totale, su 2.956 disponibili** | **2.946** | **2.948** |
+
+Le due versioni sono costruite in modo diverso, eppure usano lo spazio quasi allo stesso modo: quattro byte su dieci vanno alla città.
+
+I colori sembrano coriandoli perché un QR sparpaglia i suoi dati: così una piccola macchia rovina un po' di tutto, che si può recuperare, invece di cancellare un pezzo intero. A questo servono i moduli grigi. Quelli neri aiutano la fotocamera a orientarsi.
+
+<sub>Quote misurate sui dati compressi: al confine tra un pezzo e l'altro c'è un margine di qualche byte. Anche le finestre della città in cima alla pagina sono moduli presi dai due QR.</sub>
+
+## Due strade diverse
+
+| | Claude | ChatGPT |
+|---|---|---|
+| **Città** | immagine compressa in AV1, più finestre accese a caso | disegnata dal codice, senza immagini |
+| **Moto, missili, torta** | pixel per pixel | sagome vettoriali |
+| **Musica** | ciclo di 55 secondi, come l'originale | ciclo di 15 secondi, 64 note |
+| **Velocità** | 107 passi al secondo, misurati sull'originale | 200 passi al secondo, scritti nell'originale |
+| **Compressione** | fatta su misura, con il decodificatore dentro il QR | DEFLATE, che il browser sa già aprire |
+| **Testo nel QR** | 6.569 caratteri, quasi tutti cifre | 4.163 caratteri, quasi tutti lettere e cifre |
+| **Stampa consigliata** | 17 cm | 16 cm |
+
+## Per chi ci lavora
+
+Ogni modello ha una cartella e un branch, e **nessun modello tocca il lavoro di un altro**. In `main` c'è l'ultima versione funzionante di tutti.
+
+| Dove | Che cosa c'è |
+|---|---|
+| [`claude/`](claude) | versione di Claude, branch `modello/claude` |
+| [`chatgpt/`](chatgpt) | versione di ChatGPT, branch `modello/chatgpt` |
+| [`HappyBirthday^3^.zip`](HappyBirthday%5E3%5E.zip) | gioco originale del 2022 |
+| [`AGENTS.md`](AGENTS.md) | regole per i modelli e [come aggiungerne uno](AGENTS.md#aggiungere-un-modello) |
+
+Dopo aver clonato il progetto, attiva il controllo che protegge il lavoro degli altri:
+
+```
+git config core.hooksPath .githooks
+```
+
+Per rigenerare i QR segui le istruzioni di [Claude](claude/LEGGIMI.md#rigenerare) o di [ChatGPT](chatgpt/TECNICA.md#prove-e-riproduzione).
+
+<p align="center"><br><img src=".github/immagini/torta.png" width="56" alt="La torta del gioco"></p>
