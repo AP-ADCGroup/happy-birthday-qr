@@ -5,7 +5,8 @@
 <h1 align="center">Un videogioco intero dentro un QR Code</h1>
 
 <p align="center">
-  Nel 2022 occupava 9,6 MB. Qui grafica, musica e regole stanno in meno di 3 KB e funzionano senza internet.
+  Nel 2022 occupava 9,6 MB. Oggi puoi regalarlo su carta.<br>
+  Nel QR ci sono la città, la musica e tutto il codice per giocare senza internet.
 </p>
 
 <p align="center">
@@ -34,7 +35,9 @@
 
 ## Le versioni
 
-Stesso gioco, stesso limite: un solo QR Code, il più capiente che esista. Ogni versione è opera di un modello di IA diverso.
+**Tu cosa salveresti in 2.956 byte?** Le luci della città, la canzone per intero, persino un vecchio bug?
+
+Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida è far entrare il gioco in un solo QR Code, senza rimandare a un sito.
 
 <table>
   <tr>
@@ -71,22 +74,24 @@ Stesso gioco, stesso limite: un solo QR Code, il più capiente che esista. Ogni 
 
 ## Come si gioca
 
-1. **Stampa** il PDF di una versione al 100%, senza "adatta alla pagina". Oppure apri il suo QR a tutto schermo sul computer.
-2. **Inquadra** tutto il codice con la fotocamera, tenendo il telefono parallelo al foglio.
-3. **Apri il gioco**: se compare Condividi, scegli Chrome. Altrimenti tocca Copia e incolla tutto il testo nella barra degli indirizzi del browser.
-4. **Gira il telefono** in orizzontale e tocca lo schermo: parte la musica.
+**Sul computer** scarica ed estrai il progetto, poi apri con un doppio clic [il gioco di Claude](claude/sviluppo/gioco-sviluppo.html) o [quello di ChatGPT](chatgpt/gioca.html).
+
+**Sul telefono, prova in modalità aereo.** È il modo più semplice per vedere se il gioco è davvero tutto lì.
+
+1. Apri uno dei QR a tutto schermo sul computer oppure stampa il PDF al 100%, senza “adatta alla pagina”.
+2. Attiva la modalità aereo, spegni il Wi-Fi e inquadra il QR per intero, bordo bianco compreso.
+3. Se compare **Condividi**, prova ad aprire il gioco con Chrome. Vedi solo una lunga riga di testo che inizia con `data:text/html,`? **Quello è il gioco.** Copia tutto, incollalo nella barra degli indirizzi del browser e premi **Vai**. Se propone una ricerca, annulla.
+4. Gira il telefono in orizzontale e tocca lo schermo per avviare la musica.
+
+> [!NOTE]
+> Finora le prove sono state fatte al computer. Restano da verificare la scansione su carta e l’avvio su un telefono vero. Alcuni lettori tagliano il testo e alcuni browser rifiutano di aprirlo.
 
 | | Telefono | Computer |
 |---|---|---|
 | Guidare la moto | trascina il dito e tienilo giù | frecce |
 | Ripartire dopo una caduta | un tocco | <kbd>SPAZIO</kbd> |
 
-Si perde solo finendo sotto la strada. I missili ti attraversano senza farti niente: succedeva già nel 2022 e le due versioni lo hanno conservato.
-
-> [!NOTE]
-> Finora tutte le prove sono state fatte al computer. Restano da provare la scansione di un foglio stampato e un telefono vero.
-
-**Vuoi vederlo subito dal computer?** Scarica il progetto e apri con un doppio clic [`claude/sviluppo/gioco-sviluppo.html`](claude/sviluppo/gioco-sviluppo.html) oppure [`chatgpt/gioca.html`](chatgpt/gioca.html).
+E il vecchio bug? Prova a guidare dritto contro un missile. Ti attraversa senza farti niente, proprio come nel 2022. Per perdere devi finire sotto la strada.
 
 ## Dentro il QR
 
@@ -146,3 +151,14 @@ git config core.hooksPath .githooks
 Per rigenerare i QR segui le istruzioni di [Claude](claude/LEGGIMI.md#rigenerare) o di [ChatGPT](chatgpt/TECNICA.md#prove-e-riproduzione).
 
 <p align="center"><br><img src=".github/immagini/torta.png" width="56" alt="La torta del gioco"></p>
+
+<details>
+  <summary>Un ultimo regalo da scartare · <code>00111100 00110011</code></summary>
+
+Nel QR, il gioco di Claude occupa 23.570 bit e quello di ChatGPT 23.588. Tra i due ci sono appena **18 bit** di differenza.
+
+In ASCII, `00111100` è il simbolo `<` e `00110011` è la cifra `3`. Bastano 16 bit per scrivere il cuore del titolo e ne avanzano ancora due.
+
+<p align="center"><b>Happy Birthday&lt;3</b></p>
+
+</details>
