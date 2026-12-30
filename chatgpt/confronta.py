@@ -1,8 +1,8 @@
 """Inventario del backup e confronto visivo riproducibile, interamente locale.
 
-Esempi da chatgpt/
+Esempi da HappyBirthdayQR/
     python confronta.py
-    python confronta.py --zip ../originale/HappyBirthday^3^.zip --senza-disco
+    python confronta.py --zip ../HappyBirthday^3^.zip --senza-disco
     python confronta.py --cartella "D:/Backup/HappyBirthday^3^" --browser chromium
 
 L'archivio viene letto in memoria. Non si estrae né si esegue main.py, che
@@ -199,7 +199,7 @@ def confronta_sprite(a, b):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--zip", type=Path, default=QUI.parent / "originale" / (NOME + ".zip"))
+    parser.add_argument("--zip", type=Path, default=QUI.parent / (NOME + ".zip"))
     parser.add_argument("--cartella", type=Path, default=DISCO / NOME / NOME)
     parser.add_argument("--zip-esterno", type=Path, default=DISCO / (NOME + ".zip"))
     parser.add_argument("--senza-disco", action="store_true", help="ignora gli originali su H")

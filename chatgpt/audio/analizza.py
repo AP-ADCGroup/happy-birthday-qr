@@ -100,7 +100,7 @@ def extract(x, step):
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent.parent / "originale" / "HappyBirthday^3^.zip"
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent.parent / "HappyBirthday^3^.zip"
     x = original(path)
     notes, rows = extract(x, beat(x))
     script = (HERE / "musica.js").read_text(encoding="ascii")

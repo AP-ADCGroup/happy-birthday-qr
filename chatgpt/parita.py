@@ -1,6 +1,6 @@
 """Confronto passo per passo tra main.py nel backup e il codice letto dal PNG.
 
-Da chatgpt/ eseguire "python parita.py". Sono opzionali --zip e
+Da HappyBirthdayQR eseguire "python parita.py". Sono opzionali --zip e
 --browser. Non usa i sorgenti della replica, l'HTML di sviluppo o payload.txt.
 I tempi sono simulati. Si verifica la logica fino alla quota y=300 inclusa.
 """
@@ -191,7 +191,7 @@ def riepilogo(traccia, generati):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--zip", type=Path, default=ROOT.parent / "originale" / "HappyBirthday^3^.zip")
+    parser.add_argument("--zip", type=Path, default=ROOT.parent / "HappyBirthday^3^.zip")
     parser.add_argument("--browser", default="msedge")
     args = parser.parse_args()
     comandi = [maschera for maschera, durata in PERCORSO for _ in range(durata)]

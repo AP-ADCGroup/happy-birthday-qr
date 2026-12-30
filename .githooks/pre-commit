@@ -1,0 +1,11 @@
+#!/bin/sh
+# Sul branch modello/NOME blocca i commit che toccano le cartelle degli altri o lo zip originale.
+ramo=$(git symbolic-ref --short -q HEAD)
+case "$ramo" in modello/*) nome=${ramo#modello/} ;; *) exit 0 ;; esac
+# Unione di main in corso: le modifiche degli altri arrivano da li'
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+vietati=$(git -c core.quotePath=false diff --cached --name-only --no-renames | grep -e / -e '^HappyBirthday.*\.zip$' | grep -v -e "^$nome/" -e '^\.githooks/')
+[ -z "$vietati" ] && exit 0
+echo "Commit bloccato: su $ramo si modifica solo $nome/. File non tuoi:" >&2
+echo "$vietati" >&2
+exit 1
