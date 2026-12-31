@@ -1,15 +1,18 @@
 """Prova il gioco recuperato dal solo PNG, senza sorgenti né file ausiliari.
 
-python collaudo.py                     Edge
-python collaudo.py msedge firefox      entrambi i motori di prova
+python collaudo.py                         Edge
+python collaudo.py msedge firefox webkit   tutti i motori di prova
 
 Per ripetere la prova bastano questo script, il proprio HappyBirthday.png,
 un browser di prova, Pillow, zxing-cpp e Playwright. Il contesto è offline.
 """
 import argparse
+import base64
 import hashlib
 import json
+import sys
 from pathlib import Path
+from urllib.parse import unquote_plus, unquote_to_bytes
 
 from PIL import Image
 import zxingcpp
@@ -26,6 +29,15 @@ def recupera():
     return qr.text
 
 
+def url_base64(url):
+    """Trasformazione manuale alternativa. Non simula il riconoscimento di iOS."""
+    testo = url.removeprefix('data:text/html,')
+    html = unquote_to_bytes(testo)
+    assert unquote_plus(testo).encode() == html
+    assert html.startswith(b'<body><script>') and html.endswith(b'</script>')
+    return 'data:text/html;base64,' + base64.b64encode(html).decode('ascii')
+
+
 def apri(browser, url, mobile, controllato, richieste, errori):
     contesto = browser.new_context(offline=True, has_touch=True, is_mobile=mobile,
                                   viewport=dict(width=850, height=350))
@@ -38,11 +50,13 @@ def apri(browser, url, mobile, controllato, richieste, errori):
         pagina.add_init_script("""
         window.requestAnimationFrame = () => 0;
         window.avvii = [];
-        const originale = AudioBufferSourceNode.prototype.start;
-        AudioBufferSourceNode.prototype.start = function(...args) {
-            avvii.push(this);
-            return originale.apply(this, args);
-        };
+        if (typeof AudioBufferSourceNode !== 'undefined') {
+            const originale = AudioBufferSourceNode.prototype.start;
+            AudioBufferSourceNode.prototype.start = function(...args) {
+                avvii.push(this);
+                return originale.apply(this, args);
+            };
+        }
         """)
     pagina.goto(url)
     pagina.wait_for_function('typeof F=="function" && !!document.querySelector("canvas")',
@@ -59,15 +73,20 @@ def prova_reale(browser, url, mobile, richieste, errori):
     primo = p.evaluate('JSON.stringify(O)')
     p.wait_for_function('s=>JSON.stringify(O)!=s', arg=primo, timeout=3000)
     dimensioni = []
-    for w,h in [(850,350),(390,820)]:
+    schermi = [(850,350),(390,820)]
+    if browser.browser_type.name == 'webkit':
+        # Dimensioni di iPhone 11, senza simulare la barra di Safari o la fotocamera.
+        schermi.extend([(414,896),(896,414)])
+    for w,h in schermi:
         p.set_viewport_size(dict(width=w,height=h))
         p.wait_for_timeout(200)
-        i,j,x,y,a,b = p.evaluate("""() => {
-            let r = document.querySelector('canvas').getBoundingClientRect();
-            return [innerWidth,innerHeight,r.x,r.y,r.width,r.height]
+        i,j,x,y,a,b,fit = p.evaluate("""() => {
+            const canvas = document.querySelector('canvas'), r = canvas.getBoundingClientRect();
+            return [visualViewport.width,visualViewport.height,r.x,r.y,r.width,r.height,
+                    getComputedStyle(canvas).objectFit]
         }""")
-        assert x>=-1 and y>=-1 and x+a<=i+1 and y+b<=j+1 and abs(a/b-1.95)<.01
-        dimensioni.append(dict(viewport=[w,h], css=[i,j], canvas=[x,y,a,b]))
+        assert abs(x)<=1 and abs(y)<=1 and abs(a-i)<=1 and abs(b-j)<=1 and fit=='contain'
+        dimensioni.append(dict(viewport=[w,h], css=[i,j], canvas=[x,y,a,b], object_fit=fit))
     p.set_viewport_size(dict(width=850,height=350))
     p.keyboard.down('ArrowRight')
     p.wait_for_function('x>12', timeout=3000)
@@ -92,9 +111,10 @@ def prova_controllata(browser, url, mobile, richieste, errori):
     def stato():
         return run('[x,y,h,O]')
     assert stato()[:3]==[1,250,0] and run('avvii.length')==0
-    # Un gesto reale iniettato nel sottosistema touch di Chromium. In Firefox
-    # Playwright offre il tap e usiamo il mouse per i PointerEvent del drag.
-    if mobile:
+    # CDP è disponibile solo su Chromium. Firefox e WebKit usano il mouse
+    # per i PointerEvent del trascinamento e il tap per il riavvio.
+    usa_cdp = browser.browser_type.name == 'chromium'
+    if usa_cdp:
         cdp = p.context.new_cdp_session(p)
         def dito(tipo, x=0, y=0):
             cdp.send('Input.dispatchTouchEvent',dict(type=tipo,
@@ -153,10 +173,24 @@ def prova_controllata(browser, url, mobile, richieste, errori):
     assert stato()==pausa and run('j.toDataURL()')==foto
     p.keyboard.press('Space')
     assert stato()==[1,250,0,[[950,200]]]
-    # Raccogliamo lo stato dopo il gesto senza cambiare la politica audio.
+    audio = verifica_audio(browser, p)
+    p.context.close()
+    return dict(clock='5 ms / tick', drag='CDP touch' if usa_cdp else 'mouse',
+                drag_16_steps=[17,234,-48], road_period=41, random_bounds='ok',
+                spawn_threshold='ok', crossing='ok', free_top_left='ok',
+                bottom_boundary=[300,301], same_pixels_after_pause=True,
+                space_restart='ok', audio=audio)
+
+
+def verifica_audio(browser, p):
+    # WebKit di Playwright per Windows può essere compilato senza Web Audio.
+    # L'assenza di entrambe le API è distinta da un errore di riproduzione.
+    if (sys.platform == 'win32' and browser.browser_type.name == 'webkit'
+            and p.evaluate("typeof AudioContext=='undefined' && typeof AudioBufferSourceNode=='undefined'")):
+        return dict(state='unavailable', reason='No Web Audio in Playwright WebKit for Windows')
     p.wait_for_function('avvii.length==1 && avvii[0].context.currentTime>0',
                         polling=30,timeout=3500)
-    audio = run("""() => {
+    audio = p.evaluate("""() => {
         let s=avvii[0], b=s.buffer, d=b.getChannelData(0), peak=0, sum=0;
         for(let v of d){peak=Math.max(peak,Math.abs(v));sum+=v*v}
         return {starts:avvii.length, loop:s.loop, rate:b.sampleRate,
@@ -165,12 +199,7 @@ def prova_controllata(browser, url, mobile, richieste, errori):
     }""")
     assert audio['loop'] and audio['starts']==1 and audio['samples']==128000
     assert audio['state']=='running' and .01<audio['rms']<audio['peak']<1
-    p.context.close()
-    return dict(clock='5 ms / tick', drag='CDP touch' if mobile else 'mouse',
-                drag_16_steps=[17,234,-48], road_period=41, random_bounds='ok',
-                spawn_threshold='ok', crossing='ok', free_top_left='ok',
-                bottom_boundary=[300,301], same_pixels_after_pause=True,
-                space_restart='ok', audio=audio)
+    return audio
 
 
 def main(names):
@@ -181,12 +210,19 @@ def main(names):
         for name in names:
             requests, errors = [], []
             mobile = name!='firefox'
-            browser = (pw.chromium.launch(channel=name) if mobile else pw.firefox.launch())
+            if name == 'webkit':
+                browser = pw.webkit.launch()
+            elif name == 'firefox':
+                browser = pw.firefox.launch()
+            else:
+                browser = pw.chromium.launch(channel=name)
             print(name,browser.version,flush=True)
             tests = dict(version=browser.version, mobile_emulation=mobile,
                          fresh=prova_reale(browser,url,mobile,requests,errors),
                          controlled=prova_controllata(browser,url,mobile,requests,errors),
                          request_schemes=requests, errors=errors)
+            if name == 'webkit':
+                tests['base64'] = prova_reale(browser,url_base64(url),mobile,requests,errors)
             browser.close()
             assert not set(requests)-{'data'} and not errors, (requests,errors)
             report['browsers'][name]=tests

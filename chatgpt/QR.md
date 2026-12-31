@@ -2,7 +2,9 @@
 
 `HappyBirthday.png` e `HappyBirthday.svg` rappresentano lo stesso simbolo. Basta stampare **uno dei due** in nero su carta bianca opaca, senza tagliare il bordo bianco. Nel formato 40-L la misura prevista è **16 cm per lato** compreso il bordo. Un foglio A4 è sufficiente. Se possibile usa la dimensione originale, disattiva l'adattamento automatico e misura con un righello.
 
-Il QR 40 contiene 177 × 177 moduli. Aggiungendo sei moduli bianchi per lato si arriva a 189 × 189. Un modulo misura circa 0,847 mm, cioè 20 punti a 600 dpi e 10 a 300 dpi. Ne risulta un PNG da 3.780 × 3.780 pixel e un disegno vettoriale da 160,02 mm. La misura è una raccomandazione di progetto. Non è stata verificata con una stampante o una fotocamera fisica.
+Il QR 40 contiene 177 × 177 moduli. Aggiungendo sei moduli bianchi per lato si arriva a 189 × 189. Un modulo misura circa 0,847 mm, cioè 20 punti a 600 dpi e 10 a 300 dpi. Ne risulta un PNG da 3.780 × 3.780 pixel e un disegno vettoriale da 160,02 mm. La misura consigliata resta da verificare su carta.
+
+Su [Android](README.md#su-android) scansiona il QR, copia tutto il testo e incollalo nella barra degli indirizzi di Firefox o Edge. Evita Chrome. Su [iPhone](README.md#su-iphone-con-comandi-rapidi) avvia la scansione da Comandi Rapidi. La procedura ha funzionato su iPhone 11.
 
 Inquadra il foglio in luce diffusa. Tieni il telefono parallelo, con il quadrato ben a fuoco e il margine bianco interamente visibile. Avvicinati abbastanza da occupare gran parte dell'inquadratura. Se il lettore rileva il codice ma mostra solo testo, la parte ottica è riuscita. L'interpretazione del testo e l'apertura del gioco dipendono dal lettore e dal browser.
 

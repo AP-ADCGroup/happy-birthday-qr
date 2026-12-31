@@ -1,10 +1,198 @@
 {
   "input": "HappyBirthday.png",
-  "size": 4163,
-  "sha256": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+  "size": 4093,
+  "sha256": "d8e592449162e744d4d8611eb9e5a96bf2afe729b7b54223d7e539e4be0f5452",
   "injection": "page.goto(data URL)",
   "device": "desktop headless",
   "browsers": {
+    "webkit": {
+      "version": "27.2",
+      "mobile_emulation": true,
+      "fresh": {
+        "clock": "requestAnimationFrame",
+        "offline_context": true,
+        "navigator_offline": true,
+        "first_load": "ok",
+        "layouts": [
+          {
+            "viewport": [
+              850,
+              350
+            ],
+            "css": [
+              980,
+              403.515625
+            ],
+            "canvas": [
+              0,
+              0,
+              980.0000610351562,
+              404.0000305175781
+            ],
+            "object_fit": "contain"
+          },
+          {
+            "viewport": [
+              390,
+              820
+            ],
+            "css": [
+              980,
+              2060.5
+            ],
+            "canvas": [
+              0,
+              0,
+              980,
+              2061
+            ],
+            "object_fit": "contain"
+          },
+          {
+            "viewport": [
+              414,
+              896
+            ],
+            "css": [
+              979.984375,
+              2120.953125
+            ],
+            "canvas": [
+              0,
+              0,
+              979.9999389648438,
+              2121
+            ],
+            "object_fit": "contain"
+          },
+          {
+            "viewport": [
+              896,
+              414
+            ],
+            "css": [
+              980,
+              452.8125
+            ],
+            "canvas": [
+              0,
+              0,
+              980,
+              453
+            ],
+            "object_fit": "contain"
+          }
+        ],
+        "keyboard": "ok",
+        "bottom_stop": "ok",
+        "touch_restart": "ok"
+      },
+      "controlled": {
+        "clock": "5 ms / tick",
+        "drag": "mouse",
+        "drag_16_steps": [
+          17,
+          234,
+          -48
+        ],
+        "road_period": 41,
+        "random_bounds": "ok",
+        "spawn_threshold": "ok",
+        "crossing": "ok",
+        "free_top_left": "ok",
+        "bottom_boundary": [
+          300,
+          301
+        ],
+        "same_pixels_after_pause": true,
+        "space_restart": "ok",
+        "audio": {
+          "state": "unavailable",
+          "reason": "No Web Audio in Playwright WebKit for Windows"
+        }
+      },
+      "request_schemes": [],
+      "errors": [],
+      "base64": {
+        "clock": "requestAnimationFrame",
+        "offline_context": true,
+        "navigator_offline": true,
+        "first_load": "ok",
+        "layouts": [
+          {
+            "viewport": [
+              850,
+              350
+            ],
+            "css": [
+              980,
+              403.515625
+            ],
+            "canvas": [
+              0,
+              0,
+              980.0000610351562,
+              404.0000305175781
+            ],
+            "object_fit": "contain"
+          },
+          {
+            "viewport": [
+              390,
+              820
+            ],
+            "css": [
+              980,
+              2060.5
+            ],
+            "canvas": [
+              0,
+              0,
+              980,
+              2061
+            ],
+            "object_fit": "contain"
+          },
+          {
+            "viewport": [
+              414,
+              896
+            ],
+            "css": [
+              979.984375,
+              2120.953125
+            ],
+            "canvas": [
+              0,
+              0,
+              979.9999389648438,
+              2121
+            ],
+            "object_fit": "contain"
+          },
+          {
+            "viewport": [
+              896,
+              414
+            ],
+            "css": [
+              980,
+              452.8125
+            ],
+            "canvas": [
+              0,
+              0,
+              980,
+              453
+            ],
+            "object_fit": "contain"
+          }
+        ],
+        "keyboard": "ok",
+        "bottom_stop": "ok",
+        "touch_restart": "ok"
+      }
+    },
     "msedge": {
       "version": "159.0.4402.78",
       "mobile_emulation": true,
@@ -20,15 +208,16 @@
               350
             ],
             "css": [
-              981,
-              404
+              980.0000610351562,
+              403.5294189453125
             ],
             "canvas": [
-              97.078125,
               0,
-              785.84375,
-              402.984375
-            ]
+              0,
+              981,
+              403
+            ],
+            "object_fit": "contain"
           },
           {
             "viewport": [
@@ -37,14 +226,15 @@
             ],
             "css": [
               980,
-              2061
+              2060.5126953125
             ],
             "canvas": [
               0,
-              778.71875,
+              0,
               980,
-              502.5625
-            ]
+              2060
+            ],
+            "object_fit": "contain"
           }
         ],
         "keyboard": "ok",
@@ -104,11 +294,12 @@
               350
             ],
             "canvas": [
-              83.75,
               0,
-              682.5,
+              0,
+              850,
               350
-            ]
+            ],
+            "object_fit": "contain"
           },
           {
             "viewport": [
@@ -121,10 +312,11 @@
             ],
             "canvas": [
               0,
-              310,
+              0,
               390,
-              200
-            ]
+              820
+            ],
+            "object_fit": "contain"
           }
         ],
         "keyboard": "ok",

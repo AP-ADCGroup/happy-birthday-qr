@@ -14,19 +14,19 @@ for([a,b,w]of [[0,27,45],[40,64,80],[0,143,90],[90,44,163],[350,75,140],[420,19,
     }
     for(i=0;i<5;i++){
         R(a+r(w),b,4,270,'1257');
-        R(a-3,b+3*i,w+9,2,i%2?'589':'234')
+        R(a-3,b+i*3,w+9,2,i%2?'589':'234')
     }
 }
 // Pubblicita', riflessi e neon sull'acciaio.
 shadowBlur=16;
 L=(x,y,w,h,k='6df')=>{shadowColor='#'+k;R(x,y,w,h,k);R(x,y,w,h,'fff4')};
 for(i=0;i<6;i++){
-    L(486+8*i,26-i,1,170,'65f');
+    L(486+i*8,26-i,1,170,'65f');
     L(0,149+i*4,85,1,i%2?'f49':'fc8');
     L(210,60+i*15,8,14,'92f');
     L(235,60+i*15,8,11,'c1f');
-    L(330,145+6*i,36,3,'fe8');
-    L(530,96+17*i,46,2,'a0f');
+    L(330,145+i*6,36,3,'fe8');
+    L(530,96+i*17,46,2,'a0f');
     L(622+i*8,90,3,155,i%2?'cdf':'a6f');
     L(108,183+i*5,83,2,'abc')
 }
@@ -36,7 +36,7 @@ for(i=0;i<3;i++){
     P('M106 0 193 28V25L106 3M106 25 193 0V3L106 28','223');
     translate(0,29)
 }
-resetTransform();
+setTransform();
 L(437,21,3,192,'ffc');
 L(584,149,40,19,'f0a');
 L(540,171,45,46,'f5e');
@@ -52,11 +52,11 @@ L(100,48,150,1);
 L(517,85,34,6,'fbf');
 L(110,62,70,2);
 L(268,50,5,69);
-fillStyle='white';
+fillStyle='#fff';
 font='bold 17px Arial';
-scale(1.3,.65);fillText('softsys',89,101);fillText('PLUG',451,243,29);fillText('IN NOW',451,256,26);resetTransform();
+scale(1.3,.65);fillText('softsys',89,101);fillText('PLUG',451,243,29);fillText('IN NOW',451,256,26);setTransform();
 P('M424 110 430 102H446L453 110 446 118H430ZM427 110 431 116H445L450 110 445 104H431','fff');
-rotate(-1.57);fillText('DATA INC',-121,278);resetTransform();
+rotate(-1.57);fillText('DATA INC',-121,278);setTransform();
 shadowBlur=0;
 // In primo piano edifici bassi, insegne e finestre.
 for(i=0;i<210;i++){
@@ -71,7 +71,7 @@ scale(1,.43);
 g=createRadialGradient(550,500,1,550,500,340);
 g.addColorStop(0,'#ebeafe52');
 g.addColorStop(1,'#acf0');
-fillStyle=g;fillRect(0,0,780,700);resetTransform();
+fillStyle=g;fillRect(0,0,780,700);setTransform();
 // Il manto stradale e' riutilizzato nei 41 fotogrammi dello scorrimento.
 R(0,300,900,100,'c8c3c8');
 R(0,359,564,3,'fd9');

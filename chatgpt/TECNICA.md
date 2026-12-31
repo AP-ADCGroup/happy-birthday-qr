@@ -15,13 +15,21 @@ I due ZIP da 23.513.216 byte hanno lo stesso SHA-256. Lo ZIP sviluppa 43.340.640
 | song.mp3 | 1.768.803 | stereo 44.100 Hz, 55,275 s |
 | Totale | 9.592.719 | file identici in entrambe le sorgenti |
 
-**Alternative misurate**. I sette file compressi occupano 9.584.086 byte nei flussi dello ZIP, senza intestazioni. Una singola schermata statica WebP a qualità 1, metodo 6 di Pillow, richiede già 9.602 byte e mancano animazione e logica. Un programma Canvas ricostruito e racchiuso in HTML Base64 costa 6.482 byte ASCII e 51.816 bit QR. Anche usando DEFLATE e Base64, il solo flusso compresso occupa 3.452 caratteri e 27.636 bit. Ho scelto la grafica procedurale con DEFLATE e base 41, per sfruttare il modo alfanumerico. Un eseguibile binario richiederebbe un interprete con accesso ai byte grezzi. Un comune lettore può invece copiare il testo scelto.
+**Alternative misurate**. I sette file compressi occupano 9.584.086 byte nei flussi dello ZIP, senza intestazioni. Una singola schermata statica WebP a qualità 1, metodo 6 di Pillow, richiede già 9.602 byte e mancano animazione e logica. Un programma Canvas ricostruito e racchiuso in HTML Base64 costa 6.342 byte ASCII e 50.746 bit QR. Anche usando DEFLATE e Base64, il solo flusso compresso occupa 3.388 caratteri e 27.124 bit. Ho scelto la grafica procedurale con DEFLATE e base 41, per sfruttare il modo alfanumerico. Un eseguibile binario richiederebbe un interprete con accesso ai byte grezzi. Un comune lettore può invece copiare il testo scelto.
 
-**Ottimizzazione**. Primo prototipo da 2.150 byte DEFLATE raw. Ho aggiunto insegne, dettagli dei veicoli, riflessi, finestre e texture. Il codice assemblato commentato misura 8.253 byte. Rimuovendo commenti e indentazione restano 4.821 byte. Di questi, 1.187 gestiscono gioco, comandi e primitive, 2.306 disegnano città e strada, 967 le sagome (388 moto, 153 missile, 426 torta), 361 la musica incluso un separatore. Le risorse procedurali occupano quindi 3.634 byte, inclusi i 64 della tabella musicale. Non ci sono immagini o MP3 esterni. La compressione congiunta con zlib 9 richiede 2.635 byte, Zopfli a 35 iterazioni 2.588 byte inclusi intestazione e controllo Adler-32. Le quote compresse per risorsa non sono additive.
+Il codice assemblato commentato misura 8.335 byte. Rimuovendo commenti e indentazione restano 4.717 byte, incluso il suffisso di build. Il gioco, i comandi e le primitive occupano 1.159 byte, la città e la strada 2.297, le sagome 900 e la musica 361. La compressione congiunta con zlib 9 richiede 2.582 byte. Zopfli a 100 iterazioni ne richiede 2.540 inclusi intestazione e controllo Adler-32. Le quote compresse per risorsa non sono additive.
 
-Ogni parola little-endian di due byte diventa tre simboli, perché 41³ supera 65.535. I 3.882 caratteri risultanti più 281 byte per formato e decodificatore formano **4.163 byte ASCII**. L'alfabeto è dentro il QR. Il documento converte le triplette in Uint16Array, usa Response in memoria e [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream) per espandere il codice, poi lo esegue. Servono un dispositivo little-endian, JavaScript, Canvas 2D, Path2D, Web Audio e un browser recente con unità CSS dvh. Nessun fetch, server, memoria locale o cache. La futura disponibilità delle API non si può garantire.
+Ogni parola little-endian di due byte diventa tre simboli, perché 41³ supera 65.535. I 3.810 caratteri risultanti più 283 byte per formato e decodificatore formano **4.093 byte ASCII**. L'alfabeto è dentro il QR. Il documento converte le triplette in Uint16Array, usa Response in memoria e [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream) per espandere il codice, poi lo esegue. Servono un dispositivo little-endian, JavaScript, Canvas 2D, Path2D e un browser recente con unità CSS dvh. La musica usa Web Audio quando disponibile. Nessun fetch, server, memoria locale o cache. La futura disponibilità delle API non si può garantire.
 
-**QR 40-L** da 177 × 177 moduli, maschera 3, 23.588 bit con intestazioni su 23.648 (99,7463%). Restano 60 bit per terminazione e riempimento. La versione 39-L offre 22.496 bit, la 40-M 18.672. I sei segmenti sono byte 83, alfanumerico 3.882, byte 54, numerico 10, alfanumerico 31, byte 103. Il massimo in modalità solo byte è 2.953. [Capacità DENSO WAVE](https://www.qrcode.com/en/about/version.html) e [dettagli di stampa](QR.md). Fra 12 ordinamenti dell'alfabeto ho selezionato il primo che ha superato anche le sei letture frontali Java, mantenendo la selezione automatica della maschera di Segno.
+**QR 40-L** da 177 × 177 moduli, maschera 3, 23.208 bit con intestazioni su 23.648 (98,1394%). Restano 440 bit per terminazione e riempimento. La versione 39-L offre 22.496 bit, la 40-M 18.672. I sei segmenti sono byte 83, alfanumerico 3.810, byte 56, numerico 10, alfanumerico 31, byte 103. Il massimo in modalità solo byte è 2.953. [Capacità DENSO WAVE](https://www.qrcode.com/en/about/version.html) e [dettagli di stampa](QR.md).
+
+## Apertura offline su iPhone
+
+Su iPhone 11 l’utente ha confermato l’avvio con la [procedura in Comandi Rapidi](README.md#su-iphone-con-comandi-rapidi). La sequenza **Scansiona un codice a barre o QR → URL → Apri URL** passa l’intero risultato della scansione al browser senza usare il campo di ricerca. Con il QR precedente, la scansione diretta e l’incolla in Safari e Chrome avevano avviato una ricerca. La conferma riguarda il percorso con le tre azioni. La versione di iOS e lo stato delle connessioni durante la prova fisica non sono stati registrati.
+
+Il codice precedente era lungo 4.163 caratteri. Si è scesi sotto 4.096 come precauzione per i campi di testo. Non abbiamo misurato una soglia di iOS che spieghi la ricerca. Il segno `+` del decodificatore è ora scritto come `%2B`. La decodifica percentuale semplice e quella che tratta un più letterale come spazio restituiscono lo stesso HTML di 4.056 byte. La variante Base64 della guida si costruisce **sul telefono dopo la lettura**, partendo da questo HTML.
+
+Il canvas occupa il viewport. `object-fit:contain` centra l'immagine a proporzioni costanti e i gesti rimangono attivi anche sulle bande nere. Per ridurre il codice si usano le coordinate locali della torta e si ripristina la trasformazione dopo ciascuna sagoma. Per un fotogramma fissato con moto a (240,140) e coppia a (800,150) il PNG prodotto dal canvas coincide con quello della versione precedente in ciascuno dei tre motori di prova.
 
 ## Fedeltà e differenze
 
@@ -34,25 +42,26 @@ Ogni parola little-endian di due byte diventa tre simboli, perché 41³ supera 6
 
 ## Prove e riproduzione
 
-- [Rapporto QR](qr-report.json). PNG 3.780 × 3.780 a 600 dpi e SVG rasterizzato identici. ZXing-C++ ha restituito i byte esatti in 20/22 letture, fallendo entrambe le prospettive a 2 px/modulo. OpenCV ArUco riesce a 5 px/modulo, il rilevatore classico non individua il codice. PDF A4 decodificato per intero a 300 dpi con PDFium e Poppler. ZXing Java 3.5.3 riconosce una URI esatta a 20, 10, 5, 4, 3 e 2 px/modulo frontali. Non ha letto le 12 prospettive simulate, quindi tenere la fotocamera parallela è importante.
-- [Prova dal solo PNG](test-browser.json). Cartella isolata con immagine e collaudo.py. Edge 159.0.4402.78 con emulazione mobile e Firefox 162.0.1 desktop, contesti nuovi offline, nessuna richiesta esterna. Navigazione diretta tramite Playwright, schermi 850 × 350 e 390 × 820, tasti, tap, trascinamento touch emulato su Edge e mouse su Firefox, stop, riavvio, buffer audio attivo. Non si sono provati barra degli indirizzi Android, A56, fotocamera o carta fisica.
+- [Rapporto QR](qr-report.json). PNG 3.780 × 3.780 a 600 dpi e SVG rasterizzato identici. ZXing-C++ ha restituito i byte esatti in 20/22 letture, fallendo entrambe le prospettive a 2 px/modulo. OpenCV ArUco riesce a 5 px/modulo, il rilevatore classico non individua il codice. PDF A4 decodificato per intero a 300 dpi con PDFium. I risultati storici di Poppler e ZXing Java riguardano il QR precedente.
+- [Prova dal solo PNG](test-browser.json) con Playwright su Windows. WebKit 27.2 ed Edge 159.0.4402.78 in modalità mobile e Firefox 162.0.1 desktop, contesti nuovi offline, nessuna richiesta esterna. Test di tastiera, tap, trascinamento touch emulato su Edge e mouse sugli altri motori, arresto e riavvio. WebKit ha eseguito anche l'URL Base64 e i test a 414 × 896 e 896 × 414. Audio verificato su Edge e Firefox. La build Windows di WebKit non espone Web Audio, quindi il gioco continua in silenzio. Playwright usa `page.goto`, senza passare da Fotocamera, Comandi Rapidi o barra degli indirizzi.
 - [Parità](confronto/parita.json). In 6.000 passi simulati fino a y=300, con identici input e numeri casuali, zero divergenze nella posizione della moto, nella strada, nelle coppie utili e nelle coordinate di disegno. Sono incluse 1.471 sovrapposizioni di rettangoli. Il test estrae con AST le funzioni e il corpo del ciclo originale verificato per hash. La perdita e il riavvio sono verificati separatamente in collaudo.py.
 
-Comandi nella cartella del progetto con Python 3.13.1. Le dipendenze servono solo allo sviluppo. Nel workspace è già disponibile il Python di `../.venv/Scripts/python.exe`. Per un nuovo ambiente installare le librerie da requirements.txt. La rigenerazione del QR non accede al backup.
+Comandi nella cartella del progetto, verificati con Python 3.12.16 per build, stampa e test del browser. Le dipendenze servono solo allo sviluppo. La rigenerazione del QR non accede al backup.
 
 ```powershell
 python -m pip install -r requirements.txt
 python build.py
 python qr.py verify
 python stampa.py
-python collaudo.py msedge
+python -m playwright install firefox webkit
+python collaudo.py webkit msedge firefox
 ```
 
-Per ripetere anche Firefox con la versione Playwright installata usare `python collaudo.py msedge firefox`. In questa postazione impostare prima `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD/../.work/pw"`. In un ambiente nuovo si può installare il browser di test con `python -m playwright install firefox`. Per il controllo Java opzionale usare JDK 17 e ZXing Core 3.5.3, comandi in Leggi.java. Solo per i confronti con il backup, lasciare lo ZIP originale nella cartella superiore ed eseguire `python confronta.py`, `python parita.py` e `python audio/analizza.py`.
+Il comando di prova presuppone che Edge sia disponibile sul PC. Per provare solo WebKit usare `python collaudo.py webkit`. Per usare una cache locale impostare `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD/.work/pw"` prima di installare e avviare i browser. Per il controllo Java opzionale usare JDK 17 e ZXing Core 3.5.3, comandi in Leggi.java. Solo per i confronti con il backup, lasciare lo ZIP originale nella cartella superiore ed eseguire `python confronta.py`, `python parita.py` e `python audio/analizza.py`.
 
 **Recupero**. Con il solo PNG e qr.py, Pillow e zxing-cpp, eseguire `python qr.py decode`. Si ottengono decoded.txt e gioca.html, il documento esatto dopo decodifica percentuale. Il codice è nei file gioco.js, scenario.js, sprites.js e audio/musica.js. sviluppo.html è l'assemblato leggibile. gioco.min.js è il codice effettivo dopo espansione, gioco.zlib il suo flusso compresso. payload.txt è il testo esatto senza ritorno a capo. [Misure di costruzione](build-report.json).
 
 SHA-256 del testo recuperato e di payload.txt
 
-`f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07`
+`d8e592449162e744d4d8611eb9e5a96bf2afe729b7b54223d7e539e4be0f5452`
 

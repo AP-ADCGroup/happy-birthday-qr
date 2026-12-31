@@ -79,17 +79,35 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
 - **Claude:** [scarica lo ZIP](https://github.com/AP-ADCGroup/happy-birthday-qr/archive/refs/heads/modello/claude.zip), poi apri `claude/sviluppo/gioco-sviluppo.html`
 - **ChatGPT:** [scarica lo ZIP](https://github.com/AP-ADCGroup/happy-birthday-qr/archive/refs/heads/main.zip), poi apri `chatgpt/gioca.html`
 
-**Sul telefono servono Firefox o Edge.** Chrome non va bene: invece di aprire il gioco fa partire una ricerca.
+**Sul telefono** mostra il QR a schermo intero su un altro dispositivo oppure stampa il PDF al 100%, senza “adatta alla pagina”. Per provare l’avvio offline, attiva la modalità aereo e spegni il Wi-Fi prima della scansione.
 
-1. Installa Firefox o Edge, se non li hai. Poi apri uno dei QR a tutto schermo sul computer oppure stampa il PDF al 100%, senza “adatta alla pagina”.
-2. Attiva la modalità aereo e spegni il Wi-Fi: è il modo più semplice per vedere se il gioco è davvero tutto lì. Inquadra il QR per intero, bordo bianco compreso.
-3. Compare una lunga riga di testo che inizia con `data:text/html,`. **Quello è il gioco.** Copia tutto, incollalo nella barra degli indirizzi di **Firefox** o di **Edge** e premi **Vai**. “Condividi” non serve.
+### Su Android
+
+1. **Scansiona il QR** con la fotocamera o il lettore QR del telefono. Inquadra anche il bordo bianco.
+2. Scegli **Copia** per copiare **tutto il testo** della scansione. Inizia con `data:text/html,` e contiene il gioco.
+3. Apri **Firefox** o **Microsoft Edge**, **incolla** il testo nella **barra degli indirizzi** e premi **Vai**. **Evita Chrome**, perché può avviare una ricerca invece di aprire il gioco.
 4. Tocca lo schermo per avviare la musica e tieni il telefono in orizzontale. Con la versione di Claude dovrebbe girare da solo.
 
 > [!NOTE]
-> Su un Galaxy A56 si giocano, con Firefox e con Edge, la versione di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/STRESS.md). Restano da verificare la scansione su carta e l’iPhone.
+> La prova su Android con Firefox ed Edge ha riguardato la versione precedente di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/STRESS.md). Resta da verificare la scansione su carta.
 >
-> Se vedi una pagina bianca, il testo potrebbe essere arrivato incompleto: riprova con un’altra app per leggere i QR.
+> Se vedi una pagina bianca, ripeti la scansione e controlla di aver copiato il testo per intero.
+
+### Su iPhone con Comandi Rapidi
+
+**Avvio confermato su iPhone 11 con il [QR di ChatGPT](chatgpt/HappyBirthday.png).** Serve iOS 16.4 o successivo. Se hai già **Comandi Rapidi**, puoi giocare senza installare nulla.
+
+La prima volta apri **Comandi Rapidi**, tocca **+** e aggiungi queste tre azioni in ordine.
+
+1. Cerca **QR** e scegli **Scansiona un codice a barre o QR**.
+2. Aggiungi **URL**. Nel campo dell’indirizzo inserisci come variabile il **risultato della scansione**. Lascia solo la variabile, senza `https://` davanti.
+3. Aggiungi **Apri URL** e seleziona il risultato dell’azione **URL** del punto 2.
+
+Salva il comando come **Happy Birthday**. Ogni volta che vuoi giocare, tocca il comando e inquadra il QR per intero, bordo bianco compreso.
+
+Se Safari o Chrome propongono una ricerca, annullala e avvia la scansione dal comando salvato. [Guida iOS e risoluzione dei problemi](chatgpt/README.md#su-iphone-con-comandi-rapidi).
+
+### Comandi di gioco
 
 | | Telefono | Computer |
 |---|---|---|
@@ -100,7 +118,7 @@ E il vecchio bug? Prova a guidare dritto contro un missile. Ti attraversa senza 
 
 ## Dentro il QR
 
-Questi sono gli stessi due QR, con un colore per ogni pezzo del gioco. Sono moduli veri: anche così colorati si leggono ancora.
+Ogni colore mostra quanto spazio occupa una parte del gioco. I QR colorati si possono ancora leggere. Per ChatGPT, la mappa e le quote nella tabella si riferiscono alla versione precedente da 4.163 caratteri. Il [QR attuale](chatgpt/HappyBirthday.png) occupa [2.901 byte](chatgpt/qr-report.json).
 
 <table>
   <tr>
@@ -133,7 +151,7 @@ I colori sembrano coriandoli perché un QR sparpaglia i suoi dati: così una pic
 | **Musica** | ciclo di 55 secondi, come l'originale | ciclo di 15 secondi, 64 note |
 | **Velocità** | 107 passi al secondo, misurati sull'originale | 200 passi al secondo, scritti nell'originale |
 | **Compressione** | fatta su misura, con il decodificatore dentro il QR | DEFLATE, che il browser sa già aprire |
-| **Testo nel QR** | 6.591 caratteri, quasi tutti cifre | 4.163 caratteri, quasi tutti lettere e cifre |
+| **Testo nel QR** | 6.591 caratteri, quasi tutti cifre | 4.093 caratteri, quasi tutti lettere e cifre |
 | **Stampa consigliata** | 17 cm | 16 cm |
 
 ## Per chi ci lavora

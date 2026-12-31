@@ -68,7 +68,8 @@ def url(data):
         "new(DecompressionStream)('deflate'))).text().then(eval)"
     )
     markup = '<body><script>'+loader+'</script>'
-    return ('data:text/html,' + quote(markup, safe="!$'()*+,-./:;=@")).encode('ascii')
+    # Un + letterale diventa spazio in alcuni decodificatori di URL.
+    return ('data:text/html,' + quote(markup, safe="!$'()*,-./:;=@")).encode('ascii')
 
 
 def unpack(payload):
