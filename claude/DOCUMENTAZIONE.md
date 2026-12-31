@@ -1,7 +1,7 @@
 # Documentazione tecnica
 
 ## Risultato: si gioca copiando il testo del QR
-Il testo va incollato nella barra degli indirizzi di Firefox o di Edge. Funziona sul computer con entrambi. Su un Galaxy A56 ha funzionato un QR di prova con le stesse correzioni; questa versione lì è da riprovare.
+Il testo va incollato nella barra degli indirizzi di Firefox o di Edge. Su un Galaxy A56 ha funzionato un QR di prova con le stesse correzioni; questa versione non è ancora stata provata su un telefono. Sul computer parte in entrambi i browser, aperta da uno strumento automatico: incollare il testo a mano lì non è stato provato.
 
 **Rettifica del 31 dicembre 2026.** Qui c'era scritto di usare Condividi > Chrome. Era una deduzione dal codice di Chrome, mai provata, ed era sbagliata. Inoltre la prima versione sul telefono non partiva con nessun browser. Cause, prove e correzioni sono in [STRESS.md](STRESS.md).
 
@@ -68,7 +68,7 @@ Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto ne
 | Gioco avviato dal solo testo riletto, senza rete, in Edge 159 che simula lo schermo di un telefono | 18/18 (`qr/collaudo.json`) |
 | Avvio e 100 ripartenze in Edge 159 e in Firefox 162, sul computer | 5 avvii su 5 e 100 su 100 in entrambi |
 | Telefono vero, Galaxy A56, con un QR di prova che ha le stesse correzioni | funziona con Firefox ed Edge; Chrome fa partire una ricerca |
-| Musica: scarto medio degli attacchi / somiglianza armonica / volume medio | 5 ms / 0,88 su 1 / 0,178 contro 0,178 |
+| Musica: scarto medio degli attacchi / somiglianza armonica / volume medio | 5 ms / 0,88 su 1 / 0,179 contro 0,178 |
 | Due build consecutive | file identici |
 
 **Non provato:** questa versione su un telefono vero, scansione di un foglio stampato, iPhone, Samsung Browser. ZBar è debole con le foto inclinate: meglio la fotocamera del telefono che un'app basata su ZBar.
@@ -78,7 +78,7 @@ Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto ne
 - La moto può uscire dallo schermo a sinistra, a destra e in alto.
 - La strada scatta indietro ogni 120 pixel.
 - Alla caduta l'immagine si blocca e la musica continua.
-- `tick(200)` non regola a 200 fps: ogni passo dura il lavoro del gioco più almeno 5 ms di attesa. Con pygame 2.1.2 sono circa 109 passi al secondo, che scendono a circa 60 se Windows non rispetta il timer preciso. La replica ne fa sempre 107,5.
+- `tick(200)` non regola a 200 fps: ogni passo dura il lavoro del gioco più almeno 5 ms di attesa. Con pygame 2.1.2 sono da 105 a 109 passi al secondo, che scendono a circa 60 se Windows non rispetta il timer preciso. La replica ne fa sempre 107,5.
 
 ## Differenze dall'originale
 - **Sfondo:** molto più sfocato. Si riconoscono composizione, colori e torri; si perdono dettagli, volti e scritte piccole. "softsys" e "DATA INC" sono riscritte con un carattere di sistema. Le finestre accese sono casuali e cambiano a ogni avvio.

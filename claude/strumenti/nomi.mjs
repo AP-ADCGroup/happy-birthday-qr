@@ -17,7 +17,7 @@ export function costo(t) {
   return bit; }
 
 // ---- variabili e parametri, con le posizioni in cui compaiono
-const FISSI = new Set('cHXD' + 'xyzOTKAwFIsdB');         // usati dal caricatore (src/avvio.js) o letti dalle prove in stress/ e collaudo.py
+const FISSI = new Set('cHXD' + 'Wfghlm' + 'xyzOTKAwFIsdB');   // passati dal caricatore (src/avvio.js), riscritti da lui a ogni bit, o letti dalle prove in stress/ e collaudo.py
 function simboli(acorn, t) {
   const S = [], glob = new Map();
   const usa = (nome, pos, pila) => {

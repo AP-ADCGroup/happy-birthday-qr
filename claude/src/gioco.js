@@ -6,7 +6,7 @@
 ({ sin, exp, random, sign } = Math);
 c.width = 780;
 c.height = 400;
-// la scena riempie lo schermo senza deformarsi: il dito guida da ovunque, e su iPhone, dove lo schermo intero manca, si vede tutta
+// la scena riempie lo schermo senza deformarsi: il dito guida da quasi ovunque, e su iPhone, dove lo schermo intero manca, si vede quasi tutta
 c.style = "width:100%;height:95dvh;object-fit:contain;touch-action:none";
 c.before(document.title = "Happy Birthday<3");
 w = c.getContext("2d");

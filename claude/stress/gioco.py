@@ -89,7 +89,8 @@ with sync_playwright() as p:
             legenda_cicli='[numero, ripartenza, immagine ferma dopo la caduta, partita nuova in movimento]', elenco=cicli); r = R['ripartenze']
         print('ripartenze', {k: v for k, v in r.items() if k not in ('elenco', 'legenda_cicli')})
         K |= {'diagonale, rilascio e missile che attraversa la moto': C['diagonale']['esito'] and C['rilascio_ferma_la_moto'] and C['missile_attraversa_la_moto']['esito'], 'il dito guida la moto': C['trascinare_il_dito_guida']['esito'], f'{CICLI} ripartenze su {CICLI}': len(buoni) == CICLI, 'la scena si vede ancora alla fine': visibile,
-              'la musica parte una volta sola': ora['avvii'] == 1, 'un solo giro del gioco per fotogramma': r['giri_del_gioco_per_fotogramma'] == 1, 'velocita\' invariata dopo le ripartenze (107,5 px/s, entro il 3%)': abs(r['px_al_secondo_dopo'] / 107.5 - 1) < .03, 'nessuna richiesta esterna': not rete + reg['richieste_esterne']}
+              'la musica parte una volta sola': ora['avvii'] == 1, 'un solo giro del gioco per fotogramma': r['giri_del_gioco_per_fotogramma'] < 1.5,      # due giri darebbero 2; Firefox a volte ripete lo stesso istante
+              'velocita\' invariata dopo le ripartenze (107,5 px/s, entro il 3%)': abs(r['px_al_secondo_dopo'] / 107.5 - 1) < .03, 'nessuna richiesta esterna': not rete + reg['richieste_esterne']}
         if not finto: K['la musica si sente'] = r['audio']['cicli_in_cui_si_sente'] > CICLI / 2      # gli ultimi secondi del brano sono silenziosi anche nell'originale
         if schermo:                                                            # quanto si vede del gioco sullo schermo di un iPhone, che non ha lo schermo intero
             R['schermo_iphone'] = {}

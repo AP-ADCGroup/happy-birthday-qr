@@ -1,6 +1,6 @@
 # Stress test della versione di Claude
 
-**Se domani rimanesse solo questo QR, potremmo ancora giocare? Sul computer sì, con Edge e con Firefox. Sul telefono ha funzionato un QR di prova con le stesse correzioni; questa versione lì è da riprovare.**
+**Se domani rimanesse solo questo QR, potremmo ancora giocare? Sul computer sì, con Edge e con Firefox. Sul telefono ha funzionato un QR di prova con le stesse correzioni; questa versione non è ancora stata provata lì.**
 
 La prima versione aveva fallito la prova più importante: sul telefono non partiva. Qui ci sono i risultati di entrambe, con i fallimenti documentati prima di correggerli. Ogni rapporto riporta le impronte SHA-256 dei file provati. La procedura segue lo `STRESS.md` di ChatGPT, così i risultati si possono confrontare.
 
@@ -19,7 +19,7 @@ La prima versione aveva fallito la prova più importante: sul telefono non parti
 | Spazio nel QR | 23.570 bit su 23.648 | 23.643 bit su 23.648 | 23.588 bit su 23.648 |
 
 <sub>¹ Dal suo `chatgpt/STRESS.md`, branch `modello/chatgpt`, commit `5f51417`.<br>
-² Le prove sull'A56 le ha fatte una persona, con le versioni sullo stesso telefono: ha inquadrato il codice, copiato il testo e incollato il testo nella barra degli indirizzi.<br>
+² Le prove sull'A56 le ha fatte una persona, sempre sullo stesso telefono, con la prima versione, il QR di prova e la versione di ChatGPT: ha inquadrato il codice, copiato il testo e lo ha incollato nella barra degli indirizzi.<br>
 ³ Lì Chrome fa partire una ricerca anche con un indirizzo di 17 caratteri, `data:text/html,OK`.<br>
 ⁴ Le mie sono in tempo reale, le sue in tempo simulato.<br>
 ⁵ Un passo è un aggiornamento del gioco e dura 9,3 millesimi di secondo.</sub>
@@ -46,11 +46,11 @@ Nella prima partita ora coincidono con l'originale in ogni passo. Dopo una ripar
 ### 4. La musica aveva due difetti: uno corretto
 
 - **Note sovrapposte: corretto.** In 16 frasi su 24 la seconda nota non si fermava quando partiva la terza, e per 0,24 secondi suonavano insieme.
-- **Batteria tagliata: resta.** Tutti i 50 colpi di rullante e circa 40 colpi di cassa su 51 superano per un istante il volume massimo. È lo 0,25% dei campioni; nell'originale non succede mai. Per evitarlo dovrei abbassare tutta la musica.
+- **Batteria tagliata: resta.** Tutti i 50 colpi di rullante e circa 40 colpi di cassa su 51 superano per un istante il volume massimo. È lo 0,26% dei campioni; nell'originale non succede mai. Per evitarlo dovrei abbassare tutta la musica.
 
-### 5. Il dito fuori dalla scena perdeva il controllo: corretto
+### 5. Il dito fuori dalla scena perdeva il controllo: corretto quasi del tutto
 
-Senza schermo intero, chi trascinava il dito sotto la scena faceva partire la moto, che poi continuava da sola. Ora la scena occupa quasi tutto lo schermo senza deformarsi, e il dito guida da ogni punto provato.
+Senza schermo intero, chi trascinava il dito sotto la scena faceva partire la moto, che poi continuava da sola. Ora la scena occupa quasi tutto lo schermo senza deformarsi, e il dito guida anche da sopra e da sotto. Il difetto resta se il dito parte dalla riga del titolo o dall'ultima striscia in fondo, circa il 4% dello schermo, oppure se è il telefono ad annullare il gesto. Un tocco sulla scena ferma la moto.
 
 ## Lettura del QR
 
@@ -149,7 +149,7 @@ I decibel misurano la vicinanza all'originale: più sono, meglio è. In parole s
 |---|---|---|
 | Durata del ciclo | 55,275 s | 55,275 s |
 | La nota giusta è la più forte | 78 su 80 | 80 su 80 |
-| Volume medio | 0,178 | 0,178 |
+| Volume medio | 0,178 | 0,179 |
 | Canali | stereo, 44,1 kHz | mono, 24 kHz |
 
 In media gli attacchi delle note sono sfasati di 5 millesimi di secondo. La somiglianza armonica è 0,88 su 1; alzando la replica di un semitono scende a 0,58, quindi la misura distingue davvero le note. Manca il breve passaggio a metà brano. [Rapporto](stress/rapporti/fedelta.json)
@@ -160,14 +160,14 @@ Misurate in Edge sul computer, con uno schermo a 144 Hz. Il rallentamento del pr
 
 | | Processore pieno | 4 volte più lento | 6 volte più lento |
 |---|---:|---:|---:|
-| Primo fotogramma, mediana | 0,7 s | 3,2 s | 5,0 s |
-| Fotogrammi al secondo | 144 | 130 | 126 |
+| Primo fotogramma, mediana | 0,7 s | 3,1 s | 5,1 s |
+| Fotogrammi al secondo | 144 | 144 | 144 |
 | Passi di gioco al secondo | 108 | 108 | 108 |
 
 - **Fino al primo fotogramma lo schermo resta vuoto.** I tempi dipendono da quanto è libero il computer: provate una dopo l'altra, la prima versione e questa partono in tempi uguali.
 - **La velocità non dipende dallo schermo:** è la stessa da 30 a 144 Hz.
-- **Dopo un'ora in secondo piano**, simulata, il gioco si ferma circa un secondo per recuperare.
-- **L'originale chiede 200 passi al secondo**, ma ne fa 108 con pygame 2.1.2 quando Windows rispetta il timer preciso, e circa 60 quando non lo fa. La replica ne fa sempre 107,5.
+- **Dopo un'ora in secondo piano**, simulata, il gioco si ferma circa un secondo per recuperare. Dopo diverse ore può fermarsi per alcuni secondi.
+- **L'originale chiede 200 passi al secondo**, ma con pygame 2.1.2 ne fa da 105 a 109, secondo la misura, quando Windows rispetta il timer preciso. Quando non lo fa scende a circa 60. La replica ne fa sempre 107,5.
 
 [Rapporto](stress/rapporti/prestazioni.json)
 
@@ -201,11 +201,11 @@ L'originale occupa 9.592.719 byte: 3.246 volte tanto. Il QR si ricostruisce iden
 - **Questa versione non è ancora stata aperta su un telefono.** Sull'A56 è stato provato il QR di prova. Rispetto a quello qui cambiano l'adattamento allo schermo, i missili, la durata di una nota, un'insegna, il colore della linea gialla e la codifica dello sfondo.
 - **Le letture sono simulate.** Non dicono quanto spesso riesce la scansione di un foglio vero.
 - **I browser sono aperti da uno strumento automatico**, che carica direttamente l'indirizzo. Sul computer non ho provato a incollarlo a mano.
-- **Della prova sull'A56 non conosco** le versioni dei browser, né se in Edge la città era a colori.
+- **Della prova sull'A56 non conosco** le versioni dei browser, l'app usata per leggere il codice, né se in Edge la città era a colori.
 
 ## Rifare le prove
 
-Servono Python 3.13, Node, Microsoft Edge e un `git clone` del progetto. Lo ZIP di GitHub non basta: `lettura.py` prende lo strumento di ChatGPT dal commit `b99282f`, nel branch `modello/chatgpt`. Nessuno script modifica il gioco.
+Servono Python 3.13, Node, Microsoft Edge e un `git clone` del progetto. Lo ZIP di GitHub non basta: `lettura.py` prende lo strumento di ChatGPT dal commit `b99282f` del branch `modello/chatgpt`, e se non lo trova si ferma. Nessuno script modifica il gioco.
 
 Dalla cartella `claude/`:
 

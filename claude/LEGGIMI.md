@@ -7,14 +7,14 @@ Tutto il gioco del 2022 sta in un solo QR. Per giocare non servono internet né 
 **Sul telefono** servono Firefox o Edge:
 1. Inquadra il QR per intero e copia tutto il testo che compare.
 2. Incollalo nella barra degli indirizzi di Firefox o di Edge e premi Vai.
-3. Tocca lo schermo: parte la musica e l'immagine gira in orizzontale.
+3. Tocca lo schermo: parte la musica e l'immagine dovrebbe girare in orizzontale. Se non succede, gira il telefono.
 
 Chrome non va bene: al posto del gioco fa partire una ricerca. Non usare nemmeno "Condividi".
 
-**Sul computer** scarica tutto il progetto (su GitHub: Code > Download ZIP), estrailo e apri `sviluppo/gioco-sviluppo.html` con un doppio clic. Il file da solo non basta.
+**Sul computer** scarica tutto il progetto (su GitHub: Code > Download ZIP), estrailo e fai doppio clic su `claude/sviluppo/gioco-sviluppo.html`. Il file da solo non basta.
 
 > [!NOTE]
-> La prima versione sul telefono non partiva. Le correzioni sono state provate su un Galaxy A56 con un [QR di prova](stress/versione-di-prova/QR-di-prova.png), con Firefox e con Edge. Questa versione contiene le stesse correzioni, ma lì è da riprovare. L'iPhone non è mai stato provato: serve almeno iOS 16.4. La storia completa è in [STRESS.md](STRESS.md).
+> La prima versione sul telefono non partiva. Le correzioni sono state provate su un Galaxy A56 con un [QR di prova](stress/versione-di-prova/QR-di-prova.png), con Firefox e con Edge. Questa versione contiene le stesse correzioni, ma non è ancora stata provata su un telefono. L'iPhone non è mai stato provato: serve almeno iOS 16.4. La storia completa è in [STRESS.md](STRESS.md).
 
 | | Telefono | Computer |
 |---|---|---|

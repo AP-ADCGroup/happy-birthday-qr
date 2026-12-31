@@ -74,17 +74,19 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
 
 ## Come si gioca
 
-**Sul computer** scarica il progetto (**Code > Download ZIP**) ed estrailo, poi apri con un doppio clic [il gioco di Claude](claude/sviluppo/gioco-sviluppo.html) o [quello di ChatGPT](chatgpt/gioca.html).
+**Sul computer** scarica il progetto (**Code > Download ZIP**) ed estrailo, poi fai doppio clic su [`claude/sviluppo/gioco-sviluppo.html`](claude/sviluppo/gioco-sviluppo.html) o su [`chatgpt/gioca.html`](chatgpt/gioca.html).
 
 **Sul telefono servono Firefox o Edge.** Chrome non va bene: invece di aprire il gioco fa partire una ricerca.
 
 1. Installa Firefox o Edge, se non li hai. Poi apri uno dei QR a tutto schermo sul computer oppure stampa il PDF al 100%, senza “adatta alla pagina”.
 2. Attiva la modalità aereo e spegni il Wi-Fi: è il modo più semplice per vedere se il gioco è davvero tutto lì. Inquadra il QR per intero, bordo bianco compreso.
 3. Compare una lunga riga di testo che inizia con `data:text/html,`. **Quello è il gioco.** Copia tutto, incollalo nella barra degli indirizzi di **Firefox** o di **Edge** e premi **Vai**. “Condividi” non serve.
-4. Tocca lo schermo per avviare la musica e tieni il telefono in orizzontale. Con la versione di Claude lo schermo gira da solo.
+4. Tocca lo schermo per avviare la musica e tieni il telefono in orizzontale. Con la versione di Claude dovrebbe girare da solo.
 
 > [!NOTE]
-> Su un Galaxy A56 si gioca con Firefox e con Edge. Per Claude lì è stato provato un QR di prova con le stesse correzioni: [la versione attuale è da riprovare](claude/STRESS.md). Restano da verificare la scansione su carta e l’iPhone. Alcuni lettori tagliano il testo.
+> Su un Galaxy A56 si giocano, con Firefox e con Edge, la versione di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](claude/STRESS.md). Restano da verificare la scansione su carta e l’iPhone.
+>
+> Se vedi una pagina bianca, il testo potrebbe essere arrivato incompleto: riprova con un’altra app per leggere i QR.
 
 | | Telefono | Computer |
 |---|---|---|

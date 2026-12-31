@@ -24,9 +24,9 @@
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "fbba4c551f7d7009723da79bcde26bfe84afd291dd4d3b4a08e56b1239474ff5",
   "qr/HappyBirthday-QR.svg": "3278203de9d61a3be3ede00122d3ca39e29bfc2aae4b77ed8530d7144d8e3245",
-  "qr/HappyBirthday-QR-A4.pdf": "69f0119581308bfe445a3e1c9bd29360a1b992b8dadfdbc1bafa81d164e0b65d",
+  "qr/HappyBirthday-QR-A4.pdf": "4c23e65a9565533bb4e52699b1f5dafa0be6283ced6b0a1784f67ac33da9b781",
   "qr/payload.txt": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
-  "src/gioco.js": "5f92484fd3c85d9c6dbc54c72f1bc573139139e9fec54dc268cfc50cb2bc58eb",
+  "src/gioco.js": "cf3a1359b2691c99ae9ab03cd3446aacb0a1ae40d672586b3364a8033154e9a3",
   "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
   "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
   "src/sfondo.obu": "2f346e1aa149a3c463f8abb9ba3ed1bb0f61a3a7acf64509adb046623a18b384"
@@ -35,16 +35,16 @@
   "browser": "edge",
   "avvio": {
    "processore pieno": {
-    "mediana_ms": 718,
-    "prove_ms": [877, 692, 752, 762, 714, 723, 712, 695]
+    "mediana_ms": 707,
+    "prove_ms": [699, 683, 703, 693, 712, 731, 718, 711]
    },
    "processore rallentato 4 volte": {
-    "mediana_ms": 3196,
-    "prove_ms": [3196, 3200, 3180]
+    "mediana_ms": 3126,
+    "prove_ms": [3120, 3223, 3126]
    },
    "processore rallentato 6 volte": {
-    "mediana_ms": 5026,
-    "prove_ms": [4978, 5044, 5026]
+    "mediana_ms": 5056,
+    "prove_ms": [5056, 5055, 5077]
    }
   },
   "fluidita": {
@@ -54,26 +54,26 @@
      "mediana": 0.0,
      "p95": 0.1
     },
-    "intervallo_massimo_ms": 7.1,
+    "intervallo_massimo_ms": 7.2,
     "passi_al_secondo": 107.9
    },
    "processore rallentato 4 volte": {
-    "fotogrammi_al_secondo": 129.8,
+    "fotogrammi_al_secondo": 144.0,
     "lavoro_per_fotogramma_ms": {
-     "mediana": 0,
-     "p95": 0.2
-    },
-    "intervallo_massimo_ms": 73.2,
-    "passi_al_secondo": 108.1
-   },
-   "processore rallentato 6 volte": {
-    "fotogrammi_al_secondo": 126.1,
-    "lavoro_per_fotogramma_ms": {
-     "mediana": 0.2,
+     "mediana": 0.0,
      "p95": 0.3
     },
-    "intervallo_massimo_ms": 8.6,
-    "passi_al_secondo": 108.1
+    "intervallo_massimo_ms": 7.3,
+    "passi_al_secondo": 108.2
+   },
+   "processore rallentato 6 volte": {
+    "fotogrammi_al_secondo": 144.0,
+    "lavoro_per_fotogramma_ms": {
+     "mediana": 0.2,
+     "p95": 0.4
+    },
+    "intervallo_massimo_ms": 7.3,
+    "passi_al_secondo": 107.9
    }
   },
   "versione": "159.0.4402.78",
@@ -86,38 +86,38 @@
    "144": 107.6
   },
   "ora_saltata": {
-   "ms_per_recuperare": 991,
-   "coppie_di_missili": 1600,
-   "ms_per_fotogramma_dopo": 1.85
+   "ms_per_recuperare": 962,
+   "coppie_di_missili": 1597,
+   "ms_per_fotogramma_dopo": 1.94
   },
   "originale": [
    {
     "pygame": "2.5.9",
     "timer": "preciso",
-    "passi_al_secondo": 100.1,
-    "lavoro_ms": 4.2,
-    "attesa_di_tick_ms": 5.5
+    "passi_al_secondo": 102.8,
+    "lavoro_ms": 4.13,
+    "attesa_di_tick_ms": 5.51
    },
    {
     "pygame": "2.5.9",
     "timer": "normale",
-    "passi_al_secondo": 60.2,
-    "lavoro_ms": 4.33,
-    "attesa_di_tick_ms": 11.57
+    "passi_al_secondo": 60.3,
+    "lavoro_ms": 4.34,
+    "attesa_di_tick_ms": 11.64
    },
    {
     "pygame": "2.1.2",
     "timer": "preciso",
-    "passi_al_secondo": 108.2,
-    "lavoro_ms": 3.78,
-    "attesa_di_tick_ms": 5.31
+    "passi_al_secondo": 105.3,
+    "lavoro_ms": 3.85,
+    "attesa_di_tick_ms": 5.35
    },
    {
     "pygame": "2.1.2",
     "timer": "normale",
-    "passi_al_secondo": 60.5,
-    "lavoro_ms": 4.06,
-    "attesa_di_tick_ms": 11.85
+    "passi_al_secondo": 60.3,
+    "lavoro_ms": 4.05,
+    "attesa_di_tick_ms": 11.86
    }
   ]
  }

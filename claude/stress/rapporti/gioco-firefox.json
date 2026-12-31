@@ -31,9 +31,9 @@
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "fbba4c551f7d7009723da79bcde26bfe84afd291dd4d3b4a08e56b1239474ff5",
   "qr/HappyBirthday-QR.svg": "3278203de9d61a3be3ede00122d3ca39e29bfc2aae4b77ed8530d7144d8e3245",
-  "qr/HappyBirthday-QR-A4.pdf": "69f0119581308bfe445a3e1c9bd29360a1b992b8dadfdbc1bafa81d164e0b65d",
+  "qr/HappyBirthday-QR-A4.pdf": "4c23e65a9565533bb4e52699b1f5dafa0be6283ced6b0a1784f67ac33da9b781",
   "qr/payload.txt": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
-  "src/gioco.js": "5f92484fd3c85d9c6dbc54c72f1bc573139139e9fec54dc268cfc50cb2bc58eb",
+  "src/gioco.js": "cf3a1359b2691c99ae9ab03cd3446aacb0a1ae40d672586b3364a8033154e9a3",
   "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
   "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
   "src/sfondo.obu": "2f346e1aa149a3c463f8abb9ba3ed1bb0f61a3a7acf64509adb046623a18b384"
@@ -47,7 +47,7 @@
    "riusciti": 5,
    "scena_visibile": 5,
    "attesa_massima_s": 5,
-   "ms_al_primo_fotogramma": [1115, 1138, 1340, 896, 841],
+   "ms_al_primo_fotogramma": [1167, 1147, 1419, 837, 856],
    "richieste_esterne": [],
    "errori": [],
    "titolo": "Happy Birthday<3"
@@ -55,7 +55,7 @@
   "comandi": {
    "diagonale": {
     "esito": true,
-    "px_al_secondo": [107.6, 107.6]
+    "px_al_secondo": [107.8, 107.8]
    },
    "rilascio_ferma_la_moto": true,
    "trascinare_il_dito_guida": {
@@ -73,7 +73,7 @@
    "con_spazio": 50,
    "con_tocco": 50,
    "primo_ciclo_fallito": null,
-   "durata_s": 58.8,
+   "durata_s": 59.0,
    "scena_visibile_alla_fine": true,
    "audio": {
     "simulato": false,
@@ -81,12 +81,12 @@
     "avvii_del_ciclo": 1,
     "stato": "running",
     "cicli_in_cui_si_sente": 87,
-    "volume_massimo": 0.522,
-    "orologio_audio_s": 58.8,
-    "secondi_trascorsi": 58.8
+    "volume_massimo": 0.49,
+    "orologio_audio_s": 59.0,
+    "secondi_trascorsi": 59.0
    },
    "giri_del_gioco_per_fotogramma": 1.0,
-   "px_al_secondo_dopo": 107.1,
+   "px_al_secondo_dopo": 108.3,
    "errori": ["Operation is not supported"],
    "richieste_esterne": [],
    "legenda_cicli": "[numero, ripartenza, immagine ferma dopo la caduta, partita nuova in movimento]",
