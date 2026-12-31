@@ -127,15 +127,15 @@ def crea():
                 raise ValueError(f"Riga troppo lunga: {frase}")
             c.drawString(SINISTRA+88, ALTEZZA-alto-13*i, frase)
 
-    istruzioni(694, "iPhone", [
+    istruzioni(694, "Android", [
+        "Scansiona il QR e copia tutto il testo. In Firefox o Edge,",
+        "incollalo nella barra degli indirizzi e premi Vai. Evita Chrome.",
+    ])
+    istruzioni(725, "iPhone", [
         "In Comandi Rapidi tocca + e aggiungi le tre azioni in ordine.",
         "1. Scansiona un codice a barre o QR",
         "2. URL con il solo risultato della scansione, senza https://",
         "3. Apri URL. Salva il comando, avvialo e inquadra il QR.",
-    ])
-    istruzioni(751, "Altri browser", [
-        "Se il browser accetta URL di tipo data, incolla tutto il testo del QR",
-        "nella barra degli indirizzi. Se propone una ricerca, annulla.",
     ])
     istruzioni(782, "Guida", [
         "Trascina per guidare e solleva il dito per avviare la musica.",
@@ -154,14 +154,18 @@ def verifica():
     if not np.allclose([pagina.mediabox.width, pagina.mediabox.height], A4, atol=0.01):
         raise ValueError("Formato diverso da A4.")
     testo = pagina.extract_text()
-    if not all(s in testo for s in [
+    posizione = 0
+    for frase in [
+        "Android", "Scansiona il QR e copia tutto il testo", "Firefox o Edge",
+        "incollalo nella barra degli indirizzi e premi Vai", "Evita Chrome",
         "iPhone", "Comandi Rapidi", "1. Scansiona un codice a barre o QR",
         "2. URL con il solo risultato della scansione", "3. Apri URL",
-        "Salva il comando", "Altri browser",
-        "URL di tipo data", "barra degli indirizzi", "ricerca, annulla",
-        "Guida", "avviare la musica", "tocca per ripartire", "Tastiera",
-    ]):
-        raise ValueError("Testo della pagina incompleto.")
+        "Salva il comando", "Guida", "avviare la musica", "tocca per ripartire", "Tastiera",
+    ]:
+        indice = testo.find(frase, posizione)
+        if indice < 0:
+            raise ValueError(f"Testo assente o fuori ordine nel PDF: {frase}")
+        posizione = indice + len(frase)
     with pdfium.PdfDocument(PDF) as documento:
         bitmap = documento[0].render(scale=300/72)
         immagine = bitmap.to_pil().convert("L")

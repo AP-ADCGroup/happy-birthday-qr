@@ -81,6 +81,18 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
 
 **Sul telefono** mostra il QR a schermo intero su un altro dispositivo oppure stampa il PDF al 100%, senza “adatta alla pagina”. Per provare l’avvio offline, attiva la modalità aereo e spegni il Wi-Fi prima della scansione.
 
+### Su Android
+
+1. **Scansiona il QR** con la fotocamera o il lettore QR del telefono. Inquadra anche il bordo bianco.
+2. Scegli **Copia** per copiare **tutto il testo** della scansione. Inizia con `data:text/html,` e contiene il gioco.
+3. Apri **Firefox** o **Microsoft Edge**, **incolla** il testo nella **barra degli indirizzi** e premi **Vai**. **Evita Chrome**, perché può avviare una ricerca invece di aprire il gioco.
+4. Tocca lo schermo per avviare la musica e tieni il telefono in orizzontale. Con la versione di Claude dovrebbe girare da solo.
+
+> [!NOTE]
+> La prova su Android con Firefox ed Edge ha riguardato la versione precedente di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/STRESS.md). Resta da verificare la scansione su carta.
+>
+> Se vedi una pagina bianca, ripeti la scansione e controlla di aver copiato il testo per intero.
+
 ### Su iPhone con Comandi Rapidi
 
 **Avvio confermato su iPhone 11 con il [QR di ChatGPT](chatgpt/HappyBirthday.png).** Serve iOS 16.4 o successivo. Se hai già **Comandi Rapidi**, puoi giocare senza installare nulla.
@@ -94,18 +106,6 @@ La prima volta apri **Comandi Rapidi**, tocca **+** e aggiungi queste tre azioni
 Salva il comando come **Happy Birthday**. Ogni volta che vuoi giocare, tocca il comando e inquadra il QR per intero, bordo bianco compreso.
 
 Se Safari o Chrome propongono una ricerca, annullala e avvia la scansione dal comando salvato. [Guida iOS e risoluzione dei problemi](chatgpt/README.md#su-iphone-con-comandi-rapidi).
-
-### Su Android
-
-1. Inquadra il QR per intero, bordo bianco compreso.
-2. Se compare una lunga riga di testo che inizia con `data:text/html,`, copiala per intero. **Quello è il gioco.**
-3. Incolla il testo nella barra degli indirizzi di **Firefox** o **Edge** e premi **Vai**. Se il browser propone una ricerca, annullala.
-4. Tocca lo schermo per avviare la musica e tieni il telefono in orizzontale. Con la versione di Claude dovrebbe girare da solo.
-
-> [!NOTE]
-> Su un Galaxy A56 si giocano, con Firefox e con Edge, la versione di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/STRESS.md). Resta da verificare la scansione su carta.
->
-> Se vedi una pagina bianca, il testo potrebbe essere arrivato incompleto: riprova con un’altra app per leggere i QR.
 
 ### Comandi di gioco
 
