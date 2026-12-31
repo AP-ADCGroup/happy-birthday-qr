@@ -1,0 +1,267 @@
+{
+ "prova": "120 letture simulate, protocollo 1 di ChatGPT",
+ "data": "2026-12-31",
+ "sistema": "Windows 11, Python 3.13.1",
+ "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
+ "librerie": {
+  "zxing-cpp": "3.2.3",
+  "opencv-python-headless": "5.1.0.95",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0",
+  "playwright": "1.66.1",
+  "pygame-ce": "2.5.9",
+  "miniaudio": "1.73"
+ },
+ "gioco_sha256": {
+  "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
+  "qr/HappyBirthday-QR.svg": "d8953f3aeb2cff263796511084c0a81f3b3928f83a3854998b72d3d90e184c71",
+  "qr/HappyBirthday-QR-A4.pdf": "299950c2a4bf4d514f3fab0ed7aebcd1616c2959c63b4db77d02e31d3e9ca51d",
+  "qr/payload.txt": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
+  "src/gioco.js": "f8d1233d2ad38d6505472e04ca6985db2723e2bf0b606e94133d30e8f8a7bae5",
+  "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
+  "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
+  "src/sfondo.obu": "a84e35f61056b2c9bc4c80152dc3b376655c190d5fd774709cc3c1ea41f0d5e5"
+ },
+ "strumento": {
+  "commit": "b99282fb3e3a33ef0765eb6dc374ac2518dcef7b",
+  "sha256": {
+   "stress.py": "5669baf877dba7d2213333b6239b2cc362e2089a430a5688b7b340ee9d8b0df1",
+   "qr.py": "4acc9c638016ae7ee28d983f6f3bb85e095154d56ffea4e1e0c970985ad3ec49"
+  }
+ },
+ "risultati": {
+  "consegnato": {
+   "totale": {
+    "esatto": 94,
+    "non_letto": 26,
+    "diverso": 0
+   },
+   "prove": 120,
+   "esito_strumento": 0,
+   "bordo_moduli": 4,
+   "pixel_per_modulo": {
+    "945": 5.11,
+    "756": 4.09,
+    "567": 3.06,
+    "378": 2.04
+   },
+   "protocollo": 1,
+   "simulazione": true,
+   "lato_stampa_px": 1890,
+   "dpi": 300,
+   "versione_qr": "40",
+   "correzione": "L",
+   "sha256_testo": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
+   "sha256_pixel": "9edbe1370015f475f94ff37a3862014e40cf725145a9f8ae2f1b4d4cbe7f3c21",
+   "librerie": {
+    "zxing-cpp": "3.2.3",
+    "opencv-python-headless": "5.1.0.95",
+    "numpy": "2.6.0",
+    "pillow": "13.0.0"
+   },
+   "risultati": [
+    {
+     "vista": "frontale",
+     "lato_px": 945,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "frontale",
+     "lato_px": 756,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "frontale",
+     "lato_px": 567,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "frontale",
+     "lato_px": 378,
+     "esatto": [2023, 2024, 2027],
+     "non_letto": [2022, 2025, 2026, 2028, 2029, 2030, 2031],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 945,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 756,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 567,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 378,
+     "esatto": [2023, 2024, 2027],
+     "non_letto": [2022, 2025, 2026, 2028, 2029, 2030, 2031],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 945,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 756,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 567,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029],
+     "non_letto": [2030, 2031],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 378,
+     "esatto": [],
+     "non_letto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "diverso": []
+    }
+   ]
+  },
+  "con_bordo_di_6_moduli": {
+   "totale": {
+    "esatto": 91,
+    "non_letto": 29,
+    "diverso": 0
+   },
+   "prove": 120,
+   "esito_strumento": 0,
+   "bordo_moduli": 6,
+   "pixel_per_modulo": {
+    "945": 5.0,
+    "756": 4.0,
+    "567": 3.0,
+    "378": 2.0
+   },
+   "protocollo": 1,
+   "simulazione": true,
+   "lato_stampa_px": 1890,
+   "dpi": 300,
+   "versione_qr": "40",
+   "correzione": "L",
+   "sha256_testo": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
+   "sha256_pixel": "3707ac5e70d56fd65f26144c8d325671c98082d8ef892092f8b3b609ca28c72b",
+   "librerie": {
+    "zxing-cpp": "3.2.3",
+    "opencv-python-headless": "5.1.0.95",
+    "numpy": "2.6.0",
+    "pillow": "13.0.0"
+   },
+   "risultati": [
+    {
+     "vista": "frontale",
+     "lato_px": 945,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "frontale",
+     "lato_px": 756,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "frontale",
+     "lato_px": 567,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "frontale",
+     "lato_px": 378,
+     "esatto": [2023, 2024, 2027],
+     "non_letto": [2022, 2025, 2026, 2028, 2029, 2030, 2031],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 945,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 756,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 567,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "inclinata",
+     "lato_px": 378,
+     "esatto": [2023, 2027],
+     "non_letto": [2022, 2024, 2025, 2026, 2028, 2029, 2030, 2031],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 945,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 756,
+     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 567,
+     "esatto": [2022, 2023, 2024, 2026, 2027, 2029],
+     "non_letto": [2025, 2028, 2030, 2031],
+     "diverso": []
+    },
+    {
+     "vista": "obliqua",
+     "lato_px": 378,
+     "esatto": [],
+     "non_letto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
+     "diverso": []
+    }
+   ]
+  }
+ }
+}

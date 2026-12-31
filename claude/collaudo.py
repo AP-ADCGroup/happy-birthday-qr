@@ -1,4 +1,4 @@
-"""Collauda il gioco usando SOLO il testo riletto dal QR (qr/decodificato.txt), senza rete, come su un Galaxy A56.
+"""Collauda il gioco usando SOLO il testo riletto dal QR (qr/decodificato.txt), senza rete, in Edge con lo schermo di un telefono (412x892 punti).
 Uso: python collaudo.py   (richiede playwright e Microsoft Edge o Chrome)"""
 import json, pathlib, sys, time
 from playwright.sync_api import sync_playwright

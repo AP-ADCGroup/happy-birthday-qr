@@ -1,25 +1,25 @@
 # Documentazione tecnica
 
-## Risultato: categoria B
-Scansione offline con una minima interazione in più: Condividi > Chrome. È un compromesso rispetto alla categoria A (avvio immediato), che ho cercato e non ho potuto raggiungere:
+## Risultato: funziona sul computer, non ancora sul telefono
+**Rettifica del 31 dicembre 2026.** Qui c'era scritto che dal telefono il gioco si apriva con Condividi > Chrome. Era una deduzione dal codice di Chrome, mai provata. Su un Galaxy A56 il gioco non parte così, e nemmeno incollando il testo in Firefox o in Edge. Cause e prove sono in [STRESS.md](STRESS.md).
+
+L'avvio immediato dalla fotocamera, senza copiare niente, l'avevo cercato e non è possibile:
 
 | Strada verso l'avvio diretto | Esito | Come lo so |
 |---|---|---|
-| Aprire `data:` dalla fotocamera | nessuna app lo gestisce ("No activities found") | interrogazione di un Galaxy S23 Ultra reale, Android 17 |
+| Aprire `data:` dalla fotocamera | nessuna app lo gestisce ("No activities found") | interrogazione di un telefono Samsung vero, Android 17 |
 | `googlechrome://navigate?url=` | accetta solo http/https | codice sorgente di Chrome 159 |
 | Link interni di Samsung Browser | nel percorso analizzato rifiuta `data:` di proposito | analisi pubblica (blog.voorivex.team, CVE-2025-58485); non provato |
 
-Condividi > Chrome dovrebbe funzionare perché Chrome 159 tratta il testo condiviso come se fosse scritto nella barra degli indirizzi e ammette `data:` (`IntentHandler.java`, `url_util.cc`). La fotocamera Samsung mostra "Condividi" da One UI 6.1 in poi (codice dell'app 17.0.00.43). Il payload contiene di proposito una `@` dopo i due punti: così la fotocamera lo tratta come testo e propone "Condividi" anche dal riquadro rapido "Scansiona QR".
+Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto nella barra degli indirizzi, e `data:` è ammesso (`IntentHandler.java`, `url_util.cc`). Sull'A56 però non basta: Chrome fa partire una ricerca. Il payload contiene di proposito una `@` dopo i due punti, perché la fotocamera Samsung lo tratti come testo da copiare o condividere (codice dell'app 17.0.00.43).
 
 ## Misure
-| Originale | Byte |
+| Originale del 2022: Python e Pygame, 7 file | Byte |
 |---|---|
-| Cartella completa, 1.727 file (con ambiente Python) | 43.343.752 |
-| Archivio zip | 23.513.216 |
 | sfondo.png / street.png / moto2.png | 7.646.394 / 114.160 / 36.893 |
 | cake.png / obstacle.png | 18.930 / 3.625 |
 | song.mp3 / main.py | 1.768.803 / 3.914 |
-| **Solo gioco (codice, immagini, musica)** | **9.592.719** |
+| **Totale** | **9.592.719** |
 
 | Nel QR | Byte |
 |---|---|
@@ -62,24 +62,27 @@ Condividi > Chrome dovrebbe funzionare perché Chrome 159 tratta il testo condiv
 | Rilettura del PNG con ZXing, ZBar, OpenCV | identico 3/3 |
 | Rilettura del PDF a 200 dpi (ZXing) | identico |
 | Foto simulate (inclinazione, sfocatura, rumore, ombre), 3-6 pixel per modulo | ZXing 48/48, ZBar 5/48 |
-| Gioco avviato dal solo testo riletto, senza rete, in Edge 159 che simula lo schermo dell'A56 | 18/18 (`qr/collaudo.json`) |
+| Gioco avviato dal solo testo riletto, senza rete, in Edge 159 che simula lo schermo di un telefono | 18/18 (`qr/collaudo.json`) |
+| Avvio in Firefox 162 sul computer | **non parte**: rifiuta l'immagine dello sfondo |
+| Telefono vero, Galaxy A56, con Chrome, Firefox ed Edge | **non parte** |
 | Musica: scarto ritmico / somiglianza melodica / volume medio | 0 ms / 0,87 su 1 / 0,193 contro 0,195 |
 | Due build consecutive | file identici |
 
-**Non provato:** scansione di un foglio stampato, esecuzione su un telefono vero (A56 compreso), Samsung Browser, comparsa di "Condividi" sull'A56. ZBar è debole con le foto inclinate: meglio la fotocamera del telefono che un'app basata su ZBar.
+**Non provato:** scansione di un foglio stampato, iPhone, Samsung Browser. ZBar è debole con le foto inclinate: meglio la fotocamera del telefono che un'app basata su ZBar.
 
 ## Stranezze dell'originale conservate
 - **I missili non colpiscono mai.** `ouch()` usa la larghezza della moto (100) al posto dell'altezza: servirebbe `y-5 < moto < y-15`, impossibile.
 - La moto può uscire dallo schermo a sinistra, a destra e in alto.
 - La strada scatta indietro ogni 120 pixel.
 - Alla caduta l'immagine si blocca e la musica continua.
-- `tick(200)` non regola a 200 fps: su questo PC l'originale gira a circa 107. La replica usa sempre 107 passi al secondo.
+- `tick(200)` non regola a 200 fps: ogni passo dura il lavoro del gioco più almeno 5 ms di attesa. Con pygame 2.1.2 ho misurato da 107 a 109 passi al secondo, che scendono a circa 60 se Windows non rispetta il timer preciso. La replica ne fa sempre 107,5.
 
 ## Differenze dall'originale
 - **Sfondo:** molto più sfocato. Si riconoscono composizione, colori e torri; si perdono dettagli, volti e scritte piccole. "softsys" e "DATA INC" sono riscritte con un carattere di sistema. Le finestre accese sono casuali e cambiano a ogni avvio.
-- **Strada:** stessa luminosità e stessa grana, ma non gli stessi granelli. La riga gialla è regolare e mancano due trattini bianchi.
-- **Sprite:** forma originale con bordi netti, senza semitrasparenze; colori della torta arrotondati (al massimo 11 livelli su 255).
-- **Musica:** risintetizzata in mono. Stesse note, stesso tempo e stessa struttura, timbri simili ma non uguali. Manca il breve passaggio di tre note a metà.
+- **Strada:** stessa luminosità, grana un po' più leggera e granelli diversi. La riga gialla è regolare e mancano due trattini bianchi.
+- **Sprite:** forma originale con bordi netti, senza semitrasparenze; colori della torta arrotondati: entro 11 livelli su 255, tranne 13 pixel che arrivano a 86.
+- **Missili:** in ritardo di uno o due passi, cioè di 3 o 6 pixel.
+- **Musica:** risintetizzata in mono. Stesse note, stesso tempo e stessa struttura, timbri simili ma non uguali. Manca il breve passaggio di tre note a metà. In ogni frase la seconda nota copre l'inizio della terza, e lo 0,27% dei campioni supera il volume massimo e viene tagliato.
 - **Avvio della musica:** al primo tocco, perché i browser vietano l'audio automatico.
 - **Aggiunte per il telefono:** guida col dito, tocco al posto di SPAZIO, schermo intero. Il titolo è sopra il gioco invece che nella barra della finestra.
 - **Tenendo premuto SPAZIO** mentre si cade si riparte subito; nell'originale bisognava premerlo di nuovo.

@@ -2,13 +2,13 @@
 
 Tutto il gioco del 2022 sta in un solo QR. Non servono internet, server o app da installare.
 
-## Giocare
-1. Stampa `qr/HappyBirthday-QR-A4.pdf` al 100%, senza "adatta alla pagina" (QR largo 17 cm).
-2. Apri la Fotocamera e inquadra tutto il codice.
-3. Nel riquadro che compare tocca **Condividi** e scegli **Chrome**.
-4. Tocca lo schermo: partono musica e schermo intero. Tieni il telefono in orizzontale.
+> [!WARNING]
+> **Sul telefono questa versione per ora non funziona.** Su un Galaxy A56 il gioco non parte con Chrome, e nemmeno incollando il testo in Firefox o in Edge. Qui c'era scritto di usare Condividi > Chrome: era sbagliato, e lo sono anche le istruzioni stampate nel PDF. Cause e prove sono in [STRESS.md](STRESS.md).
 
-Se manca "Condividi": tocca **Copia**, apri il browser e incolla nella barra degli indirizzi.
+## Giocare
+**Sul computer** apri `sviluppo/gioco-sviluppo.html` con Microsoft Edge. In Firefox non parte.
+
+**Sul telefono** aspetta la versione corretta. Il QR si potrà aprire così: copia tutto il testo che contiene, incollalo nella barra degli indirizzi di Firefox o di Edge e premi Vai. Chrome fa partire una ricerca.
 
 | | Telefono | Computer |
 |---|---|---|
@@ -23,6 +23,7 @@ I missili non fanno danni: era così anche nell'originale. Si perde solo scenden
 - `sviluppo/gioco-sviluppo.html`: versione da aprire con un doppio clic; `codice-compresso.txt`: il codice che finisce nel QR
 - `confronto/affiancati.png`: originale sopra, replica sotto
 - `DOCUMENTAZIONE.md`: misure, scelte, prove, differenze dall'originale
+- `STRESS.md`: tutte le prove, fallimenti compresi; script e rapporti sono in `stress/`
 
 ## Rigenerare
 ```

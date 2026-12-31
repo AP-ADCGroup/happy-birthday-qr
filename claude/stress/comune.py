@@ -1,0 +1,39 @@
+"""Parti comuni dello stress test: testo letto dal PNG, browser senza rete e con profilo vuoto, impronte del gioco, rapporti JSON."""
+import datetime, hashlib, json, os, pathlib, platform, re, sys
+from importlib.metadata import PackageNotFoundError, version
+import numpy as np, zxingcpp
+from PIL import Image
+
+sys.stdout.reconfigure(encoding='utf8')
+QUI = pathlib.Path(__file__).resolve().parent; GIOCO = QUI.parent; RAPPORTI = QUI / 'rapporti'
+PNG, PAYLOAD = GIOCO / 'qr/HappyBirthday-QR.png', GIOCO / 'qr/payload.txt'
+ORIGINALE = GIOCO.parent / 'HappyBirthday^3^.zip'                  # il gioco del 2022, nella radice del repository
+FILE = ['qr/HappyBirthday-QR.png', 'qr/HappyBirthday-QR.svg', 'qr/HappyBirthday-QR-A4.pdf', 'qr/payload.txt', 'src/gioco.js', 'src/avvio.js', 'src/sprite.json', 'src/sfondo.obu']
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+def testo_dal_png():
+    """Il gioco come lo riceve chi inquadra il QR: solo il testo letto dall'immagine, uguale byte per byte a payload.txt."""
+    r = zxingcpp.read_barcodes(np.array(Image.open(PNG).convert('L')))[0]
+    assert r.bytes == PAYLOAD.read_bytes(), 'il PNG non contiene il testo atteso'
+    return r.text
+
+def apri(p, nome, prima='', **contesto):
+    """Avvia Edge, Firefox o WebKit da zero, con profilo vuoto e senza rete. 'prima' e' codice eseguito nella pagina prima del gioco."""
+    b = p.chromium.launch(channel='msedge', headless=True) if nome == 'edge' else getattr(p, nome).launch(headless=True)
+    pg = b.new_context(**{**dict(viewport=dict(width=850, height=450), has_touch=True, offline=True), **contesto}).new_page()
+    if prima: pg.add_init_script(prima)
+    reg = dict(errori=[], richieste_esterne=[])
+    pg.on('pageerror', lambda e: reg['errori'].append(str(e)[:200]))
+    pg.on('request', lambda r: None if r.url.startswith(('data:', 'blob:', 'about:')) else reg['richieste_esterne'].append(r.url[:200]))
+    return b, pg, reg
+
+def salva(nome, prova, risultati, **altro):
+    """Scrive rapporti/NOME.json con le impronte del gioco provato: se cambiano, il rapporto non vale piu'."""
+    lib = {}
+    for k in ('zxing-cpp', 'opencv-python-headless', 'numpy', 'scipy', 'pillow', 'playwright', 'pygame-ce', 'miniaudio'):
+        try: lib[k] = version(k)
+        except PackageNotFoundError: pass
+    d = dict(prova=prova, data=datetime.date.today().isoformat(), sistema=f'{platform.system()} {platform.release()}, Python {platform.python_version()}', processore=f'{platform.processor()}, {os.cpu_count()} thread',
+             librerie=lib, gioco_sha256={f: sha((GIOCO / f).read_bytes()) for f in FILE}, **altro, risultati=risultati)
+    s = re.sub(r'\[[^\[\]{}]*\]', lambda m: re.sub(r'\s*\n\s*', ' ', m[0]).replace('[ ', '[').replace(' ]', ']'), json.dumps(d, indent=1, ensure_ascii=False))   # elenchi su una riga
+    RAPPORTI.mkdir(exist_ok=True); (RAPPORTI / f'{nome}.json').write_text(s + '\n', 'utf8', newline='\n'); assert json.loads(s) == json.loads(json.dumps(d))

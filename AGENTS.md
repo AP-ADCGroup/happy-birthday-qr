@@ -26,7 +26,7 @@ Nella radice c'è `HappyBirthday^3^.zip`, il gioco originale del 2022: non modif
 
 ## Comandi
 
-Partendo dalla cartella principale `RememberSabri/`, con `claude` come esempio:
+Esempio per `claude`, dalla radice del repository
 
 ```
 # prima di iniziare: porta nel tuo branch le novità di main
@@ -52,5 +52,5 @@ Il modello crea la propria cartella `NOME/` dentro `lavoro/NOME/`. Poi va aggiun
 
 - **Controllo dei commit:** è in `.githooks/pre-commit`. In un nuovo clone va attivato con `git config core.hooksPath .githooks`.
 - **Fine riga:** `.gitattributes` disattiva ogni conversione. Non toglierlo: il testo dei QR deve restare identico byte per byte.
-- **Fuori da git:** `.venv/` (Python), `.work/` (browser di prova e strumenti) e `lavoro/` esistono solo su questo PC, nella cartella principale. Da `lavoro/<modello>/<modello>/` l'ambiente Python è in `../../../.venv/`.
+- **Ambiente di sviluppo.** Git ignora `.venv/` (Python), `.work/` (strumenti di prova) e `lavoro/` (copie di lavoro). In un nuovo clone crea solo gli ambienti e le copie di lavoro che ti servono.
 - **Istruzioni di ogni versione:** `claude/LEGGIMI.md` e `chatgpt/README.md`.
