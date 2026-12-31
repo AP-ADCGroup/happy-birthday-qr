@@ -127,15 +127,18 @@ def crea():
                 raise ValueError(f"Riga troppo lunga: {frase}")
             c.drawString(SINISTRA+88, ALTEZZA-alto-14*i, frase)
 
-    istruzioni(701, "Apri offline", [
-        "Inquadra il codice. Se vedi solo testo, copialo per intero.",
-        "Incollalo nella barra degli indirizzi di una scheda vuota.",
-        "Premi Vai senza avviare una ricerca.",
+    istruzioni(697, "iPhone", [
+        "In Comandi Rapidi prova «Scansiona un codice a barre o QR».",
+        "Aggiungi «URL» con il risultato integrale della scansione",
+        "e poi «Apri URL». Avvia il comando e inquadra il codice.",
     ])
-    istruzioni(754, "Guida", [
-        "Tieni il dito sullo schermo e spostalo dal punto iniziale.",
-        "Solleva il dito per avviare la musica. Se la moto si ferma",
-        "sotto la strada, tocca di nuovo per ripartire.",
+    istruzioni(743, "Altri browser", [
+        "Se il browser accetta URL di tipo data, incolla tutto il testo del QR",
+        "nella barra degli indirizzi. Se propone una ricerca, annulla.",
+    ])
+    istruzioni(775, "Guida", [
+        "Trascina per guidare e solleva il dito per avviare la musica.",
+        "Se la moto si ferma sotto la strada, tocca per ripartire.",
     ])
     istruzioni(807, "Tastiera", ["Usa le frecce per guidare e la barra spaziatrice per ripartire."])
     c.showPage()
@@ -150,7 +153,12 @@ def verifica():
     if not np.allclose([pagina.mediabox.width, pagina.mediabox.height], A4, atol=0.01):
         raise ValueError("Formato diverso da A4.")
     testo = pagina.extract_text()
-    if not all(s in testo for s in ["Apri offline", "barra degli indirizzi", "Guida", "Tastiera"]):
+    if not all(s in testo for s in [
+        "iPhone", "Comandi Rapidi", "Scansiona un codice a barre o QR",
+        "«URL» con il risultato integrale", "Apri URL", "Altri browser",
+        "URL di tipo data", "barra degli indirizzi", "ricerca, annulla",
+        "Guida", "avviare la musica", "tocca per ripartire", "Tastiera",
+    ]):
         raise ValueError("Testo della pagina incompleto.")
     with pdfium.PdfDocument(PDF) as documento:
         bitmap = documento[0].render(scale=300/72)

@@ -1,8 +1,8 @@
 {
   "esito": "Tutti gli stati confrontati coincidono",
   "sha256_main_py": "26b9050c260c2ee70b871c66397ea62363f1db916ebcbeef27e0ca55d17a74a9",
-  "sha256_png": "3280f9b3c5a1f6b09eb86e7ed6362f33dc0d16ae8e76f1ec7b50c33444373f7d",
-  "sha256_payload_letto": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
+  "sha256_png": "6ec4827210b97e55f11742a1a0e13074101292414031533fe8c6dd1c1d1cb17d",
+  "sha256_payload_letto": "d8e592449162e744d4d8611eb9e5a96bf2afe729b7b54223d7e539e4be0f5452",
   "canale": "msedge",
   "versione": "159.0.4402.78",
   "fps_nominali_originale": 200,

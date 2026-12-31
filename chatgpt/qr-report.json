@@ -11,49 +11,49 @@
     {
       "mode": "alphanumeric",
       "start": 83,
-      "length": 3882,
-      "bits": 21368
+      "length": 3810,
+      "bits": 20972
     },
     {
       "mode": "byte",
-      "start": 3965,
-      "length": 54,
-      "bits": 452
+      "start": 3893,
+      "length": 56,
+      "bits": 468
     },
     {
       "mode": "numeric",
-      "start": 4019,
+      "start": 3949,
       "length": 10,
       "bits": 52
     },
     {
       "mode": "alphanumeric",
-      "start": 4029,
+      "start": 3959,
       "length": 31,
       "bits": 188
     },
     {
       "mode": "byte",
-      "start": 4060,
+      "start": 3990,
       "length": 103,
       "bits": 844
     }
   ],
-  "used_bits": 23588,
+  "used_bits": 23208,
   "capacity_bits": 23648,
-  "available_bits": 60,
-  "utilization_percent": 99.7463,
+  "available_bits": 440,
+  "utilization_percent": 98.1394,
   "max_byte_only": 2953,
   "max_alphanumeric_only": 4296,
   "max_numeric_only": 7089,
   "mask": 3,
-  "payload_bytes": 4163,
+  "payload_bytes": 4093,
   "exact_text": true,
   "sha256": {
-    "payload.txt": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
-    "decoded.txt": "f8bfc3bdba5d5e6b81919a7a904b720974433c102b1ece1d31bdbfef8915bf07",
-    "HappyBirthday.png": "3280f9b3c5a1f6b09eb86e7ed6362f33dc0d16ae8e76f1ec7b50c33444373f7d",
-    "HappyBirthday.svg": "96df533eefca89e8bcd9f253b5a0d35933e3eb29511715bd20643d9d777e6c3a"
+    "payload.txt": "d8e592449162e744d4d8611eb9e5a96bf2afe729b7b54223d7e539e4be0f5452",
+    "decoded.txt": "d8e592449162e744d4d8611eb9e5a96bf2afe729b7b54223d7e539e4be0f5452",
+    "HappyBirthday.png": "6ec4827210b97e55f11742a1a0e13074101292414031533fe8c6dd1c1d1cb17d",
+    "HappyBirthday.svg": "5a3426249b67f98cb951e49925d3ae1a81fed2c1d7a8e9c23b06abeac101c36e"
   },
   "modules": 177,
   "border_modules": 6,
