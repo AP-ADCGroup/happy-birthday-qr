@@ -125,22 +125,23 @@ def crea():
         for i, frase in enumerate(righe):
             if c.stringWidth(frase, "Vera", 10.4) > LATO - 88:
                 raise ValueError(f"Riga troppo lunga: {frase}")
-            c.drawString(SINISTRA+88, ALTEZZA-alto-14*i, frase)
+            c.drawString(SINISTRA+88, ALTEZZA-alto-13*i, frase)
 
-    istruzioni(697, "iPhone", [
-        "In Comandi Rapidi prova «Scansiona un codice a barre o QR».",
-        "Aggiungi «URL» con il risultato integrale della scansione",
-        "e poi «Apri URL». Avvia il comando e inquadra il codice.",
+    istruzioni(694, "iPhone", [
+        "In Comandi Rapidi tocca + e aggiungi le tre azioni in ordine.",
+        "1. Scansiona un codice a barre o QR",
+        "2. URL con il solo risultato della scansione, senza https://",
+        "3. Apri URL. Salva il comando, avvialo e inquadra il QR.",
     ])
-    istruzioni(743, "Altri browser", [
+    istruzioni(751, "Altri browser", [
         "Se il browser accetta URL di tipo data, incolla tutto il testo del QR",
         "nella barra degli indirizzi. Se propone una ricerca, annulla.",
     ])
-    istruzioni(775, "Guida", [
+    istruzioni(782, "Guida", [
         "Trascina per guidare e solleva il dito per avviare la musica.",
         "Se la moto si ferma sotto la strada, tocca per ripartire.",
     ])
-    istruzioni(807, "Tastiera", ["Usa le frecce per guidare e la barra spaziatrice per ripartire."])
+    istruzioni(813, "Tastiera", ["Usa le frecce per guidare e la barra spaziatrice per ripartire."])
     c.showPage()
     c.save()
 
@@ -154,8 +155,9 @@ def verifica():
         raise ValueError("Formato diverso da A4.")
     testo = pagina.extract_text()
     if not all(s in testo for s in [
-        "iPhone", "Comandi Rapidi", "Scansiona un codice a barre o QR",
-        "«URL» con il risultato integrale", "Apri URL", "Altri browser",
+        "iPhone", "Comandi Rapidi", "1. Scansiona un codice a barre o QR",
+        "2. URL con il solo risultato della scansione", "3. Apri URL",
+        "Salva il comando", "Altri browser",
         "URL di tipo data", "barra degli indirizzi", "ricerca, annulla",
         "Guida", "avviare la musica", "tocca per ripartire", "Tastiera",
     ]):
