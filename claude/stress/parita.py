@@ -5,7 +5,7 @@ import base64, collections, io, os, random, sys, tempfile, types, zipfile
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
-from comune import ORIGINALE, apri, salva, testo_dal_png
+from comune import ORIGINALE, apri, inizia, salva, testo_dal_png
 
 def estrai(dove):
     """Mette in una cartella temporanea i soli sette file del gioco (nello zip c'e' anche l'ambiente Python)."""
@@ -52,7 +52,9 @@ def originale(comandi, dadi, foto=()):
 # Nel gioco del QR i pezzi stanno in un'unica tavola: la riga di partenza dice quale oggetto e'. Il missile e' ritagliato di 23 righe vuote
 PRIMA = '''window.requestAnimationFrame = () => 0;
   disegni = []; const vero = CanvasRenderingContext2D.prototype.drawImage;
-  CanvasRenderingContext2D.prototype.drawImage = function (...a) { if (a.length == 9) disegni.push([{0: 'sfondo', 300: 'strada', 400: 'moto', 452: 'missile', 487: 'torta'}[a[2]], a[5], a[6] - (a[2] == 452 ? 23 : 0)]); return vero.apply(this, a) };'''
+  const MISURE = {0: [780, 300], 300: [900, 100], 400: [100, 52], 452: [80, 35], 487: [50, 50]};                       // ogni pezzo intero, senza ridurlo e senza trasparenza
+  CanvasRenderingContext2D.prototype.drawImage = function (...a) { if (a.length == 9) { const m = MISURE[a[2]] || []; if (a[1] || a[3] != m[0] || a[4] != m[1] || a[7] != m[0] || a[8] != m[1] || this.globalAlpha < 1) throw Error('pezzo disegnato con misure diverse: ' + a.slice(1)) }
+    if (a.length == 9) disegni.push([{0: 'sfondo', 300: 'strada', 400: 'moto', 452: 'missile', 487: 'torta'}[a[2]], a[5], a[6] - (a[2] == 452 ? 23 : 0)]); return vero.apply(this, a) };'''
 GIOCA = '''([comandi, dadi, foto]) => { let d = 0, prima = 0; random = () => dadi[d++]; const T_ = (tipo, k) => dispatchEvent(new KeyboardEvent(tipo, {keyCode: k})), passi = [], TASTI = [37, 39, 38, 40];
   comandi.forEach((c, n) => { TASTI.forEach((k, i) => (c >> i & 1) != (prima >> i & 1) && T_(c >> i & 1 ? 'keydown' : 'keyup', k)); prima = c;
     disegni = []; F(T + 9.3); const caduta = !disegni.length; passi.push({caduta, disegno: disegni, foto: foto.includes(n) ? document.querySelector('canvas').toDataURL() : null}); if (caduta) T_('keydown', 32), T_('keyup', 32) });
@@ -64,7 +66,7 @@ def replica(comandi, dadi, foto=()):
     return r
 
 if __name__ == '__main__':
-    PASSI, SEME = 6000, int(sys.argv[1]) if len(sys.argv) > 1 else 2022; caso = random.Random(SEME)
+    inizia('parita'); PASSI, SEME = 6000, int(sys.argv[1]) if len(sys.argv) > 1 else 2022; caso = random.Random(SEME)
     # comandi a tratti di 5-90 passi: ferma, diagonali, tasti opposti insieme, uscite dallo schermo, cadute. Bit: 1 sinistra, 2 destra, 4 su, 8 giu'
     COMANDI = []
     while len(COMANDI) < PASSI: COMANDI += [caso.choice([0, 0, 1, 2, 2, 3]) | caso.choice([0, 4, 4, 8, 8, 8, 12])] * caso.randint(5, 90)
@@ -88,4 +90,4 @@ if __name__ == '__main__':
         missili=dict(altezze_diverse=altezze, spostamento_orizzontale={f'{k[0]}, {k[1]:+d} px': n for k, n in sorted(ritardi.items(), reverse=True)}, passi_con_lo_stesso_numero_di_coppie=coppie, significato='replica meno originale, missili visibili: +3 px = un passo di ritardo (9,3 ms), +6 px = due passi'),
         passi_con_moto_e_missile_sovrapposti=sovrapposti, campo_della_moto=dict(x=[min(mx), max(mx)], y=[min(my), max(my)]), passi_con_tasti_opposti=sum((c & 3) == 3 or (c & 12) == 12 for c in COMANDI), esempi=esempi)
     for k, v in R.items(): print(f'{k}: {v}')
-    salva('parita', '6.000 passi contro main.py del 2022, stessi comandi e stessi numeri casuali', R)
+    uguale = R['passi_con_posizione_identica']; sys.exit(salva('parita', '6.000 passi contro main.py del 2022, stessi comandi e stessi numeri casuali', R, {**{f'{k}: posizione identica in ogni passo': uguale[k] == confrontati for k in uguale}, 'cadute negli stessi passi': R['cadute']['stessi_passi']}))

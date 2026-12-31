@@ -1,7 +1,7 @@
 # Documentazione tecnica
 
-## Risultato: funziona sul computer, non ancora sul telefono
-**Rettifica del 31 dicembre 2026.** Qui c'era scritto che dal telefono il gioco si apriva con Condividi > Chrome. Era una deduzione dal codice di Chrome, mai provata. Su un Galaxy A56 il gioco non parte così, e nemmeno incollando il testo in Firefox o in Edge. Cause e prove sono in [STRESS.md](STRESS.md).
+## Risultato: funziona sul computer con Edge, non ancora sul telefono
+**Rettifica del 31 dicembre 2026.** Qui c'era scritto che dal telefono il gioco si apriva con Condividi > Chrome. Era una deduzione dal codice di Chrome, mai provata. Su un Galaxy A56 il gioco non parte così, e nemmeno incollando il testo in Firefox o in Edge. Un QR di prova corretto invece funziona in entrambi. Cause e prove sono in [STRESS.md](STRESS.md).
 
 L'avvio immediato dalla fotocamera, senza copiare niente, l'avevo cercato e non è possibile:
 
@@ -11,7 +11,7 @@ L'avvio immediato dalla fotocamera, senza copiare niente, l'avevo cercato e non 
 | `googlechrome://navigate?url=` | accetta solo http/https | codice sorgente di Chrome 159 |
 | Link interni di Samsung Browser | nel percorso analizzato rifiuta `data:` di proposito | analisi pubblica (blog.voorivex.team, CVE-2025-58485); non provato |
 
-Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto nella barra degli indirizzi, e `data:` è ammesso (`IntentHandler.java`, `url_util.cc`). Sull'A56 però non basta: Chrome fa partire una ricerca. Il payload contiene di proposito una `@` dopo i due punti, perché la fotocamera Samsung lo tratti come testo da copiare o condividere (codice dell'app 17.0.00.43).
+Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto nella barra degli indirizzi, e `data:` è ammesso (`IntentHandler.java`, `url_util.cc`). Sull'A56 però Chrome fa partire una ricerca anche con un indirizzo di 17 caratteri. Il testo contiene di proposito una `@`, perché la fotocamera Samsung lo tratti come testo da copiare (codice dell'app 17.0.00.43).
 
 ## Misure
 | Originale del 2022: Python e Pygame, 7 file | Byte |
@@ -31,15 +31,15 @@ Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto ne
 
 - QR versione 40 (177x177 moduli), correzione L, maschera 2, segmenti byte + numerico + byte
 - 6.569 caratteri, SHA-256 `c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583`
-- Stampa consigliata: 17 cm (0,92 mm per modulo). Più piccolo è possibile, ma non l'ho provato su carta.
+- Stampa consigliata: 17 cm (0,92 mm per modulo). Nessuna misura è stata provata su carta.
 
 ## Approcci confrontati
 | Approccio | Esito |
 |---|---|
-| Programma eseguibile o Python nel QR | richiede un interprete o un'installazione: categoria D |
+| Programma eseguibile o Python nel QR | richiede un interprete o un'installazione |
 | Pagina `data:` con sfondo a rettangoli | 300 rettangoli, circa 1,1 KB stimati: 17,8 dB |
 | Pagina `data:` con sfondo WebP | 1.172 byte: 18,5 dB |
-| **Pagina `data:` con sfondo AV1** | **772 byte: 19,0 dB. Scelto** |
+| **Pagina `data:` con sfondo AV1** | **772 byte: 19,0 dB per la sola immagine. Scelto** |
 
 ## Come funziona
 1. I dati sono un unico numero in cifre decimali: la modalità numerica del QR è efficiente al 99,7%.
@@ -50,7 +50,7 @@ Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto ne
 ## Ottimizzazioni principali
 | Intervento | Effetto |
 |---|---|
-| Via `with(Math)`, audio a 24 kHz | caricamento da 10 s a 0,6 s (sul PC) |
+| Tolto `with(Math)`, audio a 24 kHz | caricamento da 10 s a 0,6 s (sul PC) |
 | Passo di apprendimento decrescente nel compressore | circa -43 byte |
 | Contenitore AVIF ridotto al minimo | circa 115 byte in tutto |
 | Sfondo da 1.036 a 772 byte | -0,4 dB; lo spazio è andato a insegne e finestre |
@@ -65,7 +65,7 @@ Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto ne
 | Gioco avviato dal solo testo riletto, senza rete, in Edge 159 che simula lo schermo di un telefono | 18/18 (`qr/collaudo.json`) |
 | Avvio in Firefox 162 sul computer | **non parte**: rifiuta l'immagine dello sfondo |
 | Telefono vero, Galaxy A56, con Chrome, Firefox ed Edge | **non parte** |
-| Musica: scarto ritmico / somiglianza melodica / volume medio | 0 ms / 0,87 su 1 / 0,193 contro 0,195 |
+| Musica, fra i secondi 4 e 48: scarto ritmico / somiglianza melodica / volume medio | 0 ms / 0,87 su 1 / 0,193 contro 0,195 |
 | Due build consecutive | file identici |
 
 **Non provato:** scansione di un foglio stampato, iPhone, Samsung Browser. ZBar è debole con le foto inclinate: meglio la fotocamera del telefono che un'app basata su ZBar.
@@ -75,16 +75,16 @@ Nel codice di Chrome 159 il testo condiviso è trattato come se fosse scritto ne
 - La moto può uscire dallo schermo a sinistra, a destra e in alto.
 - La strada scatta indietro ogni 120 pixel.
 - Alla caduta l'immagine si blocca e la musica continua.
-- `tick(200)` non regola a 200 fps: ogni passo dura il lavoro del gioco più almeno 5 ms di attesa. Con pygame 2.1.2 ho misurato da 107 a 109 passi al secondo, che scendono a circa 60 se Windows non rispetta il timer preciso. La replica ne fa sempre 107,5.
+- `tick(200)` non regola a 200 fps: ogni passo dura il lavoro del gioco più almeno 5 ms di attesa. Con pygame 2.1.2 sono circa 109 passi al secondo, che scendono a circa 60 se Windows non rispetta il timer preciso. La replica ne fa sempre 107,5.
 
 ## Differenze dall'originale
 - **Sfondo:** molto più sfocato. Si riconoscono composizione, colori e torri; si perdono dettagli, volti e scritte piccole. "softsys" e "DATA INC" sono riscritte con un carattere di sistema. Le finestre accese sono casuali e cambiano a ogni avvio.
 - **Strada:** stessa luminosità, grana un po' più leggera e granelli diversi. La riga gialla è regolare e mancano due trattini bianchi.
 - **Sprite:** forma originale con bordi netti, senza semitrasparenze; colori della torta arrotondati: entro 11 livelli su 255, tranne 13 pixel che arrivano a 86.
 - **Missili:** in ritardo di uno o due passi, cioè di 3 o 6 pixel.
-- **Musica:** risintetizzata in mono. Stesse note, stesso tempo e stessa struttura, timbri simili ma non uguali. Manca il breve passaggio di tre note a metà. In ogni frase la seconda nota copre l'inizio della terza, e lo 0,27% dei campioni supera il volume massimo e viene tagliato.
+- **Musica:** risintetizzata in mono. Stesse note, stesso tempo e stessa struttura, timbri simili ma non uguali. Manca il breve passaggio di tre note a metà. In 16 frasi su 24 la seconda nota copre l'inizio della terza, e quasi tutti i colpi di batteria superano per un istante il volume massimo.
 - **Avvio della musica:** al primo tocco, perché i browser vietano l'audio automatico.
-- **Aggiunte per il telefono:** guida col dito, tocco al posto di SPAZIO, schermo intero. Il titolo è sopra il gioco invece che nella barra della finestra.
+- **Aggiunte per il telefono:** guida col dito, tocco al posto di SPAZIO, schermo intero. Senza schermo intero, chi trascina il dito sotto la scena perde il controllo della moto. Il titolo è sopra il gioco invece che nella barra della finestra.
 - **Tenendo premuto SPAZIO** mentre si cade si riparte subito; nell'originale bisognava premerlo di nuovo.
 
 ## Rigenerare anche le risorse

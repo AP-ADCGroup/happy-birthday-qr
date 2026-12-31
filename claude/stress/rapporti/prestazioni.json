@@ -1,5 +1,11 @@
 {
  "prova": "avvio, fluidita', velocita' e memoria",
+ "superata": true,
+ "controlli": {
+  "velocita' entro il 3% di 107,5 passi al secondo": true,
+  "velocita' uguale da 30 a 144 Hz": true,
+  "primo fotogramma entro 5 secondi anche con il processore 6 volte piu' lento": true
+ },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
  "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
@@ -11,7 +17,9 @@
   "pillow": "13.0.0",
   "playwright": "1.66.1",
   "pygame-ce": "2.5.9",
-  "miniaudio": "1.73"
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
  },
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
@@ -27,16 +35,16 @@
   "browser": "edge",
   "avvio": {
    "processore pieno": {
-    "mediana_ms": 606,
-    "prove_ms": [606, 630, 606, 606, 589, 602, 595, 621]
+    "mediana_ms": 618,
+    "prove_ms": [732, 642, 617, 644, 606, 618, 611, 611]
    },
    "processore rallentato 4 volte": {
-    "mediana_ms": 2558,
-    "prove_ms": [2591, 2511, 2558]
+    "mediana_ms": 2609,
+    "prove_ms": [2511, 2609, 2678]
    },
    "processore rallentato 6 volte": {
-    "mediana_ms": 4308,
-    "prove_ms": [4167, 4327, 4308]
+    "mediana_ms": 4279,
+    "prove_ms": [4348, 4277, 4279]
    }
   },
   "fluidita": {
@@ -46,8 +54,8 @@
      "mediana": 0.0,
      "p95": 0.1
     },
-    "intervallo_massimo_ms": 7.2,
-    "passi_al_secondo": 108.2
+    "intervallo_massimo_ms": 7.1,
+    "passi_al_secondo": 107.9
    },
    "processore rallentato 4 volte": {
     "fotogrammi_al_secondo": 144.0,
@@ -55,8 +63,8 @@
      "mediana": 0.0,
      "p95": 0.2
     },
-    "intervallo_massimo_ms": 7.1,
-    "passi_al_secondo": 108.2
+    "intervallo_massimo_ms": 7.3,
+    "passi_al_secondo": 107.9
    },
    "processore rallentato 6 volte": {
     "fotogrammi_al_secondo": 144.0,
@@ -78,38 +86,38 @@
    "144": 107.6
   },
   "ora_saltata": {
-   "ms_per_recuperare": 1061,
-   "coppie_di_missili": 1600,
-   "ms_per_fotogramma_dopo": 2
+   "ms_per_recuperare": 1059,
+   "coppie_di_missili": 1596,
+   "ms_per_fotogramma_dopo": 1
   },
   "originale": [
    {
     "pygame": "2.5.9",
     "timer": "preciso",
-    "passi_al_secondo": 103.2,
-    "lavoro_ms": 4.11,
-    "attesa_di_tick_ms": 5.58
+    "passi_al_secondo": 101.6,
+    "lavoro_ms": 4.2,
+    "attesa_di_tick_ms": 5.51
    },
    {
     "pygame": "2.5.9",
     "timer": "normale",
-    "passi_al_secondo": 59.6,
-    "lavoro_ms": 4.24,
-    "attesa_di_tick_ms": 11.68
+    "passi_al_secondo": 66.5,
+    "lavoro_ms": 4.31,
+    "attesa_di_tick_ms": 10.75
    },
    {
     "pygame": "2.1.2",
     "timer": "preciso",
-    "passi_al_secondo": 108.8,
-    "lavoro_ms": 3.72,
-    "attesa_di_tick_ms": 5.38
+    "passi_al_secondo": 109.0,
+    "lavoro_ms": 3.73,
+    "attesa_di_tick_ms": 5.33
    },
    {
     "pygame": "2.1.2",
     "timer": "normale",
-    "passi_al_secondo": 60.6,
-    "lavoro_ms": 3.91,
-    "attesa_di_tick_ms": 11.98
+    "passi_al_secondo": 60.4,
+    "lavoro_ms": 4.02,
+    "attesa_di_tick_ms": 11.85
    }
   ]
  }

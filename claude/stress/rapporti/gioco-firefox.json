@@ -1,5 +1,11 @@
 {
  "prova": "avvio senza rete, comandi, 100 cadute e ripartenze",
+ "superata": false,
+ "controlli": {
+  "parte in 5 avvii su 5 e la scena si vede": false,
+  "nessuna richiesta esterna": true,
+  "100 ripartenze su 100": false
+ },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
  "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
@@ -11,7 +17,9 @@
   "pillow": "13.0.0",
   "playwright": "1.66.1",
   "pygame-ce": "2.5.9",
-  "miniaudio": "1.73"
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
  },
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
@@ -30,6 +38,7 @@
   "avvio": {
    "prove": 5,
    "riusciti": 0,
+   "scena_visibile": 0,
    "attesa_massima_s": 5,
    "ms_al_primo_fotogramma": [null, null, null, null, null],
    "richieste_esterne": [],
@@ -39,7 +48,7 @@
   "dopo_un_tocco": {
    "musica": "running",
    "schermo_intero": true,
-   "scena_disegnata": false
+   "scena_visibile": false
   },
   "comandi": "non eseguibile: il gioco non parte",
   "ripartenze": "non eseguibile: il gioco non parte"

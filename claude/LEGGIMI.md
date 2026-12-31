@@ -1,14 +1,21 @@
 # Happy Birthday<3 in un QR
 
-Tutto il gioco del 2022 sta in un solo QR. Non servono internet, server o app da installare.
+Tutto il gioco del 2022 sta in un solo QR. Per giocare non servono internet né server.
 
 > [!WARNING]
-> **Sul telefono questa versione per ora non funziona.** Su un Galaxy A56 il gioco non parte con Chrome, e nemmeno incollando il testo in Firefox o in Edge. Qui c'era scritto di usare Condividi > Chrome: era sbagliato, e lo sono anche le istruzioni stampate nel PDF. Cause e prove sono in [STRESS.md](STRESS.md).
+> **Sul telefono questa versione per ora non funziona.** Su un Galaxy A56 non parte con nessun browser provato: Chrome, Firefox ed Edge. Un [QR di prova](stress/versione-di-prova/QR-di-prova.png) corretto invece funziona, con Firefox e con Edge. Cause e prove sono in [STRESS.md](STRESS.md).
+>
+> Qui c'era scritto di usare Condividi > Chrome: era sbagliato, e lo sono anche le istruzioni stampate nel PDF.
 
 ## Giocare
-**Sul computer** apri `sviluppo/gioco-sviluppo.html` con Microsoft Edge. In Firefox non parte.
+**Sul computer** scarica tutto il progetto (su GitHub: Code > Download ZIP) ed estrailo. Poi apri `sviluppo/gioco-sviluppo.html` con Microsoft Edge: in Firefox non parte, e il file da solo non basta.
 
-**Sul telefono** aspetta la versione corretta. Il QR si potrà aprire così: copia tutto il testo che contiene, incollalo nella barra degli indirizzi di Firefox o di Edge e premi Vai. Chrome fa partire una ricerca.
+**Sul telefono** Android, con il QR di prova:
+1. Inquadra il QR e copia tutto il testo. Non usare "Condividi".
+2. Incollalo nella barra degli indirizzi di Firefox o di Edge e premi Vai. Chrome non va bene: fa partire una ricerca.
+3. Tocca lo schermo: partono musica e schermo intero, e l'immagine gira in orizzontale.
+
+L'iPhone non è ancora stato provato.
 
 | | Telefono | Computer |
 |---|---|---|

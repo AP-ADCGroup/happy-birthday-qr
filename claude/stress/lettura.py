@@ -4,7 +4,7 @@ Uso: python stress/lettura.py   -> stress/rapporti/lettura.json"""
 import json, pathlib, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
-from comune import GIOCO, PAYLOAD, PNG, salva, sha
+from comune import GIOCO, PAYLOAD, PNG, inizia, salva, sha
 
 COMMIT = 'b99282fb3e3a33ef0765eb6dc374ac2518dcef7b'
 STRUMENTO = {'stress.py': '5669baf877dba7d2213333b6239b2cc362e2089a430a5688b7b340ee9d8b0df1', 'qr.py': '4acc9c638016ae7ee28d983f6f3bb85e095154d56ffea4e1e0c970985ad3ec49'}   # di qr.py serve solo la funzione read()
@@ -29,8 +29,9 @@ def prova(png, titolo, bordo):
     return dict(totale=tot, prove=sum(tot.values()), esito_strumento=r.returncode, bordo_moduli=bordo, pixel_per_modulo={str(l): round(l / (177 + 2 * bordo), 2) for l in LATI}, **R)
 
 if __name__ == '__main__':
+    inizia('lettura')
     im = np.array(Image.open(PNG).convert('L')); modulo = im.shape[0] // (177 + 8)
     consegnato = prova(PNG, 'QR consegnato (bordo di 4 moduli)', 4)
     # il protocollo fissa il lato dell'immagine: con un bordo piu' stretto i moduli sono un po' piu' grandi. Qui il bordo e' di 6 moduli, come nel QR di ChatGPT
     pari = prova(np.pad(im, 2 * modulo, constant_values=255), 'Stesso QR con il bordo di 6 moduli', 6)
-    salva('lettura', '120 letture simulate, protocollo 1 di ChatGPT', dict(consegnato=consegnato, con_bordo_di_6_moduli=pari), strumento=dict(commit=COMMIT, sha256=STRUMENTO))
+    sys.exit(salva('lettura', '120 letture simulate, protocollo 1 di ChatGPT', dict(consegnato=consegnato, con_bordo_di_6_moduli=pari), {'120 prove eseguite': consegnato['prove'] == 120, 'nessun dato errato': consegnato['totale']['diverso'] == 0}, strumento=dict(commit=COMMIT, sha256=STRUMENTO)))

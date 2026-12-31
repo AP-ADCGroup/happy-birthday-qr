@@ -1,5 +1,18 @@
 {
  "prova": "avvio senza rete, comandi, 100 cadute e ripartenze (DIAGNOSI: non e' il gioco consegnato)",
+ "superata": false,
+ "controlli": {
+  "parte in 5 avvii su 5 e la scena si vede": true,
+  "nessuna richiesta esterna": true,
+  "diagonale, rilascio e missile che attraversa la moto": true,
+  "il dito guida la moto": true,
+  "100 ripartenze su 100": true,
+  "la scena si vede ancora alla fine": true,
+  "la musica parte una volta sola": true,
+  "un solo giro del gioco per fotogramma": true,
+  "velocita' invariata dopo le ripartenze (107,5 px/s, entro il 3%)": true,
+  "sullo schermo di un iPhone si vede tutto il gioco": false
+ },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
  "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
@@ -11,7 +24,9 @@
   "pillow": "13.0.0",
   "playwright": "1.66.1",
   "pygame-ce": "2.5.9",
-  "miniaudio": "1.73"
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
  },
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
@@ -30,8 +45,9 @@
   "avvio": {
    "prove": 5,
    "riusciti": 5,
+   "scena_visibile": 5,
    "attesa_massima_s": 5,
-   "ms_al_primo_fotogramma": [978, 1522, 1684, 1439, 1145],
+   "ms_al_primo_fotogramma": [825, 1147, 932, 929, 1028],
    "richieste_esterne": [],
    "errori": [],
    "titolo": "Happy Birthday<3"
@@ -39,16 +55,16 @@
   "comandi": {
    "diagonale": {
     "esito": true,
-    "px_al_secondo": [105.9, 105.9]
+    "px_al_secondo": [108.6, 108.6]
    },
    "rilascio_ferma_la_moto": true,
    "trascinare_il_dito_guida": {
     "esito": true,
-    "nota": "eventi del dito generati dalla pagina"
+    "nota": "eventi generati dalla pagina: non provano come il browser gestisce un dito vero"
    },
    "missile_attraversa_la_moto": {
     "esito": true,
-    "fotogrammi_sovrapposti": 36
+    "fotogrammi_sovrapposti": 35
    }
   },
   "ripartenze": {
@@ -57,17 +73,20 @@
    "con_spazio": 50,
    "con_tocco": 50,
    "primo_ciclo_fallito": null,
-   "durata_s": 63.8,
+   "durata_s": 64.0,
+   "scena_visibile_alla_fine": true,
    "audio": {
     "simulato": true,
     "contesti": 1,
     "avvii_del_ciclo": 1,
     "stato": "running",
-    "secondi_suonati": 63.8,
-    "secondi_trascorsi": 63.8
+    "cicli_in_cui_si_sente": null,
+    "volume_massimo": null,
+    "orologio_audio_s": 64.0,
+    "secondi_trascorsi": 64.0
    },
    "giri_del_gioco_per_fotogramma": 1.0,
-   "px_al_secondo_dopo": 107.1,
+   "px_al_secondo_dopo": 107.9,
    "errori": ["c.requestFullscreen is not a function. (In 'c.requestFullscreen()', 'c.requestFullscreen' is undefined)"],
    "richieste_esterne": [],
    "legenda_cicli": "[numero, ripartenza, immagine ferma dopo la caduta, partita nuova in movimento]",

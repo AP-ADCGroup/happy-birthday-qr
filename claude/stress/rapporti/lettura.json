@@ -1,5 +1,10 @@
 {
  "prova": "120 letture simulate, protocollo 1 di ChatGPT",
+ "superata": true,
+ "controlli": {
+  "120 prove eseguite": true,
+  "nessun dato errato": true
+ },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
  "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
@@ -11,7 +16,9 @@
   "pillow": "13.0.0",
   "playwright": "1.66.1",
   "pygame-ce": "2.5.9",
-  "miniaudio": "1.73"
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
  },
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",

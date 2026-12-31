@@ -1,5 +1,10 @@
 {
  "prova": "uso dello spazio, compressione e ricostruzione del QR",
+ "superata": true,
+ "controlli": {
+  "il QR si ricostruisce identico dai sorgenti": true,
+  "il testo sta in un QR 40-L": true
+ },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
  "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
@@ -11,7 +16,9 @@
   "pillow": "13.0.0",
   "playwright": "1.66.1",
   "pygame-ce": "2.5.9",
-  "miniaudio": "1.73"
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
  },
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
@@ -43,13 +50,12 @@
    "coda_del_contenitore": 25
   },
   "originale_byte": 9592719,
-  "rapporto": 3255,
+  "rapporto": 3256,
   "codice_byte": {
    "senza_compressione": 2674,
-   "deflate": 1620,
+   "deflate": 1599,
    "brotli": 1498,
-   "su_misura": 1470.1,
-   "decodificatore_su_misura": 297
+   "su_misura": 1470.1
   },
   "sagome_byte": {
    "senza_compressione": 5138,
@@ -58,34 +64,21 @@
    "su_misura": 317
   },
   "codice_e_sagome_insieme_byte": {
-   "deflate_senza_contare_il_caricatore": 2349,
-   "su_misura": 1787.1,
-   "su_misura_con_decodificatore": 2084.1
+   "deflate_senza_il_codice_per_aprirlo": 2124,
+   "su_misura_con_il_decodificatore": 2084.1,
+   "decodificatore": 297
   },
   "sfondo": {
    "av1": {
-    "byte": 772,
+    "byte": 887,
+    "di_cui_immagine": 772,
     "psnr_db": 18.97
    },
    "webp_con_la_stessa_qualita": {
-    "byte": 1560,
-    "psnr_db": 19.01,
-    "come": "195x75, qualita' 18"
-   },
-   "webp_con_gli_stessi_byte": {
-    "byte": 718,
-    "psnr_db": 18.18,
-    "come": "156x60, qualita' 6"
-   }
-  },
-  "prova_scatola_mdat": {
-   "nota": "solo misurata su una copia, non e' nel QR consegnato",
-   "bit_usati": 23636,
-   "sta_nel_qr": true,
-   "bit_liberi": 12,
-   "parte_in": {
-    "edge": true,
-    "firefox": true
+    "byte": 1452,
+    "psnr_db": 18.98,
+    "come": "270x112, qualita' 2",
+    "combinazioni_provate": 648
    }
   }
  }

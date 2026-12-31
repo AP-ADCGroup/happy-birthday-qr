@@ -1,5 +1,12 @@
 {
  "prova": "fedelta' grafica e musicale rispetto ai file del 2022",
+ "superata": false,
+ "controlli": {
+  "sagome uguali almeno al 99%": true,
+  "ciclo musicale della stessa durata": true,
+  "ogni nota della melodia e' la piu' forte": false,
+  "nessun campione oltre il volume massimo": false
+ },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
  "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
@@ -11,7 +18,9 @@
   "pillow": "13.0.0",
   "playwright": "1.66.1",
   "pygame-ce": "2.5.9",
-  "miniaudio": "1.73"
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
  },
  "gioco_sha256": {
   "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
@@ -27,10 +36,10 @@
   "immagini": {
    "avvii": 5,
    "citta": {
-    "psnr_db": 17.234,
-    "ssim": 0.356,
-    "errore_medio_su_255": 22.54,
-    "colore_dei_blocchi_deltaE": 5.84
+    "psnr_db": 17.262,
+    "ssim": 0.357,
+    "errore_medio_su_255": 22.46,
+    "colore_dei_blocchi_deltaE": 5.88
    },
    "citta_confronti": {
     "tinta_unita": {
@@ -47,10 +56,10 @@
     }
    },
    "strada": {
-    "psnr_db": 23.216,
+    "psnr_db": 23.23,
     "ssim": 0.215,
-    "errore_medio_su_255": 14.02,
-    "colore_dei_blocchi_deltaE": 1.2
+    "errore_medio_su_255": 14.0,
+    "colore_dei_blocchi_deltaE": 1.16
    },
    "strada_dettagli": {
     "colore_medio": {
@@ -59,7 +68,7 @@
     },
     "grana_deviazione": {
      "originale": 15.1,
-     "replica": 11.6
+     "replica": 11.5
     },
     "righe_della_linea_gialla": {
      "originale": [59, 62],
@@ -94,9 +103,9 @@
    },
    "fotogramma_intero": {
     "passo": 189,
-    "psnr_db": 18.14,
-    "ssim": 0.35,
-    "errore_medio_su_255": 20.0,
+    "psnr_db": 18.12,
+    "ssim": 0.349,
+    "errore_medio_su_255": 20.1,
     "colore_dei_blocchi_deltaE": 4.6
    }
   },
@@ -119,9 +128,14 @@
     "replica": 0.181
    },
    "campioni_oltre_il_massimo": {
-    "numero": 3550,
-    "percentuale": 0.268,
-    "picco": 1.8
+    "numero": 3570,
+    "percentuale": 0.269,
+    "picco": 1.8,
+    "colpi_tagliati": {
+     "rullante": "50 colpi su 50",
+     "cassa": "41 colpi su 51"
+    },
+    "nell_originale": 0
    },
    "attacchi": {
     "ritardo_ms": -5,
@@ -138,6 +152,7 @@
      "replica": 80
     },
     "a_caso_nell_originale": 0.2,
+    "frasi_con_due_note_sovrapposte": "16 su 24",
     "note_coperte_dalla_precedente_nella_replica": ["4.31 s: attesa re, piu' forte do", "8.12 s: attesa re, piu' forte do", "11.93 s: attesa do2, piu' forte do", "13.83 s: attesa mi, piu' forte fa", "15.74 s: attesa la, piu' forte la#", "19.55 s: attesa do2, piu' forte do", "21.45 s: attesa mi, piu' forte fa", "23.36 s: attesa la, piu' forte la#", "27.17 s: attesa re, piu' forte do", "30.98 s: attesa re, piu' forte do", "34.79 s: attesa do2, piu' forte do", "36.69 s: attesa mi, piu' forte fa", "38.60 s: attesa la, piu' forte la#", "42.40 s: attesa do2, piu' forte do", "44.31 s: attesa mi, piu' forte fa", "46.21 s: attesa la, piu' forte la#"]
    },
    "somiglianza_armonica_0_1": {
@@ -148,7 +163,7 @@
     "bassi 30-150 Hz": -2.7,
     "medio-bassi 150-500 Hz": 2.8,
     "medi 500-2000 Hz": 0.6,
-    "acuti 2-6 kHz": -2.4,
+    "acuti 2-6 kHz": -2.5,
     "altissimi 6-12 kHz": 3.8
    }
   }

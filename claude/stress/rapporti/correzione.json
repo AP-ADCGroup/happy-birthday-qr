@@ -1,0 +1,83 @@
+{
+ "prova": "QR di prova con la correzione (NON e' il gioco consegnato)",
+ "superata": true,
+ "controlli": {
+  "e' lo stesso testo provato sul telefono": true,
+  "sta in un QR 40-L": true,
+  "si gioca in Edge e Firefox": true,
+  "si gioca anche senza immagine": true
+ },
+ "data": "2026-12-31",
+ "sistema": "Windows 11, Python 3.13.1",
+ "processore": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, 16 thread",
+ "librerie": {
+  "zxing-cpp": "3.2.3",
+  "opencv-python-headless": "5.1.0.95",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0",
+  "playwright": "1.66.1",
+  "pygame-ce": "2.5.9",
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
+ },
+ "gioco_sha256": {
+  "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
+  "qr/HappyBirthday-QR.svg": "d8953f3aeb2cff263796511084c0a81f3b3928f83a3854998b72d3d90e184c71",
+  "qr/HappyBirthday-QR-A4.pdf": "299950c2a4bf4d514f3fab0ed7aebcd1616c2959c63b4db77d02e31d3e9ca51d",
+  "qr/payload.txt": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
+  "src/gioco.js": "f8d1233d2ad38d6505472e04ca6985db2723e2bf0b606e94133d30e8f8a7bae5",
+  "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
+  "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
+  "src/sfondo.obu": "a84e35f61056b2c9bc4c80152dc3b376655c190d5fd774709cc3c1ea41f0d5e5"
+ },
+ "risultati": {
+  "caratteri": 6549,
+  "sha256_testo": "d6c22fa7a2e28dc987d9dbb8ceb62f6d7ea04a4c2fba5ff466a67c7646a7e628",
+  "bit_usati": 23503,
+  "bit_disponibili": 23648,
+  "prove": [
+   {
+    "browser": "edge 159.0.4402.78",
+    "immagine": "normale",
+    "partita": true,
+    "musica": "running",
+    "schermo_intero": true,
+    "scena_visibile": true,
+    "caduta_e_ripartenza": true,
+    "richieste_esterne": []
+   },
+   {
+    "browser": "edge 159.0.4402.78",
+    "immagine": "rifiutata apposta",
+    "partita": true,
+    "musica": "running",
+    "schermo_intero": true,
+    "scena_visibile": true,
+    "caduta_e_ripartenza": true,
+    "richieste_esterne": []
+   },
+   {
+    "browser": "firefox 162.0.1",
+    "immagine": "normale",
+    "partita": true,
+    "musica": "running",
+    "schermo_intero": true,
+    "scena_visibile": true,
+    "caduta_e_ripartenza": true,
+    "richieste_esterne": []
+   },
+   {
+    "browser": "firefox 162.0.1",
+    "immagine": "rifiutata apposta",
+    "partita": true,
+    "musica": "running",
+    "schermo_intero": true,
+    "scena_visibile": true,
+    "caduta_e_ripartenza": true,
+    "richieste_esterne": []
+   }
+  ]
+ }
+}
