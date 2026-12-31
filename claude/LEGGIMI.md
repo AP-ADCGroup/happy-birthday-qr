@@ -28,6 +28,7 @@ I missili non fanno danni: era così anche nell'originale. Si perde solo scenden
 - `src/gioco.js`: sorgente leggibile e commentato
 - `sviluppo/gioco-sviluppo.html`: versione da aprire con un doppio clic; `codice-compresso.txt`: il codice che finisce nel QR
 - `confronto/affiancati.png`: originale sopra, replica sotto
+- `vetrina/`: testata e animazione usate dal README del progetto
 - `DOCUMENTAZIONE.md`: misure, scelte, prove, differenze dall'originale
 - `STRESS.md`: le prove di questa versione e della prima, fallimenti compresi; script e rapporti sono in `stress/`
 
