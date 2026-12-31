@@ -1,14 +1,15 @@
 {
- "caratteri_payload": 6591,
- "codice_minimizzato_byte": 2462,
- "codice_deflate_byte": 1538,
- "testo_compresso_byte": 1473,
- "sprite_compressi_byte": 317.1,
- "immagine_av1_byte": 770,
- "coda_grezza_byte": 803,
- "avvio_byte": 346,
- "bit_usati": 23643,
+ "caratteri_payload": 6796,
+ "codice_minimizzato_byte": 2589,
+ "codice_deflate_byte": 1623,
+ "testo_compresso_byte": 1568.3,
+ "sprite_compressi_byte": 317.2,
+ "immagine_av1_byte": 615,
+ "coda_grezza_byte": 649,
+ "avvio_byte": 375.3,
+ "caratteri_in_chiaro": 150,
+ "bit_usati": 23412,
  "bit_massimi_v40L": 23648,
- "uso": "99.98%",
- "byte_liberi": 0
+ "uso": "99.00%",
+ "byte_liberi": 29
 }

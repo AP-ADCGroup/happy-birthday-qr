@@ -1,5 +1,5 @@
 {
- "w": 520,
+ "w": 352,
  "h": 256,
  "av1c": [
   129,
@@ -7,12 +7,12 @@
   0,
   0
  ],
- "byte": 770,
- "psnr": 18.98,
+ "byte": 615,
+ "psnr": 18.72,
  "parametri": [
-  520,
+  352,
   256,
   63,
-  "tune=ssim:enable-cdef=0:sb-size=64:enable-restoration=0:enable-angle-delta=0"
+  "tune=psnr:enable-cdef=0:enable-restoration=0:aq-mode=0"
  ]
 }

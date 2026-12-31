@@ -14,9 +14,11 @@ with sync_playwright() as p:
     prova('titolo originale', pg.title() == 'Happy Birthday<3', pg.title()); st = lambda: pg.evaluate('({x,y,z,n:O.length,O:O.map(o=>[...o]),T})')
     s = st(); prova('partenza moto (1,250)', (s['x'], s['y']) == (1, 250)); prova('audio in attesa del primo tocco', pg.evaluate('A.state') == 'suspended')
     cdp = ctx.new_cdp_session(pg); tocco = lambda t, *p: cdp.send('Input.dispatchTouchEvent', dict(type=t, touchPoints=[dict(x=x, y=y) for x, y in p]))
-    tocco('touchStart', (200, 300)); tocco('touchMove', (240, 300)); a = st(); pg.wait_for_timeout(1000); c = st(); tocco('touchEnd'); pg.wait_for_timeout(400)
+    tocco('touchStart', (200, 300)); tocco('touchMove', (240, 300)); a = st(); pg.wait_for_timeout(1000); c = st(); tocco('touchEnd'); via = time.time(); pg.wait_for_timeout(400)
+    while pg.evaluate('A.state') != 'running' and time.time() - via < 3: pg.wait_for_timeout(50)      # il primo audio di un browser appena aperto puo' tardare qualche decimo
+    audio = (pg.evaluate('A.state') == 'running', f'entro {time.time() - via:.1f} s')
     dt = (c['T'] - a['T']) / 1000; v = (c['x'] - a['x']) / dt; prova('trascina a destra = freccia destra', c['x'] > a['x'] and c['y'] == a['y'], f'{v:.0f} px/s (originale misurato 107)')
-    prova('audio parte col tocco', pg.evaluate('A.state') == 'running'); prova('schermo intero al primo tocco', pg.evaluate('document.fullscreenElement===c'))
+    prova('audio parte col tocco', *audio); prova('schermo intero al primo tocco', pg.evaluate('document.fullscreenElement===c'))
     f = st(); pg.wait_for_timeout(150); prova('dito alzato = moto ferma', st()['x'] == f['x'])
     # missili: attraversano la moto senza collisione (come nell'originale) e si rinnovano
     pg.evaluate('O=[[300,173]];x=300;y=200'); pg.wait_for_timeout(700); s = st(); prova('missile attraversa la moto senza effetto', s['x'] == 300 and s['y'] == 200 and s['n'] == 2, f"coppie {s['n']}, nuova a x={s['O'][0][0]:.0f}")

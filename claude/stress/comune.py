@@ -1,5 +1,5 @@
 """Parti comuni dello stress test: testo letto dal PNG, browser senza rete e con profilo vuoto, impronte del gioco, rapporti JSON."""
-import datetime, hashlib, io, json, os, pathlib, platform, re, sys
+import base64, datetime, hashlib, io, json, os, pathlib, platform, re, sys
 from importlib.metadata import PackageNotFoundError, version
 import numpy as np, zxingcpp
 from PIL import Image
@@ -17,9 +17,9 @@ def testo_dal_png(png=PNG, atteso=PAYLOAD):
     assert r.bytes == atteso.read_bytes(), 'il PNG non contiene il testo atteso'
     return r.text
 
-def apri(p, nome, prima='', **contesto):
-    """Avvia Edge, Firefox o WebKit da zero, con profilo vuoto e senza rete. 'prima' e' codice eseguito nella pagina prima del gioco."""
-    b = p.chromium.launch(channel='msedge', headless=True) if nome == 'edge' else getattr(p, nome).launch(headless=True)
+def apri(p, nome, prima='', browser=None, **contesto):
+    """Avvia Edge, Firefox o WebKit da zero, con profilo vuoto e senza rete. 'prima' e' codice eseguito nella pagina prima del gioco. Con 'browser' usa quello, gia' aperto, con un profilo nuovo."""
+    b = browser or (p.chromium.launch(channel='msedge', headless=True) if nome == 'edge' else getattr(p, nome).launch(headless=True))
     pg = b.new_context(**{**dict(viewport=dict(width=850, height=450), has_touch=True, offline=True), **contesto}).new_page()
     if prima: pg.add_init_script(prima)
     reg = dict(errori=[], richieste_esterne=[])
@@ -30,6 +30,14 @@ def apri(p, nome, prima='', **contesto):
 def scena_visibile(pg):
     """Guarda lo schermo, non le variabili: la citta' ha decine di migliaia di colori, una pagina vuota meno di cento."""
     return len(Image.open(io.BytesIO(pg.screenshot())).convert('RGB').getcolors(1 << 24)) > 1000
+
+def iphone():
+    """WebKit per Windows non ha le immagini AVIF e l'audio, che un iPhone ha: qui sono sostituiti. In piu' si tolgono le funzioni che su iPhone mancano."""
+    f = io.BytesIO(); Image.open(GIOCO / 'sviluppo/sfondo.avif').save(f, 'PNG'); png = base64.b64encode(f.getvalue()).decode()
+    return '''(() => { const f = createImageBitmap, png = Uint8Array.from(atob("%s"), c => c.charCodeAt()); createImageBitmap = () => f(new Blob([png])); window.conta ??= {};
+  AudioContext = function () { this.state = 'suspended'; const t = performance.now(); Object.defineProperty(this, 'currentTime', {get: () => this.state == 'running' ? (performance.now() - t) / 1e3 : 0}); this.destination = {};
+    this.createBuffer = (c, n) => { const d = new Float32Array(n); return {getChannelData: () => d} }; this.createBufferSource = () => ({buffer: 0, loop: 0, connect() {}, start() { conta.avvii++ }}); this.resume = async () => { this.state = 'running' } };
+  for (const k of ['requestFullscreen', 'webkitRequestFullscreen', 'webkitRequestFullScreen']) delete Element.prototype[k] })();''' % png
 
 def inizia(nome):
     """Toglie il rapporto vecchio: se la prova si ferma a meta', non deve restare il risultato di prima."""

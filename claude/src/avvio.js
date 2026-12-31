@@ -1,1 +1,1 @@
-W={};D=(...k)=>(h=0,k.map(e=>h+=W[e]||=0),h=1/(1+Math.E**-h),g=BigInt(h*65534+1|0),l=X&65535n,m=g*(X>>16n),X=(f=l<g)?m+l:X-m-g,"@",k.map(e=>W[e]+=(f-h)*(.3+1/(D[e]=-~D[e]))),f);for(s="";!s[FINE];s+=String.fromCharCode(j-128))for(j=1;j<128;)j+=j+D(...[0,1,2,3,4].map(n=>[j,s.substr(-n,n)]));eval(s)
+W={};D=(...k)=>(h=0,k.map(e=>h+=W[e]||=0),h=1/(1+Math.E**-h),g=BigInt(h*65534+1|0),l=X&65535n,m=g*(X>>16n),X=(f=l<g)?m+l:X-m-g,k.map(e=>W[e]+=(f-h)*(.3+1/(D[e]=-~D[e]))),f);for(s="";!s[FINE];s+=S(j-128))for(j=1;j<128;)j+=j+D(...[0,1,2,3,4].map(n=>[j,s.substr(-n,n)]));eval(s)

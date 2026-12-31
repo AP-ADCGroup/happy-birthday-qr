@@ -52,7 +52,7 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
     <td valign="top">
       <img src="https://raw.githubusercontent.com/AP-ADCGroup/happy-birthday-qr/modello/claude/claude/confronto/replica.png" width="100%" alt="La versione di Claude: la stessa città, sfocata, con tante piccole finestre accese"><br>
       <b>Claude</b><br>
-      Parte dallo sfondo originale, ridotto a 770 byte. Le finestre accese cambiano a ogni avvio.
+      Parte dallo sfondo originale, ridotto a 615 byte. Le finestre accese cambiano a ogni avvio.
     </td>
     <td valign="top">
       <img src="chatgpt/confronto/replica.png" width="100%" alt="La versione di ChatGPT: la città ridisegnata a forme nette, con le insegne al neon"><br>
@@ -105,6 +105,8 @@ La prima volta apri **Comandi Rapidi**, tocca **+** e aggiungi queste tre azioni
 
 Salva il comando come **Happy Birthday**. Ogni volta che vuoi giocare, tocca il comando e inquadra il QR per intero, bordo bianco compreso.
 
+**Per il [QR di Claude](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/qr/HappyBirthday-QR.png) usa lo stesso comando.** Il suo testo è stato adattato a questa strada, ma [la nuova versione non è ancora stata provata su un iPhone](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/STRESS.md).
+
 Se Safari o Chrome propongono una ricerca, annullala e avvia la scansione dal comando salvato. [Guida iOS e risoluzione dei problemi](chatgpt/README.md#su-iphone-con-comandi-rapidi).
 
 ### Comandi di gioco
@@ -129,14 +131,14 @@ Ogni colore mostra quanto spazio occupa una parte del gioco. I QR colorati si po
 
 | | Contenuto, in byte | Claude | ChatGPT |
 |:-:|---|--:|--:|
-| 🟪 | Città e strada | 1.208 | 1.177 |
-| 🟧 | Moto, missili e torta | 454 | 476 |
-| 🟦 | Musica | 401 | 248 |
-| 🟨 | Regole e comandi | 539 | 703 |
-| 🟥 | Avvio e decompressione | 353 | 344 |
-| | **Totale, su 2.956 disponibili** | **2.955** | **2.948** |
+| 🟪 | Città e strada | 1.090 | 1.177 |
+| 🟧 | Moto, missili e torta | 457 | 476 |
+| 🟦 | Musica | 439 | 248 |
+| 🟨 | Regole e comandi | 557 | 703 |
+| 🟥 | Avvio e decompressione | 383 | 344 |
+| | **Totale, su 2.956 disponibili** | **2.927** | **2.948** |
 
-Le due versioni sono costruite in modo diverso, eppure usano lo spazio quasi allo stesso modo: quattro byte su dieci vanno alla città.
+Le due versioni sono costruite in modo diverso, eppure usano lo spazio quasi allo stesso modo: quasi quattro byte su dieci vanno alla città. I pochi moduli verdi nel QR di Claude sono spazio rimasto libero.
 
 I colori sembrano coriandoli perché un QR sparpaglia i suoi dati: così una piccola macchia rovina un po' di tutto, che si può recuperare, invece di cancellare un pezzo intero. A questo servono i moduli grigi. Quelli neri aiutano la fotocamera a orientarsi.
 
@@ -151,7 +153,7 @@ I colori sembrano coriandoli perché un QR sparpaglia i suoi dati: così una pic
 | **Musica** | ciclo di 55 secondi, come l'originale | ciclo di 15 secondi, 64 note |
 | **Velocità** | 107 passi al secondo, misurati sull'originale | 200 passi al secondo, scritti nell'originale |
 | **Compressione** | fatta su misura, con il decodificatore dentro il QR | DEFLATE, che il browser sa già aprire |
-| **Testo nel QR** | 6.591 caratteri, quasi tutti cifre | 4.093 caratteri, quasi tutti lettere e cifre |
+| **Testo nel QR** | 6.796 caratteri, quasi tutti cifre | 4.093 caratteri, quasi tutti lettere e cifre |
 | **Stampa consigliata** | 17 cm | 16 cm |
 
 ## Per chi ci lavora
@@ -178,9 +180,9 @@ Per rigenerare i QR segui le istruzioni di [Claude](https://github.com/AP-ADCGro
 <details>
   <summary>Un ultimo regalo da scartare · <code>00111100 00110011</code></summary>
 
-Nel QR, il gioco di Claude occupa 23.643 bit e quello di ChatGPT 23.588. Tra i due ci sono appena **55 bit** di differenza.
+Nel QR di Claude il gioco occupa 23.412 bit su 23.648. Ne restano liberi appena **236**.
 
-In ASCII, `00111100` è il simbolo `<` e `00110011` è la cifra `3`. Bastano 16 bit per scrivere il cuore del titolo: in quei 55 ce ne stanno tre.
+In ASCII, `00111100` è il simbolo `<` e `00110011` è la cifra `3`. Bastano 16 bit per scrivere il cuore del titolo: in quei 236 ce ne stanno quattordici.
 
 <p align="center"><b>Happy Birthday&lt;3</b></p>
 

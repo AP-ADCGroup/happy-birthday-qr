@@ -2,7 +2,7 @@
  {
   "prova": "avvio offline",
   "esito": true,
-  "nota": "0.77 s"
+  "nota": "0.88 s"
  },
  {
   "prova": "titolo originale",
@@ -27,7 +27,7 @@
  {
   "prova": "audio parte col tocco",
   "esito": true,
-  "nota": ""
+  "nota": "entro 0.4 s"
  },
  {
   "prova": "schermo intero al primo tocco",
@@ -42,7 +42,7 @@
  {
   "prova": "missile attraversa la moto senza effetto",
   "esito": true,
-  "nota": "coppie 2, nuova a x=810"
+  "nota": "coppie 2, nuova a x=867"
  },
  {
   "prova": "velocita missili",
@@ -82,7 +82,7 @@
  {
   "prova": "tastiera: diagonale destra+su",
   "esito": true,
-  "nota": "{'x': 56, 'y': 196, 'z': -111}"
+  "nota": "{'x': 56, 'y': 195, 'z': -99}"
  },
  {
   "prova": "tastiera: SPAZIO riparte dopo la caduta",

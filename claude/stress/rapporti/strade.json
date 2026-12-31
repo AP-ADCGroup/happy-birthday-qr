@@ -1,0 +1,131 @@
+{
+ "prova": "il gioco parte con tutte le forme che il testo del QR prende per strada",
+ "superata": true,
+ "controlli": {
+  "parte, si vede e si guida in edge, in tutte le 4 forme": true,
+  "parte, si vede e si guida in firefox, in tutte le 4 forme": true,
+  "parte, si vede e si guida in webkit, in tutte le 4 forme": true,
+  "e' un indirizzo valido (RFC 3986), senza spazi: Comandi Rapidi lo apre senza doverlo correggere": true,
+  "oltre 4.000 caratteri: la Fotocamera dell'iPhone lo tratta come testo da copiare, e non come un indirizzo da rifiutare": true,
+  "nessun punto: nessuna app ci puo' riconoscere il nome di un sito": true,
+  "dopo una ricerca il testo e' ancora identico": true,
+  "contiene la @ che serve alla fotocamera Samsung": true
+ },
+ "data": "2026-12-31",
+ "sistema": "Windows 11, Python 3.13.18",
+ "processore": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel, 8 thread",
+ "librerie": {
+  "zxing-cpp": "3.2.3",
+  "opencv-python-headless": "5.1.0.95",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0",
+  "playwright": "1.66.1",
+  "pygame-ce": "2.5.9",
+  "miniaudio": "1.73",
+  "zopfli": "0.4.3",
+  "segno": "1.6.6"
+ },
+ "gioco_sha256": {
+  "qr/HappyBirthday-QR.png": "aa1be1fee9e32381a1d2fa93a7b94ce569d01847fa56539f56ac56f2ce38ac36",
+  "qr/HappyBirthday-QR.svg": "a108a4bd44c04d01a8f26e0aec6b07d0dec18b5946c2e1a23cdfd0eb228d2d59",
+  "qr/HappyBirthday-QR-A4.pdf": "b05643cd1f3d12235030774727cfbf8ec7d397371988d924274efd58cc35d24e",
+  "qr/payload.txt": "e661fffb4db92eb0f69fd87ba610715aba84220045556373ab1ba1e1456145db",
+  "src/gioco.js": "3e876fb483d0ffd648dd0c0d89bb46e0c557c26b12fc66a39d7c6314ee8f7450",
+  "src/avvio.js": "aefdac480b0fe49b1ee89184541a3ffb812e21a85b76098987671cf1333deb46",
+  "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
+  "src/sfondo.obu": "f22cc356c4eea1de56074a1186083132e42b3499ae716db1f233bdc9b8e20db4"
+ },
+ "risultati": {
+  "testo": {
+   "caratteri": 6796,
+   "in_chiaro": "data:text/html,%3Ccanvas/id=c%3E%3Cscript%3EX=n;with(String)S=fromCharCode;for(s=S(),i=275;i--;)s+=S(33+Number(X-94n*(X/=94n)));eval(s)%3C/script/@%3E",
+   "lunghezza_indirizzo_di_ricerca": 6916
+  },
+  "versioni": {
+   "edge": "159.0.4402.78",
+   "firefox": "162.0.1",
+   "webkit": "27.2"
+  },
+  "browser": {
+   "edge": {
+    "come sta nel QR (Comandi Rapidi, Incolla e naviga)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "con uno spazio davanti e un a capo in fondo (copia e incolla)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "riletto dalla barra dopo una ricerca": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "con < e > al posto di %3C e %3E (come lo mostrano alcune barre)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    }
+   },
+   "firefox": {
+    "come sta nel QR (Comandi Rapidi, Incolla e naviga)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "con uno spazio davanti e un a capo in fondo (copia e incolla)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "riletto dalla barra dopo una ricerca": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "con < e > al posto di %3C e %3E (come lo mostrano alcune barre)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    }
+   },
+   "webkit": {
+    "come sta nel QR (Comandi Rapidi, Incolla e naviga)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "con uno spazio davanti e un a capo in fondo (copia e incolla)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "riletto dalla barra dopo una ricerca": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    },
+    "con < e > al posto di %3C e %3E (come lo mostrano alcune barre)": {
+     "parte": true,
+     "si_guida": true,
+     "scena_visibile": true,
+     "richieste_esterne": []
+    }
+   }
+  }
+ }
+}

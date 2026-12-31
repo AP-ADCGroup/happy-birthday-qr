@@ -2,10 +2,14 @@
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 Q = pathlib.Path(__file__).parent / 'qr'; svg = (Q / 'HappyBirthday-QR.svg').read_text('utf8'); svg = svg[svg.index('<svg'):]
-html = f'''<!doctype html><meta charset=utf-8><title>Happy Birthday&lt;3</title><style>@page{{size:A4;margin:0}}body{{margin:14mm 20mm;font:12pt/1.45 Arial,sans-serif;color:#000}}h1{{font-size:20pt;margin:0 0 4mm;text-align:center}}
-svg{{width:170mm;height:170mm;display:block}}ol{{margin:3mm 0 2mm;padding-left:7mm}}p{{margin:0;font-size:10pt}}</style><h1>Happy Birthday&lt;3</h1>{svg}
-<ol><li>Inquadra il codice con la <b>Fotocamera</b> o con un'app per i QR, tenendolo tutto dentro lo schermo, e <b>copia</b> il testo che compare.<li>Apri <b>Firefox</b> o <b>Edge</b>, incolla il testo nella barra degli indirizzi e premi <b>Vai</b>.<li>Tocca lo schermo per avviare la musica. <b>Trascina il dito</b> per guidare la moto; se cadi, un tocco fa ripartire.</ol>
-<p>Per telefoni Android: su iPhone non &egrave; ancora stato provato. Chrome non va bene, perch&eacute; al posto del gioco fa partire una ricerca. Non serve internet: tutto il gioco &egrave; in questo quadrato. Stampa al 100%, senza &ldquo;adatta alla pagina&rdquo;.</p>'''
+html = f'''<!doctype html><html lang=it><meta charset=utf-8><title>Happy Birthday&lt;3</title><style>@page{{size:A4;margin:0}}body{{margin:10mm 20mm 0;font:11pt/1.38 Arial,sans-serif;color:#000}}h1{{font-size:20pt;margin:0 0 3mm;text-align:center}}
+svg{{width:170mm;height:170mm;display:block}}.due{{display:grid;grid-template-columns:92mm 1fr;gap:8mm;margin-top:3mm}}h2{{font-size:13pt;margin:0 0 1mm;border-bottom:.4mm solid #000;padding-bottom:1mm}}ol{{margin:1.5mm 0 0;padding-left:5mm}}li{{margin-bottom:1mm}}p{{margin:2.5mm 0 0}}.nota{{font-size:9.5pt}}</style><h1>Happy Birthday&lt;3</h1>{svg}
+<div class=due><div><h2>iPhone, con Comandi Rapidi</h2><ol><li>Solo la prima volta: apri l&rsquo;app <b>Comandi Rapidi</b>, tocca <b>+</b> e aggiungi in ordine le azioni <b>Scansiona un codice a barre o QR</b>, <b>URL</b> e <b>Apri URL</b>.<li>Nel campo di <b>URL</b> metti la variabile <b>Codice a barre/QR</b>.<li>Avvia il comando e inquadra tutto il codice: il gioco si apre in Safari.</ol>
+<p class=nota>Puoi provare anche senza comando: con la Fotocamera tocca il simbolo piccolo in basso a destra e <b>Copia</b>; poi in Safari tieni premuta la barra degli indirizzi e scegli <b>Incolla e naviga</b>.</p></div>
+<div><h2>Android, con Firefox o Edge</h2><ol><li>Inquadra tutto il codice con la <b>Fotocamera</b> e <b>copia</b> il testo che compare.<li>Apri <b>Firefox</b> o <b>Edge</b>, incolla il testo nella barra degli indirizzi e premi <b>Vai</b>.</ol>
+<p class=nota>Chrome non va bene: al posto del gioco fa partire una ricerca.</p></div></div>
+<p><b>Tocca lo schermo</b> per avviare la musica e gira il telefono in orizzontale. <b>Trascina il dito</b> per guidare la moto; se cadi, un tocco fa ripartire.</p>
+<p class=nota>Il gioco &egrave; tutto in questo quadrato e funziona senza internet. Stampa al 100%, senza &ldquo;adatta alla pagina&rdquo;.</p>'''
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge', headless=True); pg = b.new_page(); pg.set_content(html); pg.pdf(path=Q / 'HappyBirthday-QR-A4.pdf', format='A4', print_background=True); b.close()
 try:

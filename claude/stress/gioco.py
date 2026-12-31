@@ -1,12 +1,12 @@
 """Avvio senza rete, comandi e 100 cadute con ripartenza, alternando SPAZIO e tocco.
 Si prova il testo letto dal PNG, in tempo reale, con tasti e tocchi inviati dal browser.
 Uso: python stress/gioco.py edge|firefox|webkit [--diagnosi]   -> stress/rapporti/gioco-BROWSER.json
-webkit --diagnosi NON prova il gioco consegnato e non conta nel confronto: la pagina di prova sostituisce i pezzi che
-mancano a WebKit per Windows, per sapere se il resto funziona. Va in un rapporto separato (gioco-webkit-diagnosi.json)."""
-import base64, io, sys, time
-from PIL import Image
+webkit prova il gioco consegnato, ma WebKit per Windows non ha l'audio ne' le immagini AVIF: si gioca senza musica, davanti alla citta' di riserva.
+webkit --diagnosi NON prova il gioco consegnato: la pagina di prova sostituisce quei due pezzi, che un iPhone ha, per controllare anche il resto.
+Va in un rapporto separato (gioco-webkit-diagnosi.json)."""
+import sys, time
 from playwright.sync_api import sync_playwright
-from comune import GIOCO, QUI, apri, inizia, salva, scena_visibile, testo_dal_png
+from comune import QUI, apri, inizia, iphone, salva, scena_visibile, testo_dal_png
 
 nome, diagnosi = sys.argv[1], '--diagnosi' in sys.argv; CICLI, AVVII, ATTESA = 100, 5, 5; rapporto = f'gioco-{nome}{"-diagnosi" * diagnosi}'; inizia(rapporto)
 # Conta senza cambiare il gioco: primo fotogramma, contesti audio, avvii della musica, giri del gioco per fotogramma. 'orecchio' ascolta cio' che va agli altoparlanti
@@ -16,17 +16,9 @@ OSSERVA = '''(() => { const C = window.AudioContext, P = window.AudioBufferSourc
   if (P) P.start = function (...a) { conta.avvii++; return s.apply(this, a) };
   if (N) N.connect = function (d, ...a) { if (d === this.context.destination) k.call(this, orecchio = this.context.createAnalyser()); return k.call(this, d, ...a) };
   requestAnimationFrame = f => r(t => { if (f === window.F) { conta.primo ??= performance.now(); conta.giri++; if (t != conta.ultimo) conta.fotogrammi++, conta.ultimo = t } f(t) }) })();'''
-# WebKit per Windows non ha OffscreenCanvas, AVIF e audio, che un iPhone ha: qui sono sostituiti. In piu' si tolgono le funzioni che su iPhone mancano
-def iphone():
-    f = io.BytesIO(); Image.open(GIOCO / 'sviluppo/sfondo.avif').save(f, 'PNG'); png = base64.b64encode(f.getvalue()).decode()
-    return '''(() => { const f = createImageBitmap, png = Uint8Array.from(atob("%s"), c => c.charCodeAt()); createImageBitmap = () => f(new Blob([png]));
-  OffscreenCanvas = function (w, h) { return Object.assign(document.createElement('canvas'), {width: w, height: h}) };
-  AudioContext = function () { this.state = 'suspended'; const t = performance.now(); Object.defineProperty(this, 'currentTime', {get: () => this.state == 'running' ? (performance.now() - t) / 1e3 : 0}); this.destination = {};
-    this.createBuffer = (c, n) => { const d = new Float32Array(n); return {getChannelData: () => d} }; this.createBufferSource = () => ({buffer: 0, loop: 0, connect() {}, start() { conta.avvii++ }}); this.resume = async () => { this.state = 'running' } };
-  for (const k of ['requestFullscreen', 'webkitRequestFullscreen', 'webkitRequestFullScreen']) delete Element.prototype[k] })();''' % png
 STATO = '''new Promise(k => setTimeout(() => { const p = w.getImageData(0, 0, 780, 400).data; let h = 0; for (let i = 0; i < p.length; i += 4) h = Math.imul(h ^ p[i] ^ p[i + 1] << 8 ^ p[i + 2] << 16, 16777619);
   const b = new Float32Array(2048); if (orecchio) orecchio.getFloatTimeDomainData(b);
-  k({x, y, z, T, coppie: O.length, missile: O[0] && O[0][0], pixel: h, audio: A.state, volume: Math.sqrt(b.reduce((s, v) => s + v * v, 0) / 2048), orologio: A.currentTime, ora: performance.now()}) }, MS))'''
+  k({x, y, z, T, coppie: O.length, missile: O[0] && O[0][0], pixel: h, audio: typeof A == 'undefined' ? 'assente' : A.state, volume: Math.sqrt(b.reduce((s, v) => s + v * v, 0) / 2048), orologio: typeof A == 'undefined' ? 0 : A.currentTime, ora: performance.now()}) }, MS))'''
 DITO = '''async ([tipo, x, y]) => dispatchEvent(new PointerEvent(tipo, {clientX: x, clientY: y, buttons: +(tipo != 'pointerup'), pointerType: 'touch', bubbles: true}))'''
 testo = testo_dal_png(); R = dict(browser=nome, gioco_consegnato=not diagnosi)
 
@@ -63,7 +55,7 @@ with sync_playwright() as p:
     else:
         stato = lambda ms=0: pg.evaluate(STATO.replace('MS', str(ms))); aspetta = lambda c, ms=4000: pg.evaluate(f'new Promise(k => {{ const t = performance.now(), i = setInterval(() => {{ const si = !!({c}); if (si || performance.now() - t > {ms}) clearInterval(i), k(si) }}, 2) }})')
         # ---- comandi e regole
-        a = stato(); pg.keyboard.down('ArrowRight'); pg.keyboard.down('ArrowUp'); s0 = stato(100); s1 = stato(600); pg.keyboard.up('ArrowRight'); pg.keyboard.up('ArrowUp'); s2 = stato(50); s3 = stato(150); v = lambda q: round(abs(s1[q] - s0[q]) / (s1['ora'] - s0['ora']) * 1000, 1)
+        muto = pg.evaluate("typeof AudioContext == 'undefined'"); a = stato(); pg.keyboard.down('ArrowRight'); pg.keyboard.down('ArrowUp'); s0 = stato(100); s1 = stato(600); pg.keyboard.up('ArrowRight'); pg.keyboard.up('ArrowUp'); s2 = stato(50); s3 = stato(150); v = lambda q: round(abs(s1[q] - s0[q]) / (s1['ora'] - s0['ora']) * 1000, 1)
         C = dict(diagonale=dict(esito=s1['x'] > a['x'] and s1['y'] < a['y'], px_al_secondo=[v('x'), v('y')]), rilascio_ferma_la_moto=(s2['x'], s2['y']) == (s3['x'], s3['y']))
         pg.evaluate(DITO, ['pointerdown', 200, 200]); pg.evaluate(DITO, ['pointermove', 240, 200]); s0 = stato(30); s1 = stato(300); pg.evaluate(DITO, ['pointerup', 240, 200]); s2 = stato(50); s3 = stato(100)
         C['trascinare_il_dito_guida'] = dict(esito=s1['x'] > s0['x'] and s1['y'] == s0['y'] and s2['x'] == s3['x'], nota='eventi generati dalla pagina: non provano come il browser gestisce un dito vero')
@@ -73,30 +65,34 @@ with sync_playwright() as p:
         C['missile_attraversa_la_moto'] = dict(esito=n > 0 and (s['x'], s['y']) == (q['x'], q['y']) and s['T'] > q['T'], fotogrammi_sovrapposti=n)
         R['comandi'] = C; print('comandi', C)
         # ---- 100 cadute vere: freccia giu' fino a finire sotto la strada, poi SPAZIO oppure un tocco
-        cicli, volumi, inizio = [], [], stato(); giri = pg.evaluate('({...conta})'); durata = time.time(); largo = pg.viewport_size['width']
+        cicli, volumi, lenti, guasti, inizio = [], [], [], [], stato(); giri = pg.evaluate('({...conta})'); durata = time.time(); largo = pg.viewport_size['width']
         for n in range(1, CICLI + 1):
             modo = 'spazio' if n % 2 else 'tocco'; pg.keyboard.down('ArrowDown'); caduta = aspetta('y > 300', 2500); a, b1 = stato(10), stato(34); pg.keyboard.up('ArrowDown')
             ferma = caduta and a['y'] == 301 and all(a[q] == b1[q] for q in ('x', 'y', 'z', 'missile', 'pixel'))
             pg.keyboard.press('Space') if modo == 'spazio' else pg.touchscreen.tap(largo // 2, 100)
-            c, d = stato(20), stato(30); volumi.append(d['volume']); nuova = (c['x'], c['y'], c['coppie']) == (1, 250, 1) and c['missile'] > b1['missile'] and -c['z'] / 3 <= (c['ora'] - b1['ora']) / 9.3 + 2      # missili nuovi e strada ripartita dall'inizio
-            cicli.append([n, modo, ferma, nuova and d['T'] > c['T'] and d['missile'] < c['missile'] and c['pixel'] != b1['pixel'] != d['pixel'] and d['audio'] == 'running'])
+            c, d = stato(20), stato(30)
+            if d['T'] == c['T']: lenti.append(n); d = stato(120)                   # un fotogramma in ritardo non e' una ripartenza fallita: si aspetta ancora un decimo di secondo
+            volumi.append(d['volume']); nuova = (c['x'], c['y'], c['coppie']) == (1, 250, 1) and c['missile'] > b1['missile'] and -c['z'] / 3 <= (c['ora'] - b1['ora']) / 9.3 + 2      # missili nuovi e strada ripartita dall'inizio
+            cicli.append([n, modo, ferma, nuova and d['T'] > c['T'] and d['missile'] < c['missile'] and c['pixel'] != b1['pixel'] != d['pixel'] and d['audio'] == ('assente' if muto else 'running')])
+            if not all(cicli[-1][2:]): guasti.append(dict(ciclo=n, a_terra=a, poco_dopo=b1, ripartita=c, in_corsa=d))
             if not caduta: break                                               # gioco bloccato: inutile insistere
         fine = stato(); ora = pg.evaluate('({...conta})'); durata = time.time() - durata; visibile = scena_visibile(pg)
-        pg.keyboard.down('ArrowRight'); s0 = stato(100); s1 = stato(800); pg.keyboard.up('ArrowRight'); buoni = [c for c in cicli if c[2] and c[3]]; finto = nome == 'webkit'
+        pg.keyboard.down('ArrowRight'); s0 = stato(100); s1 = stato(800); pg.keyboard.up('ArrowRight'); buoni = [c for c in cicli if c[2] and c[3]]; ascolta = nome != 'webkit'
         R['ripartenze'] = dict(cicli=CICLI, riuscite=len(buoni), con_spazio=sum(c[1] == 'spazio' for c in buoni), con_tocco=sum(c[1] == 'tocco' for c in buoni), primo_ciclo_fallito=next((c[0] for c in cicli if c not in buoni), None), durata_s=round(durata, 1), scena_visibile_alla_fine=visibile,
-            audio=dict(simulato=finto, contesti=ora['contesti'], avvii_del_ciclo=ora['avvii'], stato=fine['audio'], cicli_in_cui_si_sente=None if finto else sum(q > .005 for q in volumi), volume_massimo=None if finto else round(max(volumi), 3), orologio_audio_s=round(fine['orologio'] - inizio['orologio'], 1), secondi_trascorsi=round((fine['ora'] - inizio['ora']) / 1000, 1)),
+            audio=dict(assente=muto, simulato=diagnosi, contesti=ora['contesti'], avvii_del_ciclo=ora['avvii'], stato=fine['audio'], cicli_in_cui_si_sente=sum(q > .005 for q in volumi) if ascolta else None, volume_massimo=round(max(volumi), 3) if ascolta else None, orologio_audio_s=round(fine['orologio'] - inizio['orologio'], 1), secondi_trascorsi=round((fine['ora'] - inizio['ora']) / 1000, 1)),
             giri_del_gioco_per_fotogramma=round((ora['giri'] - giri['giri']) / (ora['fotogrammi'] - giri['fotogrammi']), 3), px_al_secondo_dopo=v('x'), errori=sorted(set(reg['errori'])), richieste_esterne=reg['richieste_esterne'],
-            legenda_cicli='[numero, ripartenza, immagine ferma dopo la caduta, partita nuova in movimento]', elenco=cicli); r = R['ripartenze']
+            cicli_con_un_fotogramma_in_ritardo=lenti, valori_dei_cicli_falliti=guasti, legenda_cicli='[numero, ripartenza, immagine ferma dopo la caduta, partita nuova in movimento]', elenco=cicli); r = R['ripartenze']
         print('ripartenze', {k: v for k, v in r.items() if k not in ('elenco', 'legenda_cicli')})
         K |= {'diagonale, rilascio e missile che attraversa la moto': C['diagonale']['esito'] and C['rilascio_ferma_la_moto'] and C['missile_attraversa_la_moto']['esito'], 'il dito guida la moto': C['trascinare_il_dito_guida']['esito'], f'{CICLI} ripartenze su {CICLI}': len(buoni) == CICLI, 'la scena si vede ancora alla fine': visibile,
-              'la musica parte una volta sola': ora['avvii'] == 1, 'un solo giro del gioco per fotogramma': r['giri_del_gioco_per_fotogramma'] < 1.5,      # due giri darebbero 2; Firefox a volte ripete lo stesso istante
+              'un solo giro del gioco per fotogramma': r['giri_del_gioco_per_fotogramma'] < 1.5,      # due giri darebbero 2; Firefox a volte ripete lo stesso istante
               'velocita\' invariata dopo le ripartenze (107,5 px/s, entro il 3%)': abs(r['px_al_secondo_dopo'] / 107.5 - 1) < .03, 'nessuna richiesta esterna': not rete + reg['richieste_esterne']}
-        if not finto: K['la musica si sente'] = r['audio']['cicli_in_cui_si_sente'] > CICLI / 2      # gli ultimi secondi del brano sono silenziosi anche nell'originale
+        if not muto: K['la musica parte una volta sola'] = ora['avvii'] == 1
+        if ascolta: K['la musica si sente'] = r['audio']['cicli_in_cui_si_sente'] > CICLI / 2      # gli ultimi secondi del brano sono silenziosi anche nell'originale
         if schermo:                                                            # quanto si vede del gioco sullo schermo di un iPhone, che non ha lo schermo intero
             R['schermo_iphone'] = {}
             for verso, d in (('verticale', 'iPhone 17'), ('orizzontale', 'iPhone 17 landscape')):
                 pg.set_viewport_size(p.devices[d]['viewport']); pg.wait_for_timeout(400); R['schermo_iphone'][verso] = dict(punti=list(p.devices[d]['viewport'].values()), **pg.evaluate('''() => { const r = c.getBoundingClientRect(), k = Math.min(r.width / 780, r.height / 400), alto = r.top + (r.height - 400 * k) / 2;      // la scena sta al centro del riquadro
-                  return {pagina: [innerWidth, innerHeight], scena: [Math.round(780 * k), Math.round(400 * k)], righe_visibili_su_400: Math.round(Math.min(400, (innerHeight - alto) / k))} }''')); (QUI / 'immagini').mkdir(exist_ok=True); pg.screenshot(path=QUI / f'immagini/iphone-{verso}.jpg', type='jpeg', quality=80, scale='css')
+                  return {pagina: [innerWidth, innerHeight], scena: [Math.round(780 * k), Math.round(400 * k)], righe_visibili_su_400: Math.round(Math.min(400, (innerHeight - alto) / k))} }''')); diagnosi or pg.screenshot(path=QUI / f'immagini/iphone-{verso}.jpg', type='jpeg', quality=80, scale='css')      # solo il gioco consegnato
             print('schermo iPhone', R['schermo_iphone']); K['sullo schermo di un iPhone si vede tutta la scena (almeno 395 righe su 400)'] = all(q['righe_visibili_su_400'] >= 395 for q in R['schermo_iphone'].values())
     b.close()
     if nome == 'edge':
