@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="claude/vetrina/testata.webp" width="100%" alt="Happy Birthday&lt;3. Una moto corre di notte davanti a una città al neon, con due missili in arrivo e una torta sulla strada.">
+  <img src="https://raw.githubusercontent.com/AP-ADCGroup/happy-birthday-qr/modello/claude/claude/vetrina/testata.webp" width="100%" alt="Happy Birthday&lt;3. Una moto corre di notte davanti a una città al neon, con due missili in arrivo e una torta sulla strada.">
 </p>
 
 <h1 align="center">Un videogioco intero dentro un QR Code</h1>
@@ -27,7 +27,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/immagini/anteprima-ferma.webp">
-    <img src="claude/vetrina/anteprima.webp" width="780" alt="Un QR Code si colora, si rompe in coriandoli e diventa il gioco: la moto schiva i missili davanti alla città. Poi succede lo stesso con il QR della seconda versione.">
+    <img src="https://raw.githubusercontent.com/AP-ADCGroup/happy-birthday-qr/modello/claude/claude/vetrina/anteprima.webp" width="780" alt="Un QR Code si colora, si rompe in coriandoli e diventa il gioco: la moto schiva i missili davanti alla città. Poi succede lo stesso con il QR della seconda versione.">
   </picture>
   <br>
   <sub>È il gioco vero, registrato partendo solo dal testo letto nei due QR.</sub>
@@ -50,7 +50,7 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
   </tr>
   <tr>
     <td valign="top">
-      <img src="claude/confronto/replica.png" width="100%" alt="La versione di Claude: la stessa città, sfocata, con tante piccole finestre accese"><br>
+      <img src="https://raw.githubusercontent.com/AP-ADCGroup/happy-birthday-qr/modello/claude/claude/confronto/replica.png" width="100%" alt="La versione di Claude: la stessa città, sfocata, con tante piccole finestre accese"><br>
       <b>Claude</b><br>
       Parte dallo sfondo originale, ridotto a 770 byte. Le finestre accese cambiano a ogni avvio.
     </td>
@@ -62,8 +62,8 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
   </tr>
   <tr>
     <td align="center">
-      <a href="claude/qr/HappyBirthday-QR.png"><img src="claude/qr/HappyBirthday-QR.png" width="370" alt="QR Code della versione di Claude"></a><br>
-      <a href="claude/qr/HappyBirthday-QR-A4.pdf"><b>PDF da stampare</b></a> · <a href="claude/LEGGIMI.md">Guida</a> · <a href="claude/DOCUMENTAZIONE.md">Come è fatta</a>
+      <a href="https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/qr/HappyBirthday-QR.png"><img src="https://raw.githubusercontent.com/AP-ADCGroup/happy-birthday-qr/modello/claude/claude/qr/HappyBirthday-QR.png" width="370" alt="QR Code della versione di Claude"></a><br>
+      <a href="https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/qr/HappyBirthday-QR-A4.pdf"><b>PDF da stampare</b></a> · <a href="https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/LEGGIMI.md">Guida</a> · <a href="https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/DOCUMENTAZIONE.md">Come è fatta</a>
     </td>
     <td align="center">
       <a href="chatgpt/HappyBirthday.png"><img src="chatgpt/HappyBirthday.png" width="378" alt="QR Code della versione di ChatGPT"></a><br>
@@ -74,7 +74,10 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
 
 ## Come si gioca
 
-**Sul computer** scarica il progetto (**Code > Download ZIP**) ed estrailo, poi fai doppio clic su [`claude/sviluppo/gioco-sviluppo.html`](claude/sviluppo/gioco-sviluppo.html) o su [`chatgpt/gioca.html`](chatgpt/gioca.html).
+**Sul computer** scarica lo ZIP, estrailo e fai doppio clic sul file del gioco:
+
+- **Claude:** [scarica lo ZIP](https://github.com/AP-ADCGroup/happy-birthday-qr/archive/refs/heads/modello/claude.zip), poi apri `claude/sviluppo/gioco-sviluppo.html`
+- **ChatGPT:** [scarica lo ZIP](https://github.com/AP-ADCGroup/happy-birthday-qr/archive/refs/heads/main.zip), poi apri `chatgpt/gioca.html`
 
 **Sul telefono servono Firefox o Edge.** Chrome non va bene: invece di aprire il gioco fa partire una ricerca.
 
@@ -84,7 +87,7 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
 4. Tocca lo schermo per avviare la musica e tieni il telefono in orizzontale. Con la versione di Claude dovrebbe girare da solo.
 
 > [!NOTE]
-> Su un Galaxy A56 si giocano, con Firefox e con Edge, la versione di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](claude/STRESS.md). Restano da verificare la scansione su carta e l’iPhone.
+> Su un Galaxy A56 si giocano, con Firefox e con Edge, la versione di ChatGPT e un QR di prova di Claude. La versione attuale di Claude ha le stesse correzioni, ma [non è ancora stata provata su un telefono](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/STRESS.md). Restano da verificare la scansione su carta e l’iPhone.
 >
 > Se vedi una pagina bianca, il testo potrebbe essere arrivato incompleto: riprova con un’altra app per leggere i QR.
 
@@ -101,7 +104,7 @@ Questi sono gli stessi due QR, con un colore per ogni pezzo del gioco. Sono modu
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="claude/qr/mappa-colori.png" width="370" alt="QR della versione di Claude con i moduli colorati in base al contenuto"><br><b>Claude</b></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/AP-ADCGroup/happy-birthday-qr/modello/claude/claude/qr/mappa-colori.png" width="370" alt="QR della versione di Claude con i moduli colorati in base al contenuto"><br><b>Claude</b></td>
     <td width="50%" align="center"><img src=".github/immagini/mappa-chatgpt.png" width="370" alt="QR della versione di ChatGPT con i moduli colorati in base al contenuto"><br><b>ChatGPT</b></td>
   </tr>
 </table>
@@ -135,11 +138,11 @@ I colori sembrano coriandoli perché un QR sparpaglia i suoi dati: così una pic
 
 ## Per chi ci lavora
 
-Ogni modello ha una cartella e un branch, e **nessun modello tocca il lavoro di un altro**. In `main` c'è l'ultima versione funzionante di tutti.
+Ogni modello ha una cartella e un branch, e **nessun modello tocca il lavoro di un altro**. La versione corretta di Claude è nel suo branch, e i link di questa pagina portano lì: in `main` c'è ancora la prima.
 
 | Dove | Che cosa c'è |
 |---|---|
-| [`claude/`](claude) | versione di Claude, branch `modello/claude` |
+| [`claude/`](https://github.com/AP-ADCGroup/happy-birthday-qr/tree/modello/claude/claude) | versione di Claude, branch `modello/claude` |
 | [`chatgpt/`](chatgpt) | versione di ChatGPT, branch `modello/chatgpt` |
 | [`HappyBirthday^3^.zip`](HappyBirthday%5E3%5E.zip) | gioco originale del 2022 |
 | [`AGENTS.md`](AGENTS.md) | regole per i modelli e [come aggiungerne uno](AGENTS.md#aggiungere-un-modello) |
@@ -150,7 +153,7 @@ Dopo aver clonato il progetto, attiva il controllo che protegge il lavoro degli 
 git config core.hooksPath .githooks
 ```
 
-Per rigenerare i QR segui le istruzioni di [Claude](claude/LEGGIMI.md#rigenerare) o di [ChatGPT](chatgpt/TECNICA.md#prove-e-riproduzione).
+Per rigenerare i QR segui le istruzioni di [Claude](https://github.com/AP-ADCGroup/happy-birthday-qr/blob/modello/claude/claude/LEGGIMI.md#rigenerare) o di [ChatGPT](chatgpt/TECNICA.md#prove-e-riproduzione).
 
 <p align="center"><br><img src=".github/immagini/torta.png" width="56" alt="La torta del gioco"></p>
 

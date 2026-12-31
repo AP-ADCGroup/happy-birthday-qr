@@ -18,7 +18,7 @@ La prima versione aveva fallito la prova più importante: sul telefono non parti
 | Ciclo musicale | 55,275 s, 16 note su 80 sovrapposte | 55,275 s, 80 note giuste su 80 | 15,238 s |
 | Spazio nel QR | 23.570 bit su 23.648 | 23.643 bit su 23.648 | 23.588 bit su 23.648 |
 
-<sub>¹ Dal suo `chatgpt/STRESS.md`, branch `modello/chatgpt`, commit `5f51417`.<br>
+<sub>¹ Dal suo `chatgpt/STRESS.md`, branch `modello/chatgpt`, commit `5f51417`, non ancora su GitHub.<br>
 ² Le prove sull'A56 le ha fatte una persona, sempre sullo stesso telefono, con la prima versione, il QR di prova e la versione di ChatGPT: ha inquadrato il codice, copiato il testo e lo ha incollato nella barra degli indirizzi.<br>
 ³ Lì Chrome fa partire una ricerca anche con un indirizzo di 17 caratteri, `data:text/html,OK`.<br>
 ⁴ Le mie sono in tempo reale, le sue in tempo simulato.<br>
@@ -205,7 +205,7 @@ L'originale occupa 9.592.719 byte: 3.246 volte tanto. Il QR si ricostruisce iden
 
 ## Rifare le prove
 
-Servono Python 3.13, Node, Microsoft Edge e un `git clone` del progetto. Lo ZIP di GitHub non basta: `lettura.py` prende lo strumento di ChatGPT dal commit `b99282f` del branch `modello/chatgpt`, e se non lo trova si ferma. Nessuno script modifica il gioco.
+Servono Python 3.13, Node, Microsoft Edge e un `git clone` del progetto. Lo ZIP di GitHub non basta: `lettura.py` prende lo strumento di ChatGPT dal commit `b99282f` del branch `modello/chatgpt`, e se non lo trova si ferma. Oggi quel commit non è ancora su GitHub: finché non viene caricato, questa prova non si può rifare da un clone. Nessuno script modifica il gioco.
 
 Dalla cartella `claude/`:
 

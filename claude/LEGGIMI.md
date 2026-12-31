@@ -11,7 +11,7 @@ Tutto il gioco del 2022 sta in un solo QR. Per giocare non servono internet né 
 
 Chrome non va bene: al posto del gioco fa partire una ricerca. Non usare nemmeno "Condividi".
 
-**Sul computer** scarica tutto il progetto (su GitHub: Code > Download ZIP), estrailo e fai doppio clic su `claude/sviluppo/gioco-sviluppo.html`. Il file da solo non basta.
+**Sul computer** [scarica lo ZIP](https://github.com/AP-ADCGroup/happy-birthday-qr/archive/refs/heads/modello/claude.zip), estrailo e fai doppio clic su `claude/sviluppo/gioco-sviluppo.html`. Il file da solo non basta.
 
 > [!NOTE]
 > La prima versione sul telefono non partiva. Le correzioni sono state provate su un Galaxy A56 con un [QR di prova](stress/versione-di-prova/QR-di-prova.png), con Firefox e con Edge. Questa versione contiene le stesse correzioni, ma non è ancora stata provata su un telefono. L'iPhone non è mai stato provato: serve almeno iOS 16.4. La storia completa è in [STRESS.md](STRESS.md).
