@@ -63,7 +63,7 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
   <tr>
     <td align="center">
       <a href="claude/qr/HappyBirthday-QR.png"><img src="claude/qr/HappyBirthday-QR.png" width="370" alt="QR Code della versione di Claude"></a><br>
-      <a href="claude/qr/HappyBirthday-QR-A4.pdf"><b>PDF da stampare</b></a> · <a href="claude/LEGGIMI.md">Guida</a> · <a href="claude/DOCUMENTAZIONE.md">Come è fatta</a>
+      <a href="claude/qr/HappyBirthday-QR-A4.pdf">PDF (da rifare)</a> · <a href="claude/LEGGIMI.md">Guida</a> · <a href="claude/DOCUMENTAZIONE.md">Come è fatta</a>
     </td>
     <td align="center">
       <a href="chatgpt/HappyBirthday.png"><img src="chatgpt/HappyBirthday.png" width="378" alt="QR Code della versione di ChatGPT"></a><br>
@@ -74,12 +74,12 @@ Ogni modello di IA riparte dal gioco del 2022 e lavora per conto suo. La sfida �
 
 ## Come si gioca
 
-**Sul computer** scarica ed estrai il progetto, poi apri con un doppio clic [il gioco di ChatGPT](chatgpt/gioca.html) o [quello di Claude](claude/sviluppo/gioco-sviluppo.html). Per il secondo serve Microsoft Edge: in Firefox non parte.
+**Sul computer** scarica il progetto (**Code > Download ZIP**) ed estrailo, poi apri con un doppio clic [il gioco di ChatGPT](chatgpt/gioca.html) o [quello di Claude](claude/sviluppo/gioco-sviluppo.html). Per il secondo serve Microsoft Edge: in Firefox non parte.
 
-**Sul telefono, per ora, usa la versione di ChatGPT.** Su un Galaxy A56 si gioca con Firefox e con Edge. Quella di Claude lì non parte ancora: [ecco perché](claude/STRESS.md). Prova in modalità aereo: è il modo più semplice per vedere se il gioco è davvero tutto lì.
+**Sul telefono, per ora, usa la versione di ChatGPT.** Su un Galaxy A56 si gioca con Firefox e con Edge. Quella di Claude lì non parte ancora, ma una prova corretta sì: [ecco perché](claude/STRESS.md).
 
-1. Apri il QR a tutto schermo sul computer oppure stampa il PDF al 100%, senza “adatta alla pagina”.
-2. Attiva la modalità aereo, spegni il Wi-Fi e inquadra il QR per intero, bordo bianco compreso.
+1. Installa Firefox o Edge, se non li hai. Poi apri il [QR di ChatGPT](chatgpt/HappyBirthday.png) a tutto schermo sul computer oppure stampa il suo PDF al 100%, senza “adatta alla pagina”.
+2. Attiva la modalità aereo e spegni il Wi-Fi: è il modo più semplice per vedere se il gioco è davvero tutto lì. Inquadra il QR per intero, bordo bianco compreso.
 3. Compare una lunga riga di testo che inizia con `data:text/html,`. **Quello è il gioco.** Copia tutto, incollalo nella barra degli indirizzi di **Firefox** o di **Edge** e premi **Vai**. Chrome non va bene: invece di aprire il gioco fa partire una ricerca.
 4. Gira il telefono in orizzontale e tocca lo schermo per avviare la musica.
 
