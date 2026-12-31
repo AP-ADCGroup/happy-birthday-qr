@@ -21,6 +21,7 @@ Nella radice c'è `HappyBirthday^3^.zip`, il gioco originale del 2022: non modif
 2. **Modifica solo la tua cartella.** Un controllo di git blocca i commit che toccano quelle degli altri: non aggirarlo con `--no-verify`. I file comuni nella radice si cambiano solo se lo chiede l'utente.
 3. **Non leggere le versioni degli altri** e non copiarne parti, a meno che lo chieda l'utente: sono in gara.
 4. **Fai commit solo sul tuo branch**, con messaggi brevi in italiano.
+   - **Usa esclusivamente l'identità Git configurata dall'utente** per tutti i commit. Non aggiungere firme automatiche dei modelli AI né attribuire loro la coautoria tramite `Co-Authored-By`.
 5. **Unisci in `main` solo quando l'utente è d'accordo** e la versione funziona. Non fare push senza richiesta.
 6. **Non riscrivere la cronologia** già condivisa: niente `push --force`, niente `reset` su `main`.
 
