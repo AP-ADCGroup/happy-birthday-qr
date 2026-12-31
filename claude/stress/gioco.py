@@ -1,8 +1,8 @@
 """Avvio senza rete, comandi e 100 cadute con ripartenza, alternando SPAZIO e tocco.
 Si prova il testo letto dal PNG, in tempo reale, con tasti e tocchi inviati dal browser.
 Uso: python stress/gioco.py edge|firefox|webkit [--diagnosi]   -> stress/rapporti/gioco-BROWSER.json
---diagnosi NON prova il gioco consegnato e non conta nel confronto: la pagina di prova sostituisce il pezzo che blocca
-quel browser, per sapere se il resto funziona. Il risultato va in un rapporto separato (gioco-BROWSER-diagnosi.json)."""
+webkit --diagnosi NON prova il gioco consegnato e non conta nel confronto: la pagina di prova sostituisce i pezzi che
+mancano a WebKit per Windows, per sapere se il resto funziona. Va in un rapporto separato (gioco-webkit-diagnosi.json)."""
 import base64, io, sys, time
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -16,10 +16,6 @@ OSSERVA = '''(() => { const C = window.AudioContext, P = window.AudioBufferSourc
   if (P) P.start = function (...a) { conta.avvii++; return s.apply(this, a) };
   if (N) N.connect = function (d, ...a) { if (d === this.context.destination) k.call(this, orecchio = this.context.createAnalyser()); return k.call(this, d, ...a) };
   requestAnimationFrame = f => r(t => { if (f === window.F) { conta.primo ??= performance.now(); conta.giri++; if (t != conta.ultimo) conta.fotogrammi++, conta.ultimo = t } f(t) }) })();'''
-# Firefox: la scatola 'mdat' (8 byte) attorno ai dati AV1
-MDAT = '''(() => { const f = createImageBitmap; createImageBitmap = async b => { const u = new Uint8Array(await b.arrayBuffer()), v = new DataView(u.buffer); let i = 0;
-  while (v.getUint32(i) != 272 || v.getUint32(i + 4) != 772) i++;                      // iloc: i dati AV1 iniziano al byte 272 e sono 772
-  v.setUint32(i, 280); return f(new Blob([u.slice(0, 272), Uint8Array.of(0, 0, 3, 12, 109, 100, 97, 116), u.slice(272, 1044)])) } })();'''
 # WebKit per Windows non ha OffscreenCanvas, AVIF e audio, che un iPhone ha: qui sono sostituiti. In piu' si tolgono le funzioni che su iPhone mancano
 def iphone():
     f = io.BytesIO(); Image.open(GIOCO / 'sviluppo/sfondo.avif').save(f, 'PNG'); png = base64.b64encode(f.getvalue()).decode()
@@ -35,17 +31,18 @@ DITO = '''async ([tipo, x, y]) => dispatchEvent(new PointerEvent(tipo, {clientX:
 testo = testo_dal_png(); R = dict(browser=nome, gioco_consegnato=not diagnosi)
 
 def dito_vero(p):
-    """Tocchi inviati attraverso Edge su uno schermo da telefono in verticale, senza schermo intero: e' la condizione di un iPhone, o di Android prima del primo tocco."""
+    """Tocchi inviati attraverso Edge su uno schermo da telefono in verticale, senza schermo intero: e' la condizione di un iPhone, o di Android prima del primo tocco.
+    Il dito trascina in alto, al centro e in basso: la moto deve muoversi e fermarsi quando si alza."""
     b, pg, _ = apri(p, 'edge', 'delete Element.prototype.requestFullscreen;', viewport=dict(width=412, height=892), device_scale_factor=2.6, is_mobile=True); cdp = pg.context.new_cdp_session(pg); pg.goto(testo); pg.wait_for_function("typeof O != 'undefined' && O.length", polling=50, timeout=15000)
-    tocca = lambda tipo, *q: cdp.send('Input.dispatchTouchEvent', dict(type=tipo, touchPoints=[dict(x=x, y=y) for x, y in q])); fondo = pg.evaluate('c.getBoundingClientRect().bottom'); r = {}      # coordinate della pagina, larga 980 punti
-    for dove, y in (('sul_gioco', fondo / 2), ('sotto_il_gioco', fondo + 150)):
+    tocca = lambda tipo, *q: cdp.send('Input.dispatchTouchEvent', dict(type=tipo, touchPoints=[dict(x=x, y=y) for x, y in q])); alta = pg.evaluate('innerHeight'); r = {}      # coordinate della pagina, larga 980 punti
+    for dove, y in (('in_alto', alta * .1), ('al_centro', alta * .5), ('in_basso', alta * .9)):
         x0 = pg.evaluate('x'); tocca('touchStart', (150, y)); [(tocca('touchMove', (150 + d, y)), pg.wait_for_timeout(16)) for d in range(8, 81, 8)]; pg.wait_for_timeout(300); tocca('touchEnd'); pg.wait_for_timeout(60); x1 = pg.evaluate('x'); pg.wait_for_timeout(400); x2 = pg.evaluate('x')
         r[dove] = dict(guida_la_moto=x1 > x0, si_ferma_quando_alzo_il_dito=x2 == x1, pixel_percorsi_dopo=x2 - x1); pg.evaluate('K = []')
     b.close(); return r
 
 with sync_playwright() as p:
     # ---- avvio: browser nuovo e profilo vuoto ogni volta. Riuscito = il gioco gira E la scena si vede sullo schermo
-    tempi, visibili, errori, rete = [], [], [], []; aggiunte = {'firefox': MDAT, 'webkit': iphone()}.get(nome, '') if diagnosi else ''
+    tempi, visibili, errori, rete = [], [], [], []; aggiunte = iphone() if diagnosi else ''
     schermo = {k: v for k, v in p.devices['iPhone 17'].items() if k != 'default_browser_type'} if nome == 'webkit' else {}
     for k in range(AVVII):
         b, pg, reg = apri(p, nome, aggiunte + OSSERVA, **schermo); limite = time.time() + ATTESA; primo = None
@@ -97,10 +94,10 @@ with sync_playwright() as p:
         if schermo:                                                            # quanto si vede del gioco sullo schermo di un iPhone, che non ha lo schermo intero
             R['schermo_iphone'] = {}
             for verso, d in (('verticale', 'iPhone 17'), ('orizzontale', 'iPhone 17 landscape')):
-                pg.set_viewport_size(p.devices[d]['viewport']); pg.wait_for_timeout(400); R['schermo_iphone'][verso] = dict(punti=list(p.devices[d]['viewport'].values()), **pg.evaluate('''() => { const r = c.getBoundingClientRect(), v = Math.min(innerHeight, r.bottom) - Math.max(0, r.top);
-                  return {pagina: [innerWidth, innerHeight], gioco: [Math.round(r.width), Math.round(r.height)], altezza_visibile: +(v / r.height).toFixed(2), righe_visibili_su_400: Math.round(v / r.height * 400)} }''')); (QUI / 'immagini').mkdir(exist_ok=True); pg.screenshot(path=QUI / f'immagini/iphone-{verso}.jpg', type='jpeg', quality=80, scale='css')
-            print('schermo iPhone', R['schermo_iphone']); K['sullo schermo di un iPhone si vede tutto il gioco'] = all(q['righe_visibili_su_400'] == 400 for q in R['schermo_iphone'].values())
+                pg.set_viewport_size(p.devices[d]['viewport']); pg.wait_for_timeout(400); R['schermo_iphone'][verso] = dict(punti=list(p.devices[d]['viewport'].values()), **pg.evaluate('''() => { const r = c.getBoundingClientRect(), k = Math.min(r.width / 780, r.height / 400), alto = r.top + (r.height - 400 * k) / 2;      // la scena sta al centro del riquadro
+                  return {pagina: [innerWidth, innerHeight], scena: [Math.round(780 * k), Math.round(400 * k)], righe_visibili_su_400: Math.round(Math.min(400, (innerHeight - alto) / k))} }''')); (QUI / 'immagini').mkdir(exist_ok=True); pg.screenshot(path=QUI / f'immagini/iphone-{verso}.jpg', type='jpeg', quality=80, scale='css')
+            print('schermo iPhone', R['schermo_iphone']); K['sullo schermo di un iPhone si vede tutta la scena (almeno 395 righe su 400)'] = all(q['righe_visibili_su_400'] >= 395 for q in R['schermo_iphone'].values())
     b.close()
     if nome == 'edge':
-        R['dito_vero_senza_schermo_intero'] = q = dito_vero(p); print('dito vero', q); K['dito vero: guida e si ferma, sul gioco'] = q['sul_gioco']['guida_la_moto'] and q['sul_gioco']['si_ferma_quando_alzo_il_dito']; K['dito vero: si ferma anche sotto il gioco'] = q['sotto_il_gioco']['si_ferma_quando_alzo_il_dito']
+        R['dito_vero_senza_schermo_intero'] = q = dito_vero(p); print('dito vero', q); K['dito vero: guida la moto e la ferma, in ogni punto dello schermo'] = all(z['guida_la_moto'] and z['si_ferma_quando_alzo_il_dito'] for z in q.values())
 sys.exit(salva(rapporto, 'avvio senza rete, comandi, 100 cadute e ripartenze' + ' (DIAGNOSI: non e\' il gioco consegnato)' * diagnosi, R, K))

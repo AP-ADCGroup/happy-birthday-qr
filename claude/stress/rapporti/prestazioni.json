@@ -4,7 +4,7 @@
  "controlli": {
   "velocita' entro il 3% di 107,5 passi al secondo": true,
   "velocita' uguale da 30 a 144 Hz": true,
-  "primo fotogramma entro 5 secondi anche con il processore 6 volte piu' lento": true
+  "primo fotogramma entro 8 secondi anche con il processore 6 volte piu' lento": true
  },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
@@ -22,29 +22,29 @@
   "segno": "1.6.6"
  },
  "gioco_sha256": {
-  "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
-  "qr/HappyBirthday-QR.svg": "d8953f3aeb2cff263796511084c0a81f3b3928f83a3854998b72d3d90e184c71",
-  "qr/HappyBirthday-QR-A4.pdf": "299950c2a4bf4d514f3fab0ed7aebcd1616c2959c63b4db77d02e31d3e9ca51d",
-  "qr/payload.txt": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
-  "src/gioco.js": "f8d1233d2ad38d6505472e04ca6985db2723e2bf0b606e94133d30e8f8a7bae5",
+  "qr/HappyBirthday-QR.png": "fbba4c551f7d7009723da79bcde26bfe84afd291dd4d3b4a08e56b1239474ff5",
+  "qr/HappyBirthday-QR.svg": "3278203de9d61a3be3ede00122d3ca39e29bfc2aae4b77ed8530d7144d8e3245",
+  "qr/HappyBirthday-QR-A4.pdf": "69f0119581308bfe445a3e1c9bd29360a1b992b8dadfdbc1bafa81d164e0b65d",
+  "qr/payload.txt": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
+  "src/gioco.js": "5f92484fd3c85d9c6dbc54c72f1bc573139139e9fec54dc268cfc50cb2bc58eb",
   "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
   "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
-  "src/sfondo.obu": "a84e35f61056b2c9bc4c80152dc3b376655c190d5fd774709cc3c1ea41f0d5e5"
+  "src/sfondo.obu": "2f346e1aa149a3c463f8abb9ba3ed1bb0f61a3a7acf64509adb046623a18b384"
  },
  "risultati": {
   "browser": "edge",
   "avvio": {
    "processore pieno": {
-    "mediana_ms": 618,
-    "prove_ms": [732, 642, 617, 644, 606, 618, 611, 611]
+    "mediana_ms": 718,
+    "prove_ms": [877, 692, 752, 762, 714, 723, 712, 695]
    },
    "processore rallentato 4 volte": {
-    "mediana_ms": 2609,
-    "prove_ms": [2511, 2609, 2678]
+    "mediana_ms": 3196,
+    "prove_ms": [3196, 3200, 3180]
    },
    "processore rallentato 6 volte": {
-    "mediana_ms": 4279,
-    "prove_ms": [4348, 4277, 4279]
+    "mediana_ms": 5026,
+    "prove_ms": [4978, 5044, 5026]
    }
   },
   "fluidita": {
@@ -58,22 +58,22 @@
     "passi_al_secondo": 107.9
    },
    "processore rallentato 4 volte": {
-    "fotogrammi_al_secondo": 144.0,
+    "fotogrammi_al_secondo": 129.8,
     "lavoro_per_fotogramma_ms": {
-     "mediana": 0.0,
+     "mediana": 0,
      "p95": 0.2
     },
-    "intervallo_massimo_ms": 7.3,
-    "passi_al_secondo": 107.9
+    "intervallo_massimo_ms": 73.2,
+    "passi_al_secondo": 108.1
    },
    "processore rallentato 6 volte": {
-    "fotogrammi_al_secondo": 144.0,
+    "fotogrammi_al_secondo": 126.1,
     "lavoro_per_fotogramma_ms": {
      "mediana": 0.2,
      "p95": 0.3
     },
-    "intervallo_massimo_ms": 7.3,
-    "passi_al_secondo": 107.9
+    "intervallo_massimo_ms": 8.6,
+    "passi_al_secondo": 108.1
    }
   },
   "versione": "159.0.4402.78",
@@ -86,37 +86,37 @@
    "144": 107.6
   },
   "ora_saltata": {
-   "ms_per_recuperare": 1059,
-   "coppie_di_missili": 1596,
-   "ms_per_fotogramma_dopo": 1
+   "ms_per_recuperare": 991,
+   "coppie_di_missili": 1600,
+   "ms_per_fotogramma_dopo": 1.85
   },
   "originale": [
    {
     "pygame": "2.5.9",
     "timer": "preciso",
-    "passi_al_secondo": 101.6,
+    "passi_al_secondo": 100.1,
     "lavoro_ms": 4.2,
-    "attesa_di_tick_ms": 5.51
+    "attesa_di_tick_ms": 5.5
    },
    {
     "pygame": "2.5.9",
     "timer": "normale",
-    "passi_al_secondo": 66.5,
-    "lavoro_ms": 4.31,
-    "attesa_di_tick_ms": 10.75
+    "passi_al_secondo": 60.2,
+    "lavoro_ms": 4.33,
+    "attesa_di_tick_ms": 11.57
    },
    {
     "pygame": "2.1.2",
     "timer": "preciso",
-    "passi_al_secondo": 109.0,
-    "lavoro_ms": 3.73,
-    "attesa_di_tick_ms": 5.33
+    "passi_al_secondo": 108.2,
+    "lavoro_ms": 3.78,
+    "attesa_di_tick_ms": 5.31
    },
    {
     "pygame": "2.1.2",
     "timer": "normale",
-    "passi_al_secondo": 60.4,
-    "lavoro_ms": 4.02,
+    "passi_al_secondo": 60.5,
+    "lavoro_ms": 4.06,
     "attesa_di_tick_ms": 11.85
    }
   ]

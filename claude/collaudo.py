@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.evaluate('O=[[300,173]];x=300;y=200'); pg.wait_for_timeout(700); s = st(); prova('missile attraversa la moto senza effetto', s['x'] == 300 and s['y'] == 200 and s['n'] == 2, f"coppie {s['n']}, nuova a x={s['O'][0][0]:.0f}")
     a = st(); pg.wait_for_timeout(500); c = st(); vm = (a['O'][0][0] - c['O'][0][0]) / ((c['T'] - a['T']) / 1000); prova('velocita missili', abs(vm - 322) < 8, f'{vm:.0f} px/s (originale 3 px x 107 = 322)')
     camp = pg.evaluate('''()=>{let X=[],Y=[];for(let i=0;i<4000;i++){O=[];T-=9.3;F(T+9.2);X.push(O[0][0]);Y.push(O[0][1]-23)}return [Math.min(...X),Math.max(...X),Math.min(...Y),Math.max(...Y)]}''')
-    prova('posizioni casuali 800-950 / 150-200', camp == [800, 950, 150, 200], camp)
+    prova('posizioni casuali 800-950 / 150-200', camp == [797, 947, 150, 200], camp)      # come in main.py, il missile si sposta di 3 prima di essere disegnato
     zs = pg.evaluate('''()=>{let S=new Set;for(let i=0;i<200;i++){T-=9.3;F(T+9.2);S.add(z)}return [Math.min(...S),Math.max(...S),S.size]}'''); prova('strada: ciclo 0..-120 a passi di 3', zs == [-120, 0, 41], zs)
     # caduta: oltre y=300 l'immagine si ferma finche' non si tocca
     pg.evaluate('I();x=50;y=290'); tocco('touchStart', (200, 300)); tocco('touchMove', (200, 360)); pg.wait_for_timeout(500); s = st(); pg.wait_for_timeout(200); s2 = st(); tocco('touchEnd')

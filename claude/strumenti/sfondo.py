@@ -1,11 +1,12 @@
 """Codifica lo sfondo visibile (780x300, gia' scalato come faceva pygame) in un fotogramma AV1 4:4:4,
 provando piu' risoluzioni e parametri, e tiene il migliore (PSNR) sotto il limite di byte.
-Uso: python sfondo.py <bg.png> <uscita.obu> <byte massimi> [rapido]"""
+Uso: python sfondo.py <bg.png> <uscita.obu> <byte massimi> [rapido]
+     python sfondo.py <bg.png> <uscita.obu> src/sfondo.json   -> rifa' la stessa identica immagine, con i parametri scritti nel file"""
 import sys, subprocess, struct, json, tempfile, itertools
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
-src, out, lim = sys.argv[1], sys.argv[2], int(sys.argv[3])
+src, out, come = sys.argv[1:4]; rifai = come.endswith('.json'); lim = 9999 if rifai else int(come)
 tmp = tempfile.mkdtemp(); T = Image.open(src).convert('RGB').crop((0, 0, 780, 300)); T.save(f'{tmp}/t.png'); T = np.array(T).astype(float)
 def scatole(d, a, b):
     while a < b:
@@ -18,8 +19,8 @@ def prova(p):
     i = d.find(b'av1C'); subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vf','scale=780:300:flags=bicubic,format=rgb24',f+'.png'])
     A = np.array(Image.open(f + '.png').convert('RGB')).astype(float); return len(obu), 10*np.log10(255**2/((A-T)**2).mean()), p, obu, list(d[i+4:i+8])
 # larghezza e altezza con byte basso < 0x80, come richiesto dal contenitore ridotto (vedi build.mjs)
-W = (512, 528, 544, 560, 576); X = [f'tune={u}{x}' for u in ('ssim', 'psnr') for x in ('', ':sb-size=64', ':enable-cdef=0', ':enable-cdef=0:enable-restoration=0', ':enable-cdef=0:sb-size=64:enable-restoration=0', ':enable-palette=0:enable-intrabc=0:sb-size=64', ':quant-b-adapt=1', ':enable-chroma-deltaq=1', ':sharpness=2')]
-casi = [(w, 256, q, x) for w in W for q in (63,) for x in X]
+W = (512, 520, 528, 544, 560, 576); X = [f'tune={u}{x}' for u in ('ssim', 'psnr') for x in ('', ':sb-size=64', ':enable-cdef=0', ':enable-cdef=0:enable-restoration=0', ':enable-cdef=0:sb-size=64:enable-restoration=0', ':enable-cdef=0:sb-size=64:enable-restoration=0:enable-angle-delta=0', ':enable-palette=0:enable-intrabc=0:sb-size=64', ':quant-b-adapt=1', ':enable-chroma-deltaq=1', ':sharpness=2')]
+casi = [tuple(json.load(open(come))['parametri'])] if rifai else [(w, 256, q, x) for w in W for q in (63,) for x in X]
 with ThreadPoolExecutor(8) as ex: ris = [r for r in ex.map(prova, casi) if r]
 ris.sort(key=lambda r: r[0])
 for r in ris[:16]: print(r[0], round(r[1], 2), r[2], '' if not r[0] & 128 else '(dimensione non ammessa)')

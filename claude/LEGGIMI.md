@@ -2,20 +2,19 @@
 
 Tutto il gioco del 2022 sta in un solo QR. Per giocare non servono internet né server.
 
-> [!WARNING]
-> **Sul telefono questa versione per ora non funziona.** Su un Galaxy A56 non parte con nessun browser provato: Chrome, Firefox ed Edge. Un [QR di prova](stress/versione-di-prova/QR-di-prova.png) corretto invece funziona, con Firefox e con Edge. Cause e prove sono in [STRESS.md](STRESS.md).
->
-> Qui c'era scritto di usare Condividi > Chrome: era sbagliato, e lo sono anche le istruzioni stampate nel PDF.
-
 ## Giocare
-**Sul computer** scarica tutto il progetto (su GitHub: Code > Download ZIP) ed estrailo. Poi apri `sviluppo/gioco-sviluppo.html` con Microsoft Edge: in Firefox non parte, e il file da solo non basta.
 
-**Sul telefono** Android, con il QR di prova:
-1. Inquadra il QR e copia tutto il testo. Non usare "Condividi".
-2. Incollalo nella barra degli indirizzi di Firefox o di Edge e premi Vai. Chrome non va bene: fa partire una ricerca.
-3. Tocca lo schermo: partono musica e schermo intero, e l'immagine gira in orizzontale.
+**Sul telefono** servono Firefox o Edge:
+1. Inquadra il QR per intero e copia tutto il testo che compare.
+2. Incollalo nella barra degli indirizzi di Firefox o di Edge e premi Vai.
+3. Tocca lo schermo: parte la musica e l'immagine gira in orizzontale.
 
-L'iPhone non è ancora stato provato.
+Chrome non va bene: al posto del gioco fa partire una ricerca. Non usare nemmeno "Condividi".
+
+**Sul computer** scarica tutto il progetto (su GitHub: Code > Download ZIP), estrailo e apri `sviluppo/gioco-sviluppo.html` con un doppio clic. Il file da solo non basta.
+
+> [!NOTE]
+> La prima versione sul telefono non partiva. Le correzioni sono state provate su un Galaxy A56 con un [QR di prova](stress/versione-di-prova/QR-di-prova.png), con Firefox e con Edge. Questa versione contiene le stesse correzioni, ma lì è da riprovare. L'iPhone non è mai stato provato: serve almeno iOS 16.4. La storia completa è in [STRESS.md](STRESS.md).
 
 | | Telefono | Computer |
 |---|---|---|
@@ -30,7 +29,7 @@ I missili non fanno danni: era così anche nell'originale. Si perde solo scenden
 - `sviluppo/gioco-sviluppo.html`: versione da aprire con un doppio clic; `codice-compresso.txt`: il codice che finisce nel QR
 - `confronto/affiancati.png`: originale sopra, replica sotto
 - `DOCUMENTAZIONE.md`: misure, scelte, prove, differenze dall'originale
-- `STRESS.md`: tutte le prove, fallimenti compresi; script e rapporti sono in `stress/`
+- `STRESS.md`: le prove di questa versione e della prima, fallimenti compresi; script e rapporti sono in `stress/`
 
 ## Rigenerare
 ```

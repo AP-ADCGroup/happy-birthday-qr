@@ -1,5 +1,5 @@
 // Costruisce il payload del QR partendo da src/: minimizza, comprime, impacchetta. Uso: node build.mjs [file .obu]
-import fs from 'fs'; import zlib from 'zlib'; import { minify } from 'terser'; import { Codificatore } from './strumenti/cm.mjs';
+import fs from 'fs'; import zlib from 'zlib'; import { Codificatore } from './strumenti/cm.mjs'; import { minimizza } from './strumenti/nomi.mjs';
 const qui = new URL('.', import.meta.url), leggi = (f, e) => fs.readFileSync(new URL(f, qui), e), scrivi = (f, d) => fs.writeFileSync(new URL(f, qui), d);
 
 // ---- 1. contenitore AVIF ridotto al minimo (testa come testo, coda + dati AV1 come byte grezzi)
@@ -11,8 +11,8 @@ export function avif(obu, w, h, av1c) {
     box('hdlr', u32(0), u32(0), str('pict'), u32(0), u32(0), u32(0), Array(64).fill(0)), box('pitm'  /* 63 zeri in piu': portano le dimensioni a byte < 0x80 */, u32(0), u16(1)),
     box('iloc', u32(0), [0x44, 0], u16(1), u16(1), u16(0), u16(1), u32(inizio), u32(obu.length)),
     box('iinf', u32(0), u16(1), box('infe', u32(0x2000000), u16(1), u16(0), str('av01'), [0])),
-    box('iprp', box('ipco', ispe, av1C), ipma))];
-  const testa = crea(crea(0).length), taglio = testa.length - 25;            // la coda contiene byte >= 0x80
+    box('iprp', box('ipco', ispe, av1C), ipma)), ...u32(obu.length + 8), ...str('mdat')];      // senza la scatola mdat Firefox rifiuta l'immagine
+  const testa = crea(crea(0).length), taglio = testa.length - 33;            // la coda contiene byte >= 0x80
   const a = testa.slice(0, taglio), b = [...testa.slice(taglio), ...obu];
   if (a.some(x => x > 127 || x == 10 || x == 13 || x == 34 || x == 92)) throw Error('byte non ammessi nella testa AVIF: ' + a.filter(x => x > 127 || x == 10 || x == 13 || x == 34 || x == 92));
   return { testa: String.fromCharCode(...a), coda: b, intero: Uint8Array.from([...a, ...b]) };
@@ -21,7 +21,7 @@ const nomeObu = process.argv[2] ?? 'src/sfondo.obu', meta = JSON.parse(leggi(nom
 const img = avif([...leggi(nomeObu)], meta.w, meta.h, meta.av1c);
 
 // ---- 2. codice minimizzato
-const min = (await minify(leggi('src/gioco.js', 'utf8'), { ecma: 2020, compress: { passes: 3, unsafe: true, unsafe_arrows: true, booleans_as_integers: true }, mangle: true, format: { quote_style: 0 } })).code.replace(/;$/, '');
+const min = await minimizza(leggi('src/gioco.js', 'utf8'));
 const testo = `H="${img.testa}";` + min;
 if (/https?:\/\//.test(testo)) throw Error('il testo contiene un indirizzo web');
 

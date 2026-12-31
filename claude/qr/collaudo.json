@@ -2,7 +2,7 @@
  {
   "prova": "avvio offline",
   "esito": true,
-  "nota": "0.81 s"
+  "nota": "0.74 s"
  },
  {
   "prova": "titolo originale",
@@ -42,7 +42,7 @@
  {
   "prova": "missile attraversa la moto senza effetto",
   "esito": true,
-  "nota": "coppie 2, nuova a x=724"
+  "nota": "coppie 2, nuova a x=867"
  },
  {
   "prova": "velocita missili",
@@ -52,7 +52,7 @@
  {
   "prova": "posizioni casuali 800-950 / 150-200",
   "esito": true,
-  "nota": "[800, 950, 150, 200]"
+  "nota": "[797, 947, 150, 200]"
  },
  {
   "prova": "strada: ciclo 0..-120 a passi di 3",
@@ -82,7 +82,7 @@
  {
   "prova": "tastiera: diagonale destra+su",
   "esito": true,
-  "nota": "{'x': 55, 'y': 196, 'z': -111}"
+  "nota": "{'x': 55, 'y': 196, 'z': -105}"
  },
  {
   "prova": "tastiera: SPAZIO riparte dopo la caduta",

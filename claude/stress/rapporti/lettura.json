@@ -21,14 +21,14 @@
   "segno": "1.6.6"
  },
  "gioco_sha256": {
-  "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
-  "qr/HappyBirthday-QR.svg": "d8953f3aeb2cff263796511084c0a81f3b3928f83a3854998b72d3d90e184c71",
-  "qr/HappyBirthday-QR-A4.pdf": "299950c2a4bf4d514f3fab0ed7aebcd1616c2959c63b4db77d02e31d3e9ca51d",
-  "qr/payload.txt": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
-  "src/gioco.js": "f8d1233d2ad38d6505472e04ca6985db2723e2bf0b606e94133d30e8f8a7bae5",
+  "qr/HappyBirthday-QR.png": "fbba4c551f7d7009723da79bcde26bfe84afd291dd4d3b4a08e56b1239474ff5",
+  "qr/HappyBirthday-QR.svg": "3278203de9d61a3be3ede00122d3ca39e29bfc2aae4b77ed8530d7144d8e3245",
+  "qr/HappyBirthday-QR-A4.pdf": "69f0119581308bfe445a3e1c9bd29360a1b992b8dadfdbc1bafa81d164e0b65d",
+  "qr/payload.txt": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
+  "src/gioco.js": "5f92484fd3c85d9c6dbc54c72f1bc573139139e9fec54dc268cfc50cb2bc58eb",
   "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
   "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
-  "src/sfondo.obu": "a84e35f61056b2c9bc4c80152dc3b376655c190d5fd774709cc3c1ea41f0d5e5"
+  "src/sfondo.obu": "2f346e1aa149a3c463f8abb9ba3ed1bb0f61a3a7acf64509adb046623a18b384"
  },
  "strumento": {
   "commit": "b99282fb3e3a33ef0765eb6dc374ac2518dcef7b",
@@ -59,8 +59,8 @@
    "dpi": 300,
    "versione_qr": "40",
    "correzione": "L",
-   "sha256_testo": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
-   "sha256_pixel": "9edbe1370015f475f94ff37a3862014e40cf725145a9f8ae2f1b4d4cbe7f3c21",
+   "sha256_testo": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
+   "sha256_pixel": "d09efdd5d11344f1ed90b5058c4c3ee084eb85ba7c70538c04087979486a3938",
    "librerie": {
     "zxing-cpp": "3.2.3",
     "opencv-python-headless": "5.1.0.95",
@@ -156,8 +156,8 @@
   },
   "con_bordo_di_6_moduli": {
    "totale": {
-    "esatto": 91,
-    "non_letto": 29,
+    "esatto": 90,
+    "non_letto": 30,
     "diverso": 0
    },
    "prove": 120,
@@ -175,8 +175,8 @@
    "dpi": 300,
    "versione_qr": "40",
    "correzione": "L",
-   "sha256_testo": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
-   "sha256_pixel": "3707ac5e70d56fd65f26144c8d325671c98082d8ef892092f8b3b609ca28c72b",
+   "sha256_testo": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
+   "sha256_pixel": "8febb51463aa4a4492561f4f865dbad855ee38a97f7850cd927a888fe8727fe7",
    "librerie": {
     "zxing-cpp": "3.2.3",
     "opencv-python-headless": "5.1.0.95",
@@ -229,8 +229,8 @@
     {
      "vista": "inclinata",
      "lato_px": 567,
-     "esatto": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031],
-     "non_letto": [],
+     "esatto": [2022, 2023, 2024, 2025, 2027, 2028, 2029, 2030, 2031],
+     "non_letto": [2026],
      "diverso": []
     },
     {

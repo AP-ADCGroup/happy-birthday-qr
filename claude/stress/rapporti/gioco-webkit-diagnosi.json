@@ -1,6 +1,6 @@
 {
  "prova": "avvio senza rete, comandi, 100 cadute e ripartenze (DIAGNOSI: non e' il gioco consegnato)",
- "superata": false,
+ "superata": true,
  "controlli": {
   "parte in 5 avvii su 5 e la scena si vede": true,
   "nessuna richiesta esterna": true,
@@ -11,7 +11,7 @@
   "la musica parte una volta sola": true,
   "un solo giro del gioco per fotogramma": true,
   "velocita' invariata dopo le ripartenze (107,5 px/s, entro il 3%)": true,
-  "sullo schermo di un iPhone si vede tutto il gioco": false
+  "sullo schermo di un iPhone si vede tutta la scena (almeno 395 righe su 400)": true
  },
  "data": "2026-12-31",
  "sistema": "Windows 11, Python 3.13.1",
@@ -29,14 +29,14 @@
   "segno": "1.6.6"
  },
  "gioco_sha256": {
-  "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
-  "qr/HappyBirthday-QR.svg": "d8953f3aeb2cff263796511084c0a81f3b3928f83a3854998b72d3d90e184c71",
-  "qr/HappyBirthday-QR-A4.pdf": "299950c2a4bf4d514f3fab0ed7aebcd1616c2959c63b4db77d02e31d3e9ca51d",
-  "qr/payload.txt": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
-  "src/gioco.js": "f8d1233d2ad38d6505472e04ca6985db2723e2bf0b606e94133d30e8f8a7bae5",
+  "qr/HappyBirthday-QR.png": "fbba4c551f7d7009723da79bcde26bfe84afd291dd4d3b4a08e56b1239474ff5",
+  "qr/HappyBirthday-QR.svg": "3278203de9d61a3be3ede00122d3ca39e29bfc2aae4b77ed8530d7144d8e3245",
+  "qr/HappyBirthday-QR-A4.pdf": "69f0119581308bfe445a3e1c9bd29360a1b992b8dadfdbc1bafa81d164e0b65d",
+  "qr/payload.txt": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
+  "src/gioco.js": "5f92484fd3c85d9c6dbc54c72f1bc573139139e9fec54dc268cfc50cb2bc58eb",
   "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
   "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
-  "src/sfondo.obu": "a84e35f61056b2c9bc4c80152dc3b376655c190d5fd774709cc3c1ea41f0d5e5"
+  "src/sfondo.obu": "2f346e1aa149a3c463f8abb9ba3ed1bb0f61a3a7acf64509adb046623a18b384"
  },
  "risultati": {
   "browser": "webkit",
@@ -47,7 +47,7 @@
    "riusciti": 5,
    "scena_visibile": 5,
    "attesa_massima_s": 5,
-   "ms_al_primo_fotogramma": [825, 1147, 932, 929, 1028],
+   "ms_al_primo_fotogramma": [1184, 1108, 1099, 1051, 1199],
    "richieste_esterne": [],
    "errori": [],
    "titolo": "Happy Birthday<3"
@@ -55,7 +55,7 @@
   "comandi": {
    "diagonale": {
     "esito": true,
-    "px_al_secondo": [108.6, 108.6]
+    "px_al_secondo": [108.4, 108.4]
    },
    "rilascio_ferma_la_moto": true,
    "trascinare_il_dito_guida": {
@@ -73,7 +73,7 @@
    "con_spazio": 50,
    "con_tocco": 50,
    "primo_ciclo_fallito": null,
-   "durata_s": 64.0,
+   "durata_s": 63.5,
    "scena_visibile_alla_fine": true,
    "audio": {
     "simulato": true,
@@ -82,11 +82,11 @@
     "stato": "running",
     "cicli_in_cui_si_sente": null,
     "volume_massimo": null,
-    "orologio_audio_s": 64.0,
-    "secondi_trascorsi": 64.0
+    "orologio_audio_s": 63.5,
+    "secondi_trascorsi": 63.5
    },
    "giri_del_gioco_per_fotogramma": 1.0,
-   "px_al_secondo_dopo": 107.9,
+   "px_al_secondo_dopo": 106.1,
    "errori": ["c.requestFullscreen is not a function. (In 'c.requestFullscreen()', 'c.requestFullscreen' is undefined)"],
    "richieste_esterne": [],
    "legenda_cicli": "[numero, ripartenza, immagine ferma dopo la caduta, partita nuova in movimento]",
@@ -197,16 +197,14 @@
    "verticale": {
     "punti": [402, 681],
     "pagina": [980, 1660],
-    "gioco": [964, 494],
-    "altezza_visibile": 1,
+    "scena": [964, 494],
     "righe_visibili_su_400": 400
    },
    "orizzontale": {
     "punti": [756, 352],
     "pagina": [980, 456],
-    "gioco": [964, 494],
-    "altezza_visibile": 0.87,
-    "righe_visibili_su_400": 348
+    "scena": [845, 433],
+    "righe_visibili_su_400": 397
    }
   }
  }

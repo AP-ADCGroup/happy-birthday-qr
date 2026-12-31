@@ -4,7 +4,7 @@
  "controlli": {
   "sagome uguali almeno al 99%": true,
   "ciclo musicale della stessa durata": true,
-  "ogni nota della melodia e' la piu' forte": false,
+  "ogni nota della melodia e' la piu' forte": true,
   "nessun campione oltre il volume massimo": false
  },
  "data": "2026-12-31",
@@ -23,21 +23,21 @@
   "segno": "1.6.6"
  },
  "gioco_sha256": {
-  "qr/HappyBirthday-QR.png": "d037e51992179af000d7a317faaa0cdfe76d17d494b289f63681b2548cda83c7",
-  "qr/HappyBirthday-QR.svg": "d8953f3aeb2cff263796511084c0a81f3b3928f83a3854998b72d3d90e184c71",
-  "qr/HappyBirthday-QR-A4.pdf": "299950c2a4bf4d514f3fab0ed7aebcd1616c2959c63b4db77d02e31d3e9ca51d",
-  "qr/payload.txt": "c814a68467dcd4476060d16eb882303b5bf2de886ed3a198e89fffd2a1ff9583",
-  "src/gioco.js": "f8d1233d2ad38d6505472e04ca6985db2723e2bf0b606e94133d30e8f8a7bae5",
+  "qr/HappyBirthday-QR.png": "fbba4c551f7d7009723da79bcde26bfe84afd291dd4d3b4a08e56b1239474ff5",
+  "qr/HappyBirthday-QR.svg": "3278203de9d61a3be3ede00122d3ca39e29bfc2aae4b77ed8530d7144d8e3245",
+  "qr/HappyBirthday-QR-A4.pdf": "69f0119581308bfe445a3e1c9bd29360a1b992b8dadfdbc1bafa81d164e0b65d",
+  "qr/payload.txt": "26102363a670de36517705251793e8eb18db32a47add4c033f9792d34213ce66",
+  "src/gioco.js": "5f92484fd3c85d9c6dbc54c72f1bc573139139e9fec54dc268cfc50cb2bc58eb",
   "src/avvio.js": "f3af2c47804ab60a07e07abe167ab3046b301c51a23964d3cad58c6a325bb742",
   "src/sprite.json": "bef98b8572cccc68b5b8d57fd56181fa0bd60c7aae8c0799b78d6a8e0e919fef",
-  "src/sfondo.obu": "a84e35f61056b2c9bc4c80152dc3b376655c190d5fd774709cc3c1ea41f0d5e5"
+  "src/sfondo.obu": "2f346e1aa149a3c463f8abb9ba3ed1bb0f61a3a7acf64509adb046623a18b384"
  },
  "risultati": {
   "immagini": {
    "avvii": 5,
    "citta": {
-    "psnr_db": 17.262,
-    "ssim": 0.357,
+    "psnr_db": 17.266,
+    "ssim": 0.355,
     "errore_medio_su_255": 22.46,
     "colore_dei_blocchi_deltaE": 5.88
    },
@@ -56,10 +56,10 @@
     }
    },
    "strada": {
-    "psnr_db": 23.23,
-    "ssim": 0.215,
-    "errore_medio_su_255": 14.0,
-    "colore_dei_blocchi_deltaE": 1.16
+    "psnr_db": 23.228,
+    "ssim": 0.217,
+    "errore_medio_su_255": 14.02,
+    "colore_dei_blocchi_deltaE": 1.2
    },
    "strada_dettagli": {
     "colore_medio": {
@@ -68,7 +68,7 @@
     },
     "grana_deviazione": {
      "originale": 15.1,
-     "replica": 11.5
+     "replica": 11.6
     },
     "righe_della_linea_gialla": {
      "originale": [59, 62],
@@ -103,9 +103,9 @@
    },
    "fotogramma_intero": {
     "passo": 189,
-    "psnr_db": 18.12,
-    "ssim": 0.349,
-    "errore_medio_su_255": 20.1,
+    "psnr_db": 18.31,
+    "ssim": 0.357,
+    "errore_medio_su_255": 19.7,
     "colore_dei_blocchi_deltaE": 4.6
    }
   },
@@ -125,12 +125,12 @@
    },
    "volume_medio_rms": {
     "originale": 0.178,
-    "replica": 0.181
+    "replica": 0.178
    },
    "campioni_oltre_il_massimo": {
-    "numero": 3570,
-    "percentuale": 0.269,
-    "picco": 1.8,
+    "numero": 3337,
+    "percentuale": 0.252,
+    "picco": 1.78,
     "colpi_tagliati": {
      "rullante": "50 colpi su 50",
      "cassa": "41 colpi su 51"
@@ -145,15 +145,15 @@
     "note": 80,
     "nota_attesa_piu_forte_in": {
      "originale": 78,
-     "replica": 64
+     "replica": 80
     },
     "nota_attesa_fra_le_due_piu_forti": {
      "originale": 80,
      "replica": 80
     },
     "a_caso_nell_originale": 0.2,
-    "frasi_con_due_note_sovrapposte": "16 su 24",
-    "note_coperte_dalla_precedente_nella_replica": ["4.31 s: attesa re, piu' forte do", "8.12 s: attesa re, piu' forte do", "11.93 s: attesa do2, piu' forte do", "13.83 s: attesa mi, piu' forte fa", "15.74 s: attesa la, piu' forte la#", "19.55 s: attesa do2, piu' forte do", "21.45 s: attesa mi, piu' forte fa", "23.36 s: attesa la, piu' forte la#", "27.17 s: attesa re, piu' forte do", "30.98 s: attesa re, piu' forte do", "34.79 s: attesa do2, piu' forte do", "36.69 s: attesa mi, piu' forte fa", "38.60 s: attesa la, piu' forte la#", "42.40 s: attesa do2, piu' forte do", "44.31 s: attesa mi, piu' forte fa", "46.21 s: attesa la, piu' forte la#"]
+    "frasi_con_due_note_sovrapposte": "0 su 24",
+    "note_coperte_dalla_precedente_nella_replica": []
    },
    "somiglianza_armonica_0_1": {
     "replica": 0.88,
@@ -161,9 +161,9 @@
    },
    "differenza_di_volume_per_banda_db": {
     "bassi 30-150 Hz": -2.7,
-    "medio-bassi 150-500 Hz": 2.8,
-    "medi 500-2000 Hz": 0.6,
-    "acuti 2-6 kHz": -2.5,
+    "medio-bassi 150-500 Hz": 2.7,
+    "medi 500-2000 Hz": 0.2,
+    "acuti 2-6 kHz": -2.4,
     "altissimi 6-12 kHz": 3.8
    }
   }
